@@ -1,4 +1,6 @@
 The client should be a reactive HTTP client easy to use with our Web Server.
+There is an HTTP client coming with 11 that supports HTTP2. We should think about how to integrate this (maybe client would only work on jdk11+?). API: https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/package-summary.html
+
 # Features
 
 This is a list (unsorted) of features that may be supported by the client.
