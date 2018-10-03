@@ -1,6 +1,6 @@
 ## Introduction
 
-Performance testing of Helidon using [Apache ab](https://www.tutorialspoint.com/apache_bench/) with keep-alive has problems due to a bug in ab related to chunked encoding. Without keep-alive enabled, it works fine but a test run can easily run out of connections (TIME_WAIT), thus the use of [Apache JMeter](http://jmeter.apache.org/) is recommended.
+Performance testing of Helidon using [Apache ab](https://www.tutorialspoint.com/apache_bench/) with keep-alive has problems due to a bug in ab related to chunked encoding. Without keep-alive enabled, it works as expected but a test run can easily run out of connections (TIME_WAIT), thus the use of [Apache JMeter](http://jmeter.apache.org/) is recommended.
 
 At the time of writing JMeter 5.X is available, but we found it to be somewhat unstable, so this writeup uses the JMeter 3.X for testing purposes. JMeter has two modes: UI and CLI. UI mode is recommended for making changes to the configuration file (see below) and CLI is recommended for actual testing. JMeter downloads are [available here](https://archive.apache.org/dist/jmeter/binaries/).
 
