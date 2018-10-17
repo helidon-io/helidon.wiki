@@ -10,7 +10,7 @@ Note that in (1) the initial request is HTTP 1.X but the response, as well as ev
 
 ### Enabling HTTP/2 Support
 
-Experimental support for HTTP/2 is enabled in the `experimental` as shown next:
+Experimental support for HTTP/2 is enabled in the `experimental` section as shown next:
 
 ```
 server:
@@ -35,11 +35,11 @@ The `-v` (verbose) option can be used to confirm the upgrade. If prior knowledge
 curl --http2-prior-knowledge http://localhost:8080/greet/Santiago
 ```
 
-Finally, you can verify the use of a single HTTP/2 connection for multiple requests by simply passing more than one URL as a parameter. For example:
+Finally, you can verify the use of a single HTTP/2 connection for multiple requests by simply passing more than one URL as a parameter:
 
 ```
 URL=http://localhost:8080/greet/Santiago
 curl --http2-prior-knowledge $URL $URL $URL
 ```
 
-In HTTP 1.X terms, all HTTP/2 connections are always `keep-alive`.
+In HTTP 1.X terms, all HTTP/2 connections are always `keep-alive` enabled.
