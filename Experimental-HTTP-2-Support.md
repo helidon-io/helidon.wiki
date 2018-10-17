@@ -6,7 +6,7 @@ Helidon 0.10.3 has _experimental_ support for HTTP/2. This feature is turned off
 2. Clients connecting via HTTP/2 with prior knowledge
 3. Clients sending HTTP 1.X requests
 
-Note that in (1) the initial request is HTTP 1.X but the response, as well as every subsequent exchange, is in HTTP/2 (assuming the upgrade process is successful). 
+Note that in (1) the initial request is HTTP 1.X but the response, as well as every subsequent exchange, is in HTTP/2 --assuming the upgrade process is successful. 
 
 ### Enabling HTTP/2 Support
 
