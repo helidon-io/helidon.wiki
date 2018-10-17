@@ -21,7 +21,7 @@ server:
     http2-max-content-length: 16384
 ```
 
-The property `enable-http2` is set to `true` to enable the feature (it is not enabled by default). There is currently no support for content streaming using HTTP/2, so the property `http2-max-content-length` can be set the maximum payload length for any request/response in the application (the default value is 64K).
+The property `enable-http2` is set to `true` to enable the feature (it is not enabled by default). There is currently no support for content streaming using HTTP/2, so the property `http2-max-content-length` can be set to the maximum payload length for any request/response in the application (the default value is 64K).
 
 ### Testing HTTP/2 Using Curl
 
