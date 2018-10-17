@@ -26,7 +26,7 @@ The property `enable` under `http2` is set to `true` to enable the feature. Ther
 
 ### Testing HTTP/2 Using Curl
 
-Recent versions of the popular `curl` command have support for HTTP/2. The following example shows how to request an HTTP/2 upgrade:
+Recent versions of the popular `curl` command have support for HTTP/2. The following example shows how to initiate a request for an HTTP/2 upgrade:
 
 ```
 curl --http2 http://localhost:8080/greet/Santiago
