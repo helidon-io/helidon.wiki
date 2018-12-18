@@ -36,7 +36,7 @@ config.as(FooBar.class).ifPresent(Foo::bar); // FooBar has static factory method
 config.as(FooBar::create).ifPresent(Foo::bar);
 ```
 
-#Tracing
+# Tracing
 
 The tracing module (`helidon-webserver-zipkin`) is removed.
 See description in https://github.com/oracle/helidon/blob/master/tracing/README.md
