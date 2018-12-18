@@ -35,3 +35,14 @@ config.as(FooBar.class).ifPresent(Foo::bar); // FooBar has static factory method
 // new
 config.as(FooBar::create).ifPresent(Foo::bar);
 ```
+
+#Tracing
+The tracing module (`helidon-webserver-zipkin`) is removed.
+See description in https://github.com/oracle/helidon/blob/master/tracing/README.md
+- tracer is abstracted through a TracerBuilder API and TracerProvider SPI
+- integration is separated into modules
+  - integration with Zipkin tracer - `helidon-tracing-zipkin` - can be used standalone (to have a hard dependency on zipkin in sources) or with `helidon-tracing` to abstract the implementation away
+  - integration with webserver - the `helidon-tracing` module is used to abstract the tracer + manual registration with webserver
+  - integration with Jersey client - `helidon-tracing-jersey-client`
+  - integration with Jersey server - `helidon-tracing-jersey`
+  - integration with Helidon MP - `helidon-microprofile-tracing`
