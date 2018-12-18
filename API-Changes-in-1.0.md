@@ -37,6 +37,7 @@ config.as(FooBar::create).ifPresent(Foo::bar);
 ```
 
 #Tracing
+
 The tracing module (`helidon-webserver-zipkin`) is removed.
 See description in https://github.com/oracle/helidon/blob/master/tracing/README.md
 - tracer is abstracted through a TracerBuilder API and TracerProvider SPI
