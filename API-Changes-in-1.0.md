@@ -4,7 +4,7 @@ Config API was refactored and there are a lot of changes. The main differences:
 2. Methods directly accessing a typed value that threw MissingValueException are gone as they promoted usage that lead to unexpected problems in runtime. Config is by nature optional - each node may or may not be present. The new API is returning `ConfigValue` that is in fact an Optional with a few additional methods. If original behavior is needed (e.g. in case a missing configuration node should really fail the program), the method `ConfigValue.get()` has the same semantics as the original methods.
 3. All typed methods except for a few shortcuts (asString, asInt etc.) are gone - the (correctly typed) equal methods can be found on `ConfigValue` - config node with default, supplier of config node, optional value, supplier of optional etc.
 4. Config now supports generics - you can use `GenericType` to convert a config node, as long as appropriate converter is configured with config.
-5. Support for object mapping that searched for static methods, constructors etc. when using method `Config.as(Class)` is now in a separate module `helidon-config-object-mapping`, as it violated our "No Magic" principle for helidon SE. You can use custom mappers as before, or use the magic by adding the new module to your dependencies.
+5. Support for object mapping that searched for static methods, constructors etc. when using method `Config.as(Class)` is now in a separate module `helidon-config-object-mapping`, as it violated our "No Magic" principle for helidon SE. You can use custom mappers as before, or use the magic by adding the new module to your dependencies. In addition there is a method `Config.as(Function<Config, T>)` that can be used with similar semantics for cases that have a static method/constructor with a single `Config` parameter.
 
 Examples:
 ```java
@@ -26,9 +26,12 @@ String withDefault = config.asString().orElse("defaultValue");
 // original
 Supplier<Optional<String>> sup = config.asOptionalStringSupplier();
 Supplier<Optional<Integer>> sup2 = config.asOptionalIntSupplier();
-
 // new
 Supplier<Optional<String>> sup = config.asString().optionalSupplier();
 Supplier<Optional<Integer>> sup2 = config.asInt().optionalSupplier();
 
+// original
+config.as(FooBar.class).ifPresent(Foo::bar); // FooBar has static factory method create(Config)
+// new
+config.as(FooBar::create).ifPresent(Foo::bar);
 ```
