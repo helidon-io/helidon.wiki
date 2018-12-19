@@ -47,3 +47,11 @@ See description in https://github.com/oracle/helidon/blob/master/tracing/README.
   - integration with Jersey client - `helidon-tracing-jersey-client`
   - integration with Jersey server - `helidon-tracing-jersey`
   - integration with Helidon MP - `helidon-microprofile-tracing`
+
+# Bundles
+
+Bundles are moved to a bundles module and have a new group id and artifact id.
+GroupId: `io.helidon.bundles`
+ArtifactId: `helidon-bundles-${component}` - e.g. `helidon-bundles-config`
+
+Old bundles are removed from the project.
