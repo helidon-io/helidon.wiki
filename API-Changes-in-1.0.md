@@ -80,3 +80,6 @@ New approach: `void port(int)` and `int port()`
    1. modules renamed according to directory structure (group id is `io.helidon.security.providers`
    2. artifactIds modified to have plural of providers (used to be `helidon-security-provider-abac`, now `helidon-security-providers-abac`)
    3. package is now `io.helidon.security.providers.${module-name}`
+   4. jigsaw (java9/jpms) module name is now `io.helidon.security.providers.${module-name}`
+   5. Google login button support is now `io.helidon.security.providers.google.login` (to align with module name and aritfact id)
+   6. HTTP Signatures, HTTP Basic/Digest - artifact id, directory and java module renamed to be aligned
