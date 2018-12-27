@@ -63,3 +63,9 @@ Old bundles are removed from the project.
 Static factory methods that create a new instance were mostly renamed to `create`, including the ones that accept config as a parameter.
 
 Example: `ServerConfiguration.create()`
+
+# Getters and Setters
+
+API methods do not use the verb `set` and `get`. Some methods were renamed to have a consistent approach across all modules.
+Old approach: `void setPort(int)` and `int getPort()`
+New approach: `void port(int)` and `int port()`
