@@ -83,3 +83,4 @@ New approach: `void port(int)` and `int port()`
    4. jigsaw (java9/jpms) module name is now `io.helidon.security.providers.${module-name}`
    5. Google login button support is now `io.helidon.security.providers.google.login` (to align with module name and aritfact id)
    6. HTTP Signatures, HTTP Basic/Digest - artifact id, directory and java module renamed to be aligned
+4. Secured config moved to config module (as it has no dependencies outside of common). New coordinates: `io.helidon.config:helidon-config-secure`
