@@ -76,4 +76,7 @@ New approach: `void port(int)` and `int port()`
 # Security
 1. ABAC modules renamed according to directory structure (groupId is `io.helidon.security.abac`, artifactIds remain the same)
 2. Integrations have a different group id (`io.helidon.security.integration`), artifactIds remain the same
-2. Security provider modules renamed according to directory structure (group id is `io.helidon.security.providers`, artifactIds modified to have plural of providers (used to be `helidon-security-provider-abac`, now `helidon-security-providers-abac`)
+3. Security providers:
+   1. modules renamed according to directory structure (group id is `io.helidon.security.providers`
+   2. artifactIds modified to have plural of providers (used to be `helidon-security-provider-abac`, now `helidon-security-providers-abac`)
+   3. package is now `io.helidon.security.providers.${module-name}`
