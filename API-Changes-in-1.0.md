@@ -58,6 +58,9 @@ ArtifactId: `helidon-bundles-${component}` - e.g. `helidon-bundles-config`
 
 Old bundles are removed from the project.
 
+## Security bundle
+Google login provider and Expression Language Policy ABAC support were removed, as they introduce too many dependencies. Please if you need these, add them separately.
+
 # Factory Methods
 
 Static factory methods that create a new instance were mostly renamed to `create`, including the ones that accept config as a parameter.
