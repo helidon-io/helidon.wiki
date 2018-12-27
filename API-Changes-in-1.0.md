@@ -72,3 +72,8 @@ Example: `ServerConfiguration.create()`
 API methods do not use the verb `set` and `get`. Some methods were renamed to have a consistent approach across all modules.
 Old approach: `void setPort(int)` and `int getPort()`
 New approach: `void port(int)` and `int port()`
+
+# Security
+1. ABAC modules renamed according to directory structure (groupId is `io.helidon.security.abac`, artifactIds remain the same)
+2. Integrations have a different group id (`io.helidon.security.integration`), artifactIds remain the same
+2. Security provider modules renamed according to directory structure (group id is `io.helidon.security.providers`, artifactIds modified to have plural of providers (used to be `helidon-security-provider-abac`, now `helidon-security-providers-abac`)
