@@ -84,5 +84,5 @@ New approach: `void port(int)` and `int port()`
    5. Google login button support is now `io.helidon.security.providers.google.login` (to align with module name and aritfact id)
    6. HTTP Signatures, HTTP Basic/Digest - artifact id, directory and java module renamed to be aligned
 4. Secured config moved to config module (as it has no dependencies outside of common). New coordinates: `io.helidon.config:helidon-config-secure`, package `io.helidon.config.secure`
-5. Integration modules (WebServer and Jersey) now have `integration` package to align with directory structure
+5. Integration modules (WebServer and Jersey) now have `integration` package to align with directory structure, module names (jigsaw) changed - instead of `adapter` now uses `integration`
 6. Security annotations moved to root of security, package renamed to `io.helidon.security.annotations` to align with directory structure.
