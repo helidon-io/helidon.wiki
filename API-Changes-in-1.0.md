@@ -34,6 +34,11 @@ Supplier<Optional<Integer>> sup2 = config.asInt().optionalSupplier();
 config.as(FooBar.class).ifPresent(Foo::bar); // FooBar has static factory method create(Config)
 // new
 config.as(FooBar::create).ifPresent(Foo::bar);
+
+// original
+config.as(Parsable.class).ifPresent(this::parsable); // Parsable has static factory method parse(String)
+// new
+config.asString().as(Parsable::parse).ifPresent(this::parsable);
 ```
 
 # Tracing
