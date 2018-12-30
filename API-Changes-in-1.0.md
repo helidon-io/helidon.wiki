@@ -95,3 +95,7 @@ New approach: `void port(int)` and `int port()`
 # Metrics
 
 Prometheus support and helidon-metrics-se are moved to a root level module `metrics`, including group ids, artifact ids and packages.
+Metrics module: `io.helidon.metrics:helidon-metrics`
+Prometheus module: `io.helidon.metrics:helidon-metrics-prometheus`
+
+Microprofile implementation is now formed by a single module: `io.helidon.microprofile.metrics:helidon-microprofile-metrics`
