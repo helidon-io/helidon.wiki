@@ -91,3 +91,7 @@ New approach: `void port(int)` and `int port()`
 4. Secured config moved to config module (as it has no dependencies outside of common). New coordinates: `io.helidon.config:helidon-config-secure`, package `io.helidon.config.secure`
 5. Integration modules (WebServer and Jersey) now have `integration` package to align with directory structure, module names (jigsaw) changed - instead of `adapter` now uses `integration`
 6. Security annotations moved to root of security, package renamed to `io.helidon.security.annotations` to align with directory structure.
+
+# Metrics
+
+Prometheus support and helidon-metrics-se are moved to a root level module `metrics`, including group ids, artifact ids and packages.
