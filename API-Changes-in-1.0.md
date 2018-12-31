@@ -105,3 +105,7 @@ Microprofile implementation is now formed by a single module: `io.helidon.microp
 Module with built-in health checks was moved to `io.helidon.health:helidon-health-checks`. This may have been used to exclude built-ins when using Helidon MicroProfile 1.2.
 
 There is a new module `io.helidon.health:helidon-health` with support for health checks in helidon SE. See examples/health/basics for an example on how to use these.
+
+# Microprofile
+
+Microprofile jigsaw modules now use `microprofile` instead of `mp` in module name.
