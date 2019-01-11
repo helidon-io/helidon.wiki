@@ -40,6 +40,9 @@ config.as(Parsable.class).ifPresent(this::parsable); // Parsable has static fact
 // new
 config.asString().as(Parsable::parse).ifPresent(this::parsable);
 ```
+# Removal of `helidon-webserver-netty` module
+
+The module `io.helidon.webserver:helidon-webserver-netty` has been combined into `io.helidon.webserver:helidon-webserver`. Projects no longer need to declare 2 dependencies for the WebServer, a single dependency on `io.helidon.webserver:helidon-webserver` is sufficient.
 
 # Tracing
 
