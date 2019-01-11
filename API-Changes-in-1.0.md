@@ -42,13 +42,15 @@ config.asString().as(Parsable::parse).ifPresent(this::parsable);
 ```
 # WebServer
 
-## Removal of `helidon-webserver-netty` module
+1. Removal of `helidon-webserver-netty` module
 
-The module `io.helidon.webserver:helidon-webserver-netty` has been combined into `io.helidon.webserver:helidon-webserver`. Projects no longer need to declare 2 dependencies for the WebServer, a single dependency on `io.helidon.webserver:helidon-webserver` is sufficient.
+   The module `io.helidon.webserver:helidon-webserver-netty` has been combined into 
+   `io.helidon.webserver:helidon-webserver`. Projects no longer need to declare 2 dependencies for the WebServer, 
+   a single dependency on `io.helidon.webserver:helidon-webserver` is sufficient.
 
-## `JsonSupport.get()` now `JsonSupport.create()`
+2. `JsonSupport.get()` now `JsonSupport.create()`
 
-As part of aligning factory methods the `get()` method on `JsonSupport` has been renamed `create()`
+   As part of aligning factory methods the `get()` method on `JsonSupport` has been renamed `create()`
 
 # Tracing
 
