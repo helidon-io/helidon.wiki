@@ -120,3 +120,14 @@ There is a new module `io.helidon.health:helidon-health` with support for health
 # Microprofile
 
 Microprofile jigsaw modules now use `microprofile` instead of `mp` in module name.
+
+# JsonSupport
+
+Media support has moved to a top level module. This has resulted in a change to the Maven coordinates and Java package for JsonSupport.
+
+1. New Java package: `io.helidon.media.jsonp.server.JsonSupport`
+2. New coordinates:
+```
+    <groupId>io.helidon.media.jsonp</groupId>
+    <artifactId>helidon-media-jsonp-server</artifactId>
+```
