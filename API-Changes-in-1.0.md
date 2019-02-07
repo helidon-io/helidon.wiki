@@ -48,7 +48,16 @@ config.asString().as(Parsable::parse).ifPresent(this::parsable);
    `io.helidon.webserver:helidon-webserver`. Projects no longer need to declare 2 dependencies for the WebServer, 
    a single dependency on `io.helidon.webserver:helidon-webserver` is sufficient.
 
-2. `JsonSupport.get()` now `JsonSupport.create()`
+2. JsonSupport has moved to a top level module. This has resulted in a change to the Maven coordinates and Java package for JsonSupport.
+
+    New Java package: `io.helidon.media.jsonp.server.JsonSupport`
+    New coordinates:
+    ```
+        <groupId>io.helidon.media.jsonp</groupId>
+        <artifactId>helidon-media-jsonp-server</artifactId>
+    ```
+
+3. `JsonSupport.get()` now `JsonSupport.create()`
 
    As part of aligning factory methods the `get()` method on `JsonSupport` has been renamed `create()`
 
@@ -121,13 +130,3 @@ There is a new module `io.helidon.health:helidon-health` with support for health
 
 Microprofile jigsaw modules now use `microprofile` instead of `mp` in module name.
 
-# JsonSupport
-
-Media support has moved to a top level module. This has resulted in a change to the Maven coordinates and Java package for JsonSupport.
-
-1. New Java package: `io.helidon.media.jsonp.server.JsonSupport`
-2. New coordinates:
-```
-    <groupId>io.helidon.media.jsonp</groupId>
-    <artifactId>helidon-media-jsonp-server</artifactId>
-```
