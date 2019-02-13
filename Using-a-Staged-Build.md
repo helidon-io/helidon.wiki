@@ -6,7 +6,7 @@ Once you've defined that profile you can use it when running `mvn`. For example:
 mvn archetype:generate -DinteractiveMode=false \
     -DarchetypeGroupId=io.helidon.archetypes \
     -DarchetypeArtifactId=helidon-quickstart-se \
-    -DarchetypeVersion=1.0 \
+    -DarchetypeVersion=1.0.0 \
     -DgroupId=io.helidon.examples \
     -DartifactId=quickstart-se \
     -Dpackage=io.helidon.examples.quickstart.se \
