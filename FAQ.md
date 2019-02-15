@@ -86,7 +86,7 @@
    to the same port with IPv4. For details see issue 
    [#249](https://github.com/oracle/helidon/issues/249)
    
-1. **Why did you change APIs in 0.11.0? My 0.10.5 application won't compile.**
+1. **Why did you change APIs in 0.11.0/1.0.0? My 0.10.5 application won't compile.**
 
    We had some inconsistencies and other issues with of our APIs. To fix this
    required breaking API compatibility. We chose to do this before our 1.0 release
