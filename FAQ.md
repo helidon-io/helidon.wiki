@@ -8,10 +8,10 @@
 
    The difference is primarily programming style. 
 
-   Helidon MP is our implementation of [MicroProfile](https://microprofile.io).
-   MicroProfile has its roots in Java EE, so you will see familiar APIs
+   Helidon MP is our implementation of [Eclipse MicroProfile](https://microprofile.io).
+   MicroProfile has familiar enterprise Java APIs
    like JAX-RS, CDI and JSON-P. MicroProfile also defines new APIs like
-   MicroProfile health and metrics. Since MicroProfile grew out of Java EE the APIs
+   MicroProfile health and metrics. MicroProfile APIs
    tend to follow a declarative style that is heavy in use of annotations.
 
    Helidon SE is our own API. It uses a functional style of
