@@ -20,7 +20,7 @@
 
 1. **What version of MicroProfile do you support?**
 
-   Helidon 0.11.0 supports MicroProfile 1.2 with
+   Helidon 1.0.0 supports MicroProfile 1.2 with
    updated component versions. Specifically:
 
    * CDI 2.0
