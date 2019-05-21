@@ -33,6 +33,7 @@ We are actively working on MicroProfile 2.2 support.
 |JSON-P                      |1.1.2          |1.1.2          |1.1.2          |1.1.2           |
 |OpenTracing                 |0.31.0         |0.31.0         |0.31.0         |0.31.0          |
 |grpc/protobuf               |1.20.0*        |--             |--             |--              |
+|Helidon gRPC Server         |1.1.0*         |--             |--             |--              |
 |Helidon Open API            |1.1.0*         |--             |--             |--              |
 
 
