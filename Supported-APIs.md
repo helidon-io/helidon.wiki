@@ -1,8 +1,8 @@
 
 ### Helidon MP MicroProfile APIs
 
-|  API                       | Helidon 1.1.0 | Helidon 1.0.3 | Helidon 1.0.0 | Helidon 0.10.5 |
-| -------------------------- |:-------------:|:--- ---------:|:-------------:|:--------------:|
+|  API                       | Helidon 1.1.0 | Helidon 1.0.3 | Helidon 1.0.0 |Helidon 0.10.5  |
+| -------------------------- |:-------------:|:-------------:|:-------------:|:--------------:|
 |CDI                         |2.0            |2.0            |2.0            |2.0             |
 |JAX-RS                      |2.1            |2.1            |2.1            |2.1             |
 |JSON-P                      |1.1.2          |1.1.2          |1.1.2          |1.1.2           |
@@ -13,9 +13,9 @@
 |MicroProfile JWT            |1.1.1          |1.1.1          |1.1.1          |--              |
 |MicroProfile Metrics        |1.1            |1.1            |1.1            |1.1             |
 |JPA                         |2.2.2*         |--             |--             |--              |
-|JTA                         |1.2*           |--             |--             |--
+|JTA                         |1.2*           |--             |--             |--              |
 
-* Support is experimental and is subject to change. Use at your own risk.
+\* Support is experimental and is subject to change. Use at your own risk.
 
 We are actively working on MicroProfile 2.2 support.
 
@@ -36,4 +36,4 @@ We are actively working on MicroProfile 2.2 support.
 |Helidon Open API            |1.1.0*         |--             |--             |--              |
 
 
-* Support is experimental and is subject to change. Use at your own risk.
+\* Support is experimental and is subject to change. Use at your own risk.
