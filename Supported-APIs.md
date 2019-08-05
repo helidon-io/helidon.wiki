@@ -6,6 +6,7 @@
 |CDI                         |2.0            |2.0            |2.0            |2.0            |2.0             |
 |JAX-RS                      |2.1            |2.1            |2.1            |2.1            |2.1             |
 |JSON-P                      |1.1.2          |1.1.2          |1.1.2          |1.1.2          |1.1.2           |
+|JSON-B                      |1.0.1          |--             |--             |--             |--              |
 |MicroProfile Umbrella       |2.2            |1.2            |1.2            |1.2            |--              |
 |MicroProfile Config         |1.3            |1.3            |1.3            |1.2.1          |1.2.1           |
 |MicroProfile Fault Tolerance|2.0            |2.0            |2.0            |1.1.3          |1.0             |
