@@ -13,6 +13,7 @@
 |MicroProfile JWT            |1.1.1          |1.1.1          |1.1.1          |1.1.1          |--              |
 |MicroProfile Metrics        |1.1            |1.1            |1.1            |1.1            |1.1             |
 |MicroProfile Open API       |1.1.2          |1.1.2          |--             |--             |--              |
+|MicroProfile REST Client    |1.2.1          |--             |--             |--             |--              |
 |JPA                         |2.2.2*         |2.2.2*         |--             |--             |--              |
 |JTA                         |1.2*           |1.2*           |--             |--             |--              |
 
