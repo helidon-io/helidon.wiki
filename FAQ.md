@@ -20,17 +20,7 @@
 
 1. **What version of MicroProfile do you support?**
 
-   Helidon 1.0.0 supports MicroProfile 1.2 with
-   updated component versions. Specifically:
-
-   * CDI 2.0
-   * JAX-RS 2.1
-   * JSONP 1.1.2
-   * MicroProfile Config 1.2.1
-   * MicroProfile Health 1.0
-   * MicroProfile JWT 1.1.1
-   * MicroProfile Metrics 1.1
-   * MicroProfile Fault Tolerance 1.1.3
+   Helidon 1.2.0 supports MicroProfile 2.2. For a full list of APIs see [Summary of Supported APIs](https://github.com/oracle/helidon/wiki/Supported-APIs)
    
 1. **What versions of Java SE do you support?**
 
@@ -94,5 +84,6 @@
    inconvenience.
    
    For a description of the changes please see [API Changes](https://github.com/oracle/helidon/wiki/API-Changes-in-1.0)
+
    
    
