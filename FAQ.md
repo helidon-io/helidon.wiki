@@ -41,13 +41,11 @@
 
 1. **Do you have an HTTP Client?**
 
-   Currently there is no Helidon specific HTTP Client. For Helidon MP we are
-   working on a MicroProfile HTTP Client implementation. Until that's ready
-   you can consider using the JAX-RS HTTP Client.
+   For Helidon MP we support the MicroProfile HTTP Client. 
 
-   For Helidon SE we recommend you take a look at the new
+   For Helidon SE we are working on an HTTP Client API. Until that is ready we recommend you take a look at the other HTTP clients available out there including the new
    [HTTP Client](https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/HttpClient.html)
-   in Java 11. But, of course, you can use other clients if you wish.
+   in Java 11. 
 
 1. **Do you have database integration?**
 
