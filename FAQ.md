@@ -20,7 +20,7 @@
 
 1. **What version of MicroProfile do you support?**
 
-   Helidon 1.2.0 supports MicroProfile 2.2. For a full list of APIs see [Summary of Supported APIs](https://github.com/oracle/helidon/wiki/Supported-APIs)
+   Helidon 1.3 supports MicroProfile 3.0. For a full list of APIs see [Summary of Supported APIs](https://github.com/oracle/helidon/wiki/Supported-APIs)
    
 1. **What versions of Java SE do you support?**
 
