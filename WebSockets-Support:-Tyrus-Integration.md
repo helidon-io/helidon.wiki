@@ -69,6 +69,10 @@ public class EchoEndpoint {
 }
 ```
 
+## Sample Run with Chrome Client
+
+![](https://user-images.githubusercontent.com/5586231/67407982-4e531000-f586-11e9-9aa1-fe6a55d00cf9.png)
+
 ## Challenges
 
 * Handling of Helidon's vs Tyrus' paths when registering WebSocket server endpoints
