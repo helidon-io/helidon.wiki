@@ -22,18 +22,17 @@ The response to this initial upgrade request _needs to be interecepted_ by Helid
 
 ## Relaying Messages
 
-After a connection is upgraded, WebSocket messages are allowed to flow over a full-duplex channel. These messages are intended to be processed by Tyrus and must not be interpreted by Netty. After updating the Netty pipeline accordingly, Helidon's implementation of Tyrus' SPI can simply register a `Flow.Publisher` for server-to-client messages and a `Flow.Subscriber` for client-to-server ones. This is the responsibility of the `TyrusSupport` class --akin to `JerseySupport`.
+After a connection is upgraded, WebSocket messages are allowed to flow over a full-duplex channel. These messages are intended to be processed by Tyrus and must not be interpreted by Netty. After updating the Netty pipeline accordingly, Helidon's implementation of Tyrus' SPI can register a `Flow.Publisher` for server-to-client messages and a `Flow.Subscriber` for client-to-server ones. This is the responsibility of the `TyrusSupport` class --akin to `JerseySupport`.
 
+Any messages received by the registered `Flow.Subscriber` are forwarded to the SPI's `ReadHandler` for processing; conversely, any messages written to the SPI's `Writer` are forwarded to the registered `Flow.Publisher` for delivery.
 
-
-## Challenges
 
 ## Sample WebSocket Handler
 
 ```
   webServer = WebServer.create(builder.build(),
-                               Routing.builder().register("/tyrus",
-                                   TyrusSupport.builder().register(EchoEndpoint.class).build()));
+                  Routing.builder().register("/tyrus",
+                      TyrusSupport.builder().register(EchoEndpoint.class).build()));
 ```
 
 ```
@@ -59,6 +58,23 @@ public class EchoEndpoint {
     }
 }
 ```
+
+## Challenges
+
+* Handling and agreement of Helidon's vs Tyrus' paths when registering WebSocket server endpoints
+
+* Support for SPI's `CompletionHandler` using just Publishers/Subscribers
+
+* Helidon tracing
+
+## Not Yet Covered
+
+* WebSocket client API and SPI
+
+* Security and TLS
+
 ## Prototype Location
+
+* https://github.com/spericas/helidon/tree/tyrus/webserver/tyrus
 
 
