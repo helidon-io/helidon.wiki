@@ -43,7 +43,8 @@ Any messages received by the registered `Flow.Subscriber` are forwarded to the S
         configurator = ServerConfigurator.class
 )
 public class EchoEndpoint {
-    private static final Logger LOGGER = Logger.getLogger(EchoEndpoint.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(
+        EchoEndpoint.class.getName());
 
     @OnOpen
     public void onOpen(Session session) throws IOException {
