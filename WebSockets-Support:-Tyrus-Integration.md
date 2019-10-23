@@ -29,6 +29,13 @@ After a connection is upgraded, WebSocket messages are allowed to flow over a fu
 ## Challenges
 
 ## Sample WebSocket Handler
+
+```
+  webServer = WebServer.create(builder.build(),
+                               Routing.builder().register("/tyrus",
+                                   TyrusSupport.builder().register(EchoEndpoint.class).build()));
+```
+
 ```
 @ServerEndpoint("/echo")
 public class EchoEndpoint {
