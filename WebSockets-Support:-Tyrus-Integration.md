@@ -4,7 +4,7 @@ This document describes a prototype integration of Tyrus and Helidon.
 
 ## What is Tyrus?
 
-Tyrus is the reference implementation of JSR 356: Java API for WebSocket. It provides both a client and a server API to communicate using WebSockets using Java. In addition, the JSR defines an SPI to integrate implementations with HTTP containers/connectors. 
+Tyrus is the reference implementation of JSR 356: Java API for WebSocket. It provides both a client and a server API to communicate using WebSockets using Java. In addition, the JSR defines an SPI to integrate implementations with HTTP containers/connectors. This document focuses on the server API in JSR 356.
 
 A WebSocket connection starts as a normal HTTP connection that is subsequently _upgraded_ to use WebSockets, essentially turning an HTTP connection into a plain TCP connection. JSR 356 provides an API to not only send and received messages over a WebSockets connection but also an API to intercept the HTTP upgrade request and potentially alter its outcome --all JSR implementations provided a default upgrade handler.
 
@@ -21,3 +21,5 @@ In order to support JSR 356 in Helidon, we need to limit Netty's involvement in 
 ## Challenges
 
 ## Prototype Location
+
+
