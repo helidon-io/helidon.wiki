@@ -61,7 +61,7 @@ public class EchoEndpoint {
 
 ## Challenges
 
-* Handling and agreement of Helidon's vs Tyrus' paths when registering WebSocket server endpoints
+* Handling of Helidon's vs Tyrus' paths when registering WebSocket server endpoints
 
 * Support for SPI's `CompletionHandler` using just Publishers/Subscribers
 
@@ -70,6 +70,8 @@ public class EchoEndpoint {
 ## Not Yet Covered
 
 * WebSocket client API and SPI
+
+* Sessions
 
 * Security and TLS
 
