@@ -36,25 +36,34 @@ Any messages received by the registered `Flow.Subscriber` are forwarded to the S
 ```
 
 ```
-@ServerEndpoint("/echo")
+@ServerEndpoint(
+        value = "/echo",
+        encoders = { UppercaseCodec.class },
+        decoders = { UppercaseCodec.class },
+        configurator = ServerConfigurator.class
+)
 public class EchoEndpoint {
+    private static final Logger LOGGER = Logger.getLogger(EchoEndpoint.class.getName());
 
     @OnOpen
     public void onOpen(Session session) throws IOException {
-        session.getBasicRemote().sendText("onOpen");
+        LOGGER.info("OnOpen called");
     }
 
     @OnMessage
     public void echo(Session session, String message) throws IOException {
-        session.getBasicRemote().sendText(message + " (from your server)");
+        LOGGER.info("OnMessage called with '" + message + "'");
+        session.getBasicRemote().sendText(message);
     }
 
     @OnError
     public void onError(Throwable t) {
+        LOGGER.info("OnError called");
     }
 
     @OnClose
     public void onClose() {
+        LOGGER.info("OnClose called");
     }
 }
 ```
