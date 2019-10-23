@@ -16,10 +16,42 @@ In order to support JSR 356 in Helidon, we need to limit Netty's involvement in 
 
 ## Connection Upgrades
 
+A connection upgrade starts a regular HTTP request with some special headers. As stated above, this request must be forward it to Tyrus for it to intervene in the upgrade process: this can be accomplished by simply setting up the regular Netty pipeline without any special handlers for WebSockets. 
+
+The response to this initial upgrade request _needs to be interecepted_ by Helidon in order to detect a successful upgrade, in which case, Netty's pipeline needs to be modified so that WebSockets can be relayed over the now upgraded connection. In particular, HTTP handlers in Netty's pipeline need to be replaced by handlers capable of relaying WebSocket messages.
+
 ## Relaying Messages
+
+After a connection is upgraded, WebSocket messages are allowed to flow over a full-duplex channel. These messages are intended to be processed by Tyrus and must not be interpreted by Netty. After updating the Netty pipeline accordingly, Helidon's implementation of Tyrus' SPI can simply register a `Flow.Publisher` for server-to-client messages and a `Flow.Subscriber` for client-to-server ones. This is the responsibility of the `TyrusSupport` class --akin to `JerseySupport`.
+
+
 
 ## Challenges
 
+## Sample WebSocket Handler
+```
+@ServerEndpoint("/echo")
+public class EchoEndpoint {
+
+    @OnOpen
+    public void onOpen(Session session) throws IOException {
+        session.getBasicRemote().sendText("onOpen");
+    }
+
+    @OnMessage
+    public void echo(Session session, String message) throws IOException {
+        session.getBasicRemote().sendText(message + " (from your server)");
+    }
+
+    @OnError
+    public void onError(Throwable t) {
+    }
+
+    @OnClose
+    public void onClose() {
+    }
+}
+```
 ## Prototype Location
 
 
