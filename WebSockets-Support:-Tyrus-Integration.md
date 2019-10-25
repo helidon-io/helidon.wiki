@@ -26,6 +26,31 @@ After a connection is upgraded, WebSocket messages are allowed to flow over a fu
 
 Any messages received by the registered `Flow.Subscriber` are forwarded to the SPI's `ReadHandler` for processing; conversely, any messages written to the SPI's `Writer` are forwarded to the registered `Flow.Publisher` for delivery.
 
+## Helidon DataChunk's
+
+Publishers and subscribers in Helidon use the type `DataChunk`. In order to support JSR 356 `CompletionHandler`, `DataChunk` needs to be extended with a _write listener_. This listener needs to invoke the API's completion handler when the data is successfully written to the connection. Each message send from the server needs to provide an instance of `CompletionHandler`. 
+
+Outline of changes to `DataChunk`:
+
+```
+new DataChunk() {
+    private boolean isReleased = false;
+    private CompletableFuture<DataChunk> writeFuture;****
+
+    // ...
+
+    @Override
+    public void writeFuture(CompletableFuture<DataChunk> writeFuture) {
+        this.writeFuture = writeFuture;
+    }
+
+    @Override
+    public Optional<CompletableFuture<DataChunk>> writeFuture() {
+        return Optional.ofNullable(writeFuture);
+    }
+};
+```
+
 
 ## Sample WebSocket Handler
 
