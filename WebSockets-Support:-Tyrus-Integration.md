@@ -28,14 +28,14 @@ Any messages received by the registered `Flow.Subscriber` are forwarded to the S
 
 ## Helidon DataChunk's
 
-Publishers and subscribers in Helidon use the type `DataChunk`. In order to support JSR 356's `CompletionHandler`, `DataChunk` needs to be extended with a _write listener_. This listener must invoke the completion handler when the data is successfully written to the connection (or an error occurs). Each message sent from the server provides an instance of `CompletionHandler` --in fact, only when the handler is called is Tyrus allowed to re-use byte buffers.
+Publishers and subscribers in Helidon use the type `DataChunk`. In order to support JSR 356's `CompletionHandler`, `DataChunk` needs to be extended with a _write listener_. This listener must invoke the completion handler when the data is successfully written to the connection (or an error occurs). Each message sent from the server provides an instance of `CompletionHandler` --in fact, only when the handler is called is Tyrus allowed to re-use its byte buffers.
 
 Outline of changes to `DataChunk`:
 
 ```
 new DataChunk() {
     private boolean isReleased = false;
-    private CompletableFuture<DataChunk> writeFuture;
+    private CompletableFuture<DataChunk> writeFuture;      // write listener
 
     // ...
 
