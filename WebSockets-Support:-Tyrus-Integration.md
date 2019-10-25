@@ -28,14 +28,14 @@ Any messages received by the registered `Flow.Subscriber` are forwarded to the S
 
 ## Helidon DataChunk's
 
-Publishers and subscribers in Helidon use the type `DataChunk`. In order to support JSR 356 `CompletionHandler`, `DataChunk` needs to be extended with a _write listener_. This listener needs to invoke the API's completion handler when the data is successfully written to the connection. Each message send from the server needs to provide an instance of `CompletionHandler`. 
+Publishers and subscribers in Helidon use the type `DataChunk`. In order to support JSR 356's `CompletionHandler`, `DataChunk` needs to be extended with a _write listener_. This listener must invoke the completion handler when the data is successfully written to the connection (or an error occurs). Each message sent from the server provides an instance of `CompletionHandler` --in fact, only when the handler is called is Tyrus allowed to re-use byte buffers.
 
 Outline of changes to `DataChunk`:
 
 ```
 new DataChunk() {
     private boolean isReleased = false;
-    private CompletableFuture<DataChunk> writeFuture;****
+    private CompletableFuture<DataChunk> writeFuture;
 
     // ...
 
@@ -50,7 +50,6 @@ new DataChunk() {
     }
 };
 ```
-
 
 ## Sample WebSocket Handler
 
@@ -98,19 +97,17 @@ public class EchoEndpoint {
 
 ![](https://user-images.githubusercontent.com/5586231/67407982-4e531000-f586-11e9-9aa1-fe6a55d00cf9.png)
 
-## Challenges
+## Unit Test in Java
 
-* Handling of Helidon's vs Tyrus' paths when registering WebSocket server endpoints
+https://github.com/spericas/helidon/blob/tyrus/webserver/tyrus/src/test/java/io/helidon/webserver/tyrus/TyrusSupportTest.java
 
-* Support for SPI's `CompletionHandler` using just Publishers/Subscribers
+## Not Covered in Prototype
 
-* Helidon tracing
+* Sessions 
 
-## Not Yet Covered
+* WebSocket client API/SPI
 
-* WebSocket client API and SPI
-
-* Sessions
+* Tracing
 
 * Security and TLS
 
