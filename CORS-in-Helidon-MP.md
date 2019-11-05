@@ -15,7 +15,13 @@ Application developers can configure access to these resources via configuration
 
 ## The CrossOrigin annotation
 
-Using the `@CrossOrigin` annotation is one way for developers to configure CORS in MP. 
+Using the `@CrossOrigin` annotation is one way for developers to configure CORS in MP. It is the preferred way of configuration if only certain resources participate in CORS. The following is an example of this annotation:
+
+```
+@CrossOrigin(value = {"http://foo.bar", "http://bar.foo"},
+             allowHeaders = {"X-foo", "X-bar"},
+             allowMethods = {HttpMethod.DELETE, HttpMethod.PUT})
+```
 
 ## How can CORS be implemented in MP
 
