@@ -23,6 +23,8 @@ Using the `@CrossOrigin` annotation is one way for developers to configure CORS 
              allowMethods = {HttpMethod.DELETE, HttpMethod.PUT})
 ```
 
+This annotation states that the resource associated with it (more on this later) shall accept access from the origins `http://foo.bar` and `http://bar.foo` using `DELETE` or `PUT` and with the non-standard headers `X-foo` and `X-bar`.
+
 ## How can CORS be implemented in MP
 
 ## Configuring CORS
