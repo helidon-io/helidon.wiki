@@ -36,18 +36,15 @@ static public class CorsResource2 {
     @CrossOrigin(value = {"http://foo.bar", "http://bar.foo"},
                  allowHeaders = {"X-foo", "X-bar"},
                  allowMethods = {HttpMethod.DELETE, HttpMethod.PUT})
-    public String options() {
-        return "options";
+    public void options() {
     }
 
     @DELETE
-    public String deleteCors() {
-        return "deleteCors";
+    public void deleteCors() {
     }
 
     @PUT
-    public String putCors() {
-        return "putCors";
+    public void putCors() {
     }
 }
 
