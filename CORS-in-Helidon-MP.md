@@ -23,7 +23,35 @@ Using the `@CrossOrigin` annotation is one way for developers to configure CORS 
              allowMethods = {HttpMethod.DELETE, HttpMethod.PUT})
 ```
 
-This annotation states that the resource associated with it (more on this later) shall accept access from the origins `http://foo.bar` and `http://bar.foo` using `DELETE` or `PUT` and with the non-standard headers `X-foo` and `X-bar`.
+This annotation states that the resource associated with it (more on this later) shall accept access from the origins `http://foo.bar` and `http://bar.foo` using `DELETE` or `PUT` and that requests can include the non-standard headers `X-foo` and `X-bar`.
+
+Given that the `CrossOrigin` annotation lists allowed HTTP methods, it seems inappropriate to associate it with a single JAX-RS resource method for, say, either `DELETE` or `PUT` --note that a JAX-RS resource method cannot be annotated with more than one HTTP method annotation. Moving the annotation to the resource class helps but prevents subresources (whose methods are part of the same class) from providing different configuration. An alternative, which also connects to how the CORS protocol actually works, is for developers to provide a resource for `OPTIONS` and place the `CrossOrigin` annotation there. For example,
+
+```
+@RequestScoped
+@Path("/cors2")
+static public class CorsResource2 {
+
+    @OPTIONS
+    @CrossOrigin(value = {"http://foo.bar", "http://bar.foo"},
+                 allowHeaders = {"X-foo", "X-bar"},
+                 allowMethods = {HttpMethod.DELETE, HttpMethod.PUT})
+    public String options() {
+        return "options";
+    }
+
+    @DELETE
+    public String deleteCors() {
+        return "deleteCors";
+    }
+
+    @PUT
+    public String putCors() {
+        return "putCors";
+    }
+}
+
+```
 
 ## How can CORS be implemented in MP
 
