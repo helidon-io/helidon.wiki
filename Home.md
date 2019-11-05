@@ -1,4 +1,4 @@
-![frank the bird](https://github.com/oracle/helidon-site/blob/master/brand-assets/logos/Primary/Primary_logo_blue.png?raw=true)
+![frank the bird](https://github.com/oracle/helidon-site/blob/master/graphics/logos/Primary/Primary_logo_blue.png?raw=true)
 # Welcome to the Helidon wiki!
 
 * **[Helidon FAQ](https://github.com/oracle/helidon/wiki/FAQ)**
