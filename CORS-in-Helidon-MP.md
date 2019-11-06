@@ -77,7 +77,7 @@ cors:
       allow-methods: ["DELETE", "PUT"]
 ```
 
-The config snippet above has entries for two _path prefixes_, namely `/cors1` and `/cors2`. Any request whose URI matches the prefix `/cors1` would allow any origin and any method, while any request whose URI matches `/cors2` would allow a restricted list of origins and methods. 
+The config snippet above has entries for two _path prefixes_, namely `/cors1` and `/cors2`. Any request whose URI matches the prefix `/cors1` would allow all origins and all methods, while any request whose URI matches `/cors2` would allow only a restricted list of origins and methods. 
 
 Helidon SE support for CORS can use a similar form of configuration in the absence of annotations and IoC. 
 
