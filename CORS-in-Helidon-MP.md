@@ -65,6 +65,20 @@ For more information see [iii].
 
 ## Configuring CORS
 
+When a large number of application resources require CORS configuration, it is more convenient for developers to provide this metadata in config. For example,
+
+```
+cors:
+    - path-prefix: /cors1
+      allow-origins: ["*"]
+      allow-methods: ["*"]
+    - path-prefix: /cors2
+      allow-origins: ["http://foo.bar", "http://bar.foo"]
+      allow-methods: ["DELETE", "PUT"]
+```
+
+The config snippet above has entries for two path _prefixes_, namely `/cors1` and `/cors2`. Any request whose URI matches the prefix `/cors1` would allow any origin and any method, while any request whose URI matches `/cors2` would allow a restricted list of origins and methods.
+
 ## Conclusions
 
 ## References
