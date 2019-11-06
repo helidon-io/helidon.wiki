@@ -77,7 +77,16 @@ cors:
       allow-methods: ["DELETE", "PUT"]
 ```
 
-The config snippet above has entries for two _path prefixes_, namely `/cors1` and `/cors2`. Any request whose URI matches the prefix `/cors1` would allow all origins and all methods, while any request whose URI matches `/cors2` would allow only a restricted list of origins and methods. 
+The config snippet above has entries for two _path prefixes_, namely `/cors1` and `/cors2`. Any request whose URI matches the prefix `/cors1` would allow all origins and all methods, while any request whose URI matches `/cors2` would allow only a restricted list of origins and methods. Alternatively, we can use `microprofile-config.properties` as follows:
+
+```
+cors.0.path-prefix=/cors1
+cors.0.allow-origins=*
+cors.0.allow-methods=*
+cors.1.path-prefix=/cors2
+cors.1.allow-origins=http://foo.bar, http://bar.foo
+cors.1.allow-methods=DELETE, PUT
+```
 
 Helidon SE support for CORS can use a similar form of configuration in the absence of annotations and IoC. 
 
