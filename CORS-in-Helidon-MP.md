@@ -77,7 +77,9 @@ cors:
       allow-methods: ["DELETE", "PUT"]
 ```
 
-The config snippet above has entries for two _path prefixes_, namely `/cors1` and `/cors2`. Any request whose URI matches the prefix `/cors1` would allow all origins and all methods, while any request whose URI matches `/cors2` would allow only a restricted list of origins and methods. Alternatively, we can use `microprofile-config.properties` as follows:
+The config snippet above has entries for two _path prefixes_, namely `/cors1` and `/cors2`. Any request whose URI matches the prefix `/cors1` would allow all origins and all methods, while any request whose URI matches `/cors2` would allow only a restricted list of origins and methods. 
+
+Alternatively, this configuration can be provided as properties in `microprofile-config.properties` as follows:
 
 ```
 cors.0.path-prefix=/cors1
