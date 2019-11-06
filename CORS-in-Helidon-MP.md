@@ -55,11 +55,22 @@ Preflight requests in CORS use `OPTIONS` as the means to confirm access before e
 
 ## How can CORS be implemented in MP
 
+In order to validate actual requests and process preflight requests, Helidon needs a container filter that inspects headers and makes decisions. There are 3 types of requests:
+
+1. Normal: these are not related to CORS and are simply passed to the next filter in the chain. All CORS requests must include an `Origin` header.
+2. Actual: an actual CORS request that is simple or has already been "preflown". 
+3. Preflight: a CORS request with `OPTIONS` used by a user agent to check access before the actual request is submitted.
+
+For more information see [iii].
+
 ## Configuring CORS
 
 ## Conclusions
 
 ## References
 
-* https://en.wikipedia.org/wiki/Same-origin_policy
-* https://www.w3.org/TR/cors/
+[i] https://en.wikipedia.org/wiki/Same-origin_policy
+
+[ii] https://www.w3.org/TR/cors/
+
+[iii] https://github.com/spericas/helidon/blob/cors/microprofile/cors/src/main/java/io/helidon/microprofile/cors/CrossOriginFilter.java 
