@@ -1,17 +1,17 @@
 
 ## What is CORS?
 
-CORS stands for Cross-Origin Resource Sharing. The _same origin policy_ has been around for many years as an attempt to prevent potentially malicious Web applications from accessing unauthorized resources. Under this policy, Web applications in browsers are only allowed access to resources _only if_ they are located at the same origin from which the application was served. This policy is enforced during the execution of `XMLHttpRequest` or the `Fetch` API in JavaScript.
+CORS stands for Cross-Origin Resource Sharing. The _same origin policy_ has been around for many years as an attempt to control access to resources located at different domains. Under this policy, Web applications running in browsers are only allowed access to resources _only if_ they are located at the same origin from which the application was served. This policy is enforced during the execution of `XMLHttpRequest` or the `Fetch` API in JavaScript.
 
 There are, however, valid use cases to access resources across domains that need a special protocol that enforces some commonly accepted rules. All major Web browsers provide support for CORS today.
 
-CORS distinguishes between two type of requests: simple (or actual) and not simple. Roughly speaking, a simple request is a `GET`, a `HEAD` or a form `POST`; anything else (such as a `PUT` with a JSON payload) is regarded as not simple. All simple requests can be submitted directly while all others require a so-called preflight request, whereby the user agent (browser) requests permission using the `OPTIONS` method before submitting the actual request. If a server does not approve the preflight request, the final request is never submitted. 
+CORS distinguishes between two type of requests: simple and not simple. Roughly speaking, a simple request is a `GET`, a `HEAD` or a form `POST`; anything else (such as a `PUT` with a JSON payload) is regarded as not simple. All simple requests can be submitted directly (with the correct headers) while all others require a so-called preflight request, whereby the browser requests permission using the `OPTIONS` method before submitting the actual request. If a server does not approve the preflight request, the final request is never submitted. 
 
 ## Why add support for CORS in Helidon?
 
-Many modern Web applications need to access resources provided by a Helidon application even if the application itself is not served from the same domain. Although it is possible for any Helidon application to implement its own support for CORS, there are common tasks (such as processing preflight requests) that can be provided in a Helidon module. 
+Many modern Web applications need to access resources provided by a Helidon service even if the application itself is not served from the same domain. Although it is possible for any Helidon application to implement its own support for CORS, there are common tasks (such as processing preflight requests) that can be provided in a Helidon module. 
 
-Application developers can configure access to these resources via configuration or via metadata stored in annotations. Annotations are self-contained and co-located with the resource handlers themselves, while configuration is more useful when multiple resources are to be configured at once.
+Application developers can configure access to these resources via configuration or via metadata stored in annotations. Annotations are self-contained and co-located with the resource handlers themselves, while external configuration is more useful when multiple resources are to be configured at once.
 
 ## The CrossOrigin annotation
 
@@ -25,7 +25,7 @@ Using the `@CrossOrigin` annotation is one way for developers to configure CORS 
 
 This annotation states that the resource associated with it (more on this later) shall accept access from the origins `http://foo.bar` and `http://bar.foo` using `DELETE` or `PUT` and that requests can include the non-standard headers `X-foo` and `X-bar`.
 
-Given that the `CrossOrigin` annotation lists allowed HTTP methods, it seems inappropriate to associate it with a single JAX-RS resource method for, say, either `DELETE` or `PUT` --note that a JAX-RS resource method cannot be annotated with more than one HTTP method annotation. Moving the annotation to the resource class helps but prevents subresources (whose methods are part of the same class) from providing different configuration. An alternative, which also connects to how the CORS protocol actually works, is for developers to provide a resource for `OPTIONS` and place the `CrossOrigin` annotation there. For example,
+Given that the `CrossOrigin` annotation lists allowed HTTP methods, it seems inappropriate to associate it with a single JAX-RS resource method for, say, either `DELETE` or `PUT` --note that a JAX-RS resource method cannot be annotated with more than one HTTP method. Moving the annotation to the resource class helps but prevents subresources (whose methods are part of the same class) from providing different configuration. An alternative, which also connects to how the CORS protocol actually works, is for developers to provide a resource for `OPTIONS` and place the `CrossOrigin` annotation there. For example,
 
 ```
 @RequestScoped
@@ -41,14 +41,17 @@ static public class CorsResource2 {
 
     @DELETE
     public void deleteCors() {
+        // delete logic here
     }
 
     @PUT
     public void putCors() {
+        // put logic here
     }
 }
-
 ```
+
+Preflight requests in CORS use `OPTIONS` as the means to confirm access before executing the final request. Overriding the `OPTIONS` method above has another benefit: by default JAX-RS implementations are required to provide a _default_ `OPTIONS` method if one is not defined, which is naturally incompatible with the CORS protocol. By having developers override this method as part of CORS, we also ensure that those default implementations are not triggered.
 
 ## How can CORS be implemented in MP
 
