@@ -98,6 +98,12 @@ cors.1.allow-methods=DELETE, PUT
 
 It should be possible to add support for CORS in Helidon SE using a configuration similar to the one in the previous section and either explicitly or implicitly injecting a `CorsSupport` service in the SE pipeline. 
 
+## Helidon MP Implementation
+
+A Helidon MP implementation of the design described in this document is available here:
+
+https://github.com/spericas/helidon/blob/cors/microprofile/cors/
+
 ## References
 
 [i] https://en.wikipedia.org/wiki/Same-origin_policy
