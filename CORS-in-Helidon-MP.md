@@ -92,7 +92,7 @@ cors.1.allow-origins=http://foo.bar, http://bar.foo
 cors.1.allow-methods=DELETE, PUT
 ```
 
-> _One problem with this approach is that, if multiple applications are supported and they share a path such as `/cors1` or `/cors2`, this configuration will apply to both. One possibility is to include application paths in the configuration, e.g. in this case require `/app/cors1` and `/app/cors2` instead._
+> _One problem with this approach is that, if multiple applications are supported and they share a path such as `/cors1` or `/cors2`, this configuration will apply to all of them. One possibility is to include application paths in the configuration, e.g. in this case require `/app/cors1` and `/app/cors2` instead._
 
 ## Helidon SE
 
