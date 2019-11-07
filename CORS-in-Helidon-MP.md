@@ -1,7 +1,7 @@
 
 ## What is CORS?
 
-CORS stands for Cross-Origin Resource Sharing. The _same origin policy_ has been around for many years as an attempt to control access to resources located at different domains. Under this policy, Web applications running in browsers are only allowed access to resources _only if_ they are located at the same origin from which the application was served. This policy is enforced during the execution of `XMLHttpRequest` or the `Fetch` API in JavaScript.
+CORS stands for Cross-Origin Resource Sharing. The _same origin policy_ has been around for many years as an attempt to control access to resources located at different domains. Under this policy, Web applications running in browsers are allowed access to resources _only if_ they are located at the same origin from which the application was served. This policy is enforced during the execution of `XMLHttpRequest` or the `Fetch` API in JavaScript.
 
 There are, however, valid use cases to access resources across domains that need a special protocol that enforces some commonly accepted rules. All major Web browsers provide support for CORS today.
 
@@ -25,7 +25,7 @@ Using the `@CrossOrigin` annotation is one way for developers to configure CORS 
 
 This annotation states that the resource associated with it (more on this later) shall accept access from the origins `http://foo.bar` and `http://bar.foo` using `DELETE` or `PUT` and that requests can include the non-standard headers `X-foo` and `X-bar`.
 
-Given that the `CrossOrigin` annotation lists allowed HTTP methods, it seems inappropriate to associate it with a single JAX-RS resource method for, say, either `DELETE` or `PUT` --note that a JAX-RS resource method cannot be annotated with more than one HTTP method. Moving the annotation to the resource class helps but prevents subresources (whose methods are part of the same class) from providing different configuration. An alternative, which also connects to how the CORS protocol actually works, is for developers to provide a resource for `OPTIONS` and place the `CrossOrigin` annotation there. For example,
+Given that the `CrossOrigin` annotation lists allowed HTTP methods, it seems inappropriate to associate it with a single JAX-RS resource method for, say, either `DELETE` or `PUT` in this example --note that a JAX-RS resource method cannot be annotated with more than one HTTP method. Moving the annotation to the resource class itself helps as longs as there are no subresources in the class that require a different configuration. An alternative, which also connects to how the CORS protocol actually works, is for developers to provide a resource for `OPTIONS` and place the `CrossOrigin` annotation there. For example,
 
 ```
 @RequestScoped
@@ -51,7 +51,9 @@ static public class CorsResource2 {
 }
 ```
 
-Preflight requests in CORS use `OPTIONS` as the means to confirm access before executing the final request. Overriding the `OPTIONS` method above has another benefit: by default JAX-RS implementations are required to provide a _default_ `OPTIONS` method if one is not defined, which is naturally incompatible with the CORS protocol. By having developers override this method as part of CORS, we also ensure that those default implementations are not triggered.
+Preflight requests in CORS use `OPTIONS` as the means to confirm access before executing the final request. Overriding the `OPTIONS` method above has another benefit: by default JAX-RS implementations are required to provide a _default_ `OPTIONS` method if one is not defined, and whose definition is incompatible with the CORS protocol. By having developers override this method as part of CORS, we also ensure that those default implementations are not triggered.
+
+> _Considering that a list of methods is typically part of the annotation's metadata, is there a better location for `CrossOrigin`?_
 
 ## How can CORS be implemented in MP
 
@@ -61,7 +63,7 @@ In order to validate actual requests and process preflight requests, Helidon nee
 2. Actual: an actual CORS request that is simple or has already been "preflown". 
 3. Preflight: a CORS request with `OPTIONS` used by a user agent to check access before the actual request is submitted.
 
-For more information see [iii].
+For more information see the implementation in [iii].
 
 ## Configuring CORS
 
@@ -90,7 +92,11 @@ cors.1.allow-origins=http://foo.bar, http://bar.foo
 cors.1.allow-methods=DELETE, PUT
 ```
 
-Helidon SE support for CORS can use a similar form of configuration in the absence of annotations and IoC. 
+> _One problem with this approach is that, if multiple applications are supported and they share a path such as `/cors1` or `/cors2`, this configuration will apply to both. One possibility is to include application paths in the configuration, e.g. in this case require `/app/cors1` and `/app/cors2` instead._
+
+## Helidon SE
+
+It should be possible to add support for CORS in Helidon SE using a configuration similar to the one in the previous section and either explicitly or implicitly injecting a `CorsSupport` service in the SE pipeline. 
 
 ## References
 
