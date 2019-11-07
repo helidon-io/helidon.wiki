@@ -55,7 +55,7 @@ Preflight requests in CORS use `OPTIONS` as the means to confirm access before e
 
 > _Considering that a list of methods is typically part of the annotation's metadata, is there a better location for `CrossOrigin`?_
 
-## How can CORS be implemented in MP
+## How can CORS be implemented in MP?
 
 In order to validate actual requests and process preflight requests, Helidon needs a container filter that inspects headers and makes decisions. There are 3 types of requests:
 
