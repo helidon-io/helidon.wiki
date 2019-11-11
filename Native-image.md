@@ -19,6 +19,7 @@ Status:
 | ---------------------- |:---------------------:|:----------------------:|
 | `webserver`            | HTTP server           | ✅                     |
 | `media-jsonp-server`   | JSON-P suppport       | ✅                     |
+| `media-jsonb-server`   | JSON-B suppport       | 👍                     |
 | `config`               | Configuration         | ✅                     |
 | `config-yaml`          | YAML file support     | ✅ |
 | `config-object-mapping`| Object mapping support | 🛑 |
