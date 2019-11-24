@@ -12,6 +12,7 @@ Status:
 ⏳  - `native-image` does not work (and we are working on it!)
 
 🛑  - `native-image` does not work (and will not work for now)
+❓  - `native-image` not yet tested
 
 ## This is a work in progress, the list is incomplete
 
