@@ -118,6 +118,8 @@ Helidon MP
 ----
 | Module                    | Description           | `native-image` status  |
 | ------------------------- |:----------------------|:----------------------:|
+|`microprofile-cdi`         | CDI                   | ⏳ |
+|`microprofile-server`      | Server Impl           | ⏳ |
 |`microprofile-access-log`  | Access Log Support    | ⏳ |
 |`microprofile-config`      | Configuration Spec Impl | ⏳ |
 |`microprofile-fault-tolerance`| Fault Tolerance Spec Impl | ⏳ |
@@ -128,7 +130,6 @@ Helidon MP
 |`microprofile-openapi`     | OpenAPI Spec Impl     | ⏳ |
 |`microprofile-rest-client` | REST-Client Spec Impl | ⏳ |
 |`microprofile-security`    | Security Support      | ⏳ |
-|`microprofile-server`      | Server Impl (CDI)     | ⏳ |
 |`microprofile-tracing`     | Tracing Spec Impl     | ⏳ |
 
 Helidon gRPC
