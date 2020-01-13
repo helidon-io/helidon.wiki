@@ -55,6 +55,9 @@ This is required for the Jersey client to work. We have seen this working withou
 
 # Helidon 2
 *This list is valid for Helidon 2.0 and newer ONLY*
+
+Current list is valid for `master` branch (until the release of Helidon 2.0.0).
+
 Support will NOT be backported into 1.x branch, due to required backward incompatible
 changes in MP implementation.
 
