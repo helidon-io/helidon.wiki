@@ -127,12 +127,12 @@ Helidon MP
 |`microprofile-config`      | Configuration Spec Impl | 👍 |
 |`microprofile-fault-tolerance`| Fault Tolerance Spec Impl | 👍 |
 |`microprofile-health`      | Health Spec Impl      | 👍 |
-|`microprofile-jwt-auth`    | JWT-Auth Spec Impl    | ⏳ |
+|`microprofile-jwt-auth`    | JWT-Auth Spec Impl    | 👍 |
 |`microprofile-metrics`     | Metrics Spec Impl     | 👍 |
 |`microprofile-oidc`        | OIDC Security Support | ⏳ |
 |`microprofile-openapi`     | OpenAPI Spec Impl     | ⏳ |
 |`microprofile-rest-client` | REST-Client Spec Impl *1 | 🔶 |
-|`microprofile-security`    | Security Support      | ⏳ |
+|`microprofile-security`    | Security Support      | 👍 |
 |`microprofile-tracing`     | Tracing Spec Impl     | 👍 |
 
 *1 - MP REST-Client: calling a default method on an interface does not work (limitations of native image due to complicated method reference implementation).
