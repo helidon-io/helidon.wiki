@@ -67,49 +67,49 @@ Helidon SE
 | Module                    | Description           | `native-image` status  |
 | ------------------------- |:----------------------|:----------------------:|
 |`config`                   | Configuration         | ✅                     |
-|`config-encryption`        | Encrypt secrets in config | 👍 |
+|`config-encryption`        | Encrypt secrets in config | ✅ |
 |`config-etcd`              | etcd config source    | ❓ |
 |`config-git`               | git config source     | ❓ |
 |`config-hocon`             | hocon config source   | 👍 |
-|`config-object-mapping`    | Object mapping support | 🛑 |
+|`config-object-mapping`    | Object mapping support | ✅ |
 |`config-yaml`              | YAML config source    | ✅ |
 |`health`                   | Health check support  | ✅ |
 |`health-checks`            | Health checks (built-in) | ✅ |
 |`jersey-client`            | Jersey client   *1    | 🔶 |
-|`jersey-media-jsonp`       | Jersey JSON-P         | 👍 |
+|`jersey-media-jsonp`       | Jersey JSON-P         | ✅ |
 |`jersey-server`            | Jersey server   *1    | 🔶 |
 |`media-jackson-server`     | Jackson suppport      | 👍                     |
 |`media-jsonb-server`       | JSON-B suppport       | 👍                     |
 |`media-jsonp-server`       | JSON-P suppport       | ✅                     |
 |`metrics`                  | Metric support        | ✅ |
 |`metrics-prometheus`       | Prometheus client support | ❓ |
-|`openapi`                  | OpenAPI support       | ❓ |
-|`security`                 | Security              | 👍  |
-|`security-abac-policy`     | ABAC provider         | 👍 |
+|`openapi`                  | OpenAPI support       | ✅ |
+|`security`                 | Security              | ✅  |
+|`security-abac-policy`     | ABAC provider         | ✅ |
 |`security-abac-policy-el`  | ABAC extension for Expression language | ❓ |
-|`security-abac-role`       | ABAC extension for RBAC | 👍 |
-|`security-abac-scope`      | ABAC extension for scopes | 👍 |
+|`security-abac-role`       | ABAC extension for RBAC | ✅ |
+|`security-abac-scope`      | ABAC extension for scopes | ✅ |
 |`security-abac-time`       | ABAC extension for time based rules | ❓ |
-|`security-integration-jersey`| Security integration with Jersey server | 👍 |
-|`security-integration-jersey-client`| Security integration with Jersey client | 👍 |
-|`security-integration-webserver`| Security integration with webserver | 👍 |
-|`security-providers-abac`  | ABAC provider         | 👍 |
+|`security-integration-jersey`| Security integration with Jersey server | ✅ |
+|`security-integration-jersey-client`| Security integration with Jersey client | ✅ |
+|`security-integration-webserver`| Security integration with webserver | ✅ |
+|`security-providers-abac`  | ABAC provider         | ✅ |
 |`security-providers-google-login`| Google login button support | ❓ |
 |`security-providers-header`| Header based security | ❓ |
-|`security-providers-http-auth`| HTTP Basic authentication provider | 👍 |
+|`security-providers-http-auth`| HTTP Basic authentication provider | ✅ |
 |`security-providers-http-sign`| HTTP Signatures provider | 👍 |
 |`security-providers-idcs-mapper`| IDCS role mapping | ❓ |
 |`security-providers-jwt`   | JWT provider (use OIDC) | ❓ |
-|`security-providers-oidc`  | Open ID Connect provider | 👍 |
-|`tracing`                  | Tracing builder       | 👍 |
-|`tracing-jaeger`           | Jaeger tracing support | 👍  |
-|`tracing-jersey`           | Tracing support for Jersey server | 👍 |
-|`tracing-jersey-client`    | Tracing support for Jersey client | 👍 |
+|`security-providers-oidc`  | Open ID Connect provider | ✅ |
+|`tracing`                  | Tracing builder       | ✅ |
+|`tracing-jaeger`           | Jaeger tracing support | ✅  |
+|`tracing-jersey`           | Tracing support for Jersey server | ✅ |
+|`tracing-jersey-client`    | Tracing support for Jersey client | ✅ |
 |`tracing-zipkin`           | Zipkin tracing support | 👍  |
 |`webclient-jaxrs`          | Helidon extension of Jersey client | 👍 |
 |`webserver`                | HTTP Server           | ✅ |
-|`webserver-access-log`     | Access Log            | 👍 |
-|`webserver-jersey`         | Jersey support        | 👍 |
+|`webserver-access-log`     | Access Log            | ✅ |
+|`webserver-jersey`         | Jersey support        | ✅ |
 
 _*1: Jersey Server and Client_:
  Jersey core currently contains a dependency on "rendered image writer" - this depends on Image I/O. As a result, you can build 
@@ -121,19 +121,19 @@ Helidon MP
 ----
 | Module                    | Description           | `native-image` status  |
 | ------------------------- |:----------------------|:----------------------:|
-|`microprofile-cdi`         | CDI                   | 👍 |
-|`microprofile-server`      | Server Impl           | 👍 |
-|`microprofile-access-log`  | Access Log Support    | 👍 |
-|`microprofile-config`      | Configuration Spec Impl | 👍 |
-|`microprofile-fault-tolerance`| Fault Tolerance Spec Impl | 👍 |
-|`microprofile-health`      | Health Spec Impl      | 👍 |
-|`microprofile-jwt-auth`    | JWT-Auth Spec Impl    | 👍 |
-|`microprofile-metrics`     | Metrics Spec Impl     | 👍 |
-|`microprofile-oidc`        | OIDC Security Support | ⏳ |
-|`microprofile-openapi`     | OpenAPI Spec Impl     | ⏳ |
+|`microprofile-cdi`         | CDI                   | ✅ |
+|`microprofile-server`      | Server Impl           | ✅ |
+|`microprofile-access-log`  | Access Log Support    | ✅ |
+|`microprofile-config`      | Configuration Spec Impl | ✅ |
+|`microprofile-fault-tolerance`| Fault Tolerance Spec Impl | ✅ |
+|`microprofile-health`      | Health Spec Impl      | ✅ |
+|`microprofile-jwt-auth`    | JWT-Auth Spec Impl    | ✅ |
+|`microprofile-metrics`     | Metrics Spec Impl     | ✅ |
+|`microprofile-oidc`        | OIDC Security Support | ✅ |
+|`microprofile-openapi`     | OpenAPI Spec Impl     | ✅ |
 |`microprofile-rest-client` | REST-Client Spec Impl *1 | 🔶 |
-|`microprofile-security`    | Security Support      | 👍 |
-|`microprofile-tracing`     | Tracing Spec Impl     | 👍 |
+|`microprofile-security`    | Security Support      | ✅ |
+|`microprofile-tracing`     | Tracing Spec Impl     | ✅ |
 
 *1 - MP REST-Client: calling a default method on an interface does not work (limitations of native image due to complicated method reference implementation).
 
