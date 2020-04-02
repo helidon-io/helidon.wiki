@@ -164,11 +164,11 @@ CDI extensions
 ---
 | Module                    | Description           | `native-image` status  |
 | ------------------------- |:----------------------|:----------------------:|
-|`integrations-cdi-datasource-hikaricp`| Hikari Data Source | ⏳ |
+|`integrations-cdi-datasource-hikaricp`| Hikari Data Source | 👍  |
 |`integrations-cdi-datasource-ucp`| Oracle UCP Data Source | ❓ |
-|`integrations-cdi-jta`     | JTA                   | ⏳ |
+|`integrations-cdi-jta`     | JTA                   | 👍  |
 |`integrations-cdi-eclipselink`| JPA - Eclipse Link | ❓ |
-|`integrations-cdi-hibernate`| JPA - Hibernate      | ⏳ |
+|`integrations-cdi-hibernate`| JPA - Hibernate      | 👍  |
 |`integrations-cdi-jedis`   | Jedis Support         | ❓ |
 |`integrations-cdi-oci-objectstorage`| Object Storage | ❓ |
 |`serviceconfiguration-api` |                       | ❓ |
