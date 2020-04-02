@@ -73,6 +73,7 @@ Helidon SE
 |`config-hocon`             | hocon config source   | 👍 |
 |`config-object-mapping`    | Object mapping support | ✅ |
 |`config-yaml`              | YAML config source    | ✅ |
+|`dbclient`                 | Helidon reactive DB client | ⏳ |
 |`health`                   | Health check support  | ✅ |
 |`health-checks`            | Health checks (built-in) | ✅ |
 |`jersey-client`            | Jersey client   *1    | 🔶 |
@@ -107,6 +108,7 @@ Helidon SE
 |`tracing-jersey-client`    | Tracing support for Jersey client | ✅ |
 |`tracing-zipkin`           | Zipkin tracing support | 👍  |
 |`webclient-jaxrs`          | Helidon extension of Jersey client | 👍 |
+|`webclient`                | Helidon reactive web client | ❓ |
 |`webserver`                | HTTP Server           | ✅ |
 |`webserver-access-log`     | Access Log            | ✅ |
 |`webserver-jersey`         | Jersey support        | ✅ |
