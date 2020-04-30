@@ -112,6 +112,7 @@ Helidon SE
 |`webserver`                | HTTP Server           | ✅ |
 |`webserver-access-log`     | Access Log            | ✅ |
 |`webserver-jersey`         | Jersey support        | ✅ |
+|`websocket`                | WebSocket support     | ✅ |
 
 _*1: Jersey Server and Client_:
  Jersey core currently contains a dependency on "rendered image writer" - this depends on Image I/O. As a result, you can build 
