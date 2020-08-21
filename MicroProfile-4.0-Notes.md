@@ -2,6 +2,10 @@
 
 ## [MicroProfile Config 2.0-M1](https://github.com/eclipse/microprofile-config/releases/tag/2.0-M1)
 
+Problem with backward compatibility (I think not justified): https://github.com/eclipse/microprofile-config/issues/593#issuecomment-677596717
+
+Added possibility to read subset of config as a class - similar to what we have with `Config.as(Something.class)` in Helidon SE - this is a lot of reflection to do (just see `helidon-config-object-mapping`...
+
 ## [MicroProfile Fault Tolerance 3.0-RC1](https://github.com/eclipse/microprofile-fault-tolerance/releases/tag/3.0-RC1)
 
 ## [MicroProfile Health 3.0-RC3](https://github.com/eclipse/microprofile-health/releases/tag/3.0-RC3)
