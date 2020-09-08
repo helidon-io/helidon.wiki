@@ -9,7 +9,7 @@ Added possibility to read subset of config as a class - similar to what we have 
 ## [MicroProfile Fault Tolerance 3.0-RC1](https://github.com/eclipse/microprofile-fault-tolerance/releases/tag/3.0-RC1)
 
 ## [MicroProfile Health 3.0-RC3](https://github.com/eclipse/microprofile-health/releases/tag/3.0-RC3)
-Seemingly minor impact on our implementation. Previously-deprecated annotation now removed. New support for a config value indicating the default status for `ready`.
+Seemingly minor impact on our implementation. Previously-deprecated annotation now removed. New support for a config value indicating the default status for `ready`. There was also some discussion about how the `/health/ready` endpoint should respond before the service is truly "started." We will want to make sure we do the right thing in that case.
 
 ## [MicroProfile JWT Authentication 1.2-RC1](https://github.com/eclipse/microprofile-jwt-auth/releases/tag/1.2-RC1)
 
