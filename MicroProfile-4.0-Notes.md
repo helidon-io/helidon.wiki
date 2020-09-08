@@ -9,12 +9,14 @@ Added possibility to read subset of config as a class - similar to what we have 
 ## [MicroProfile Fault Tolerance 3.0-RC1](https://github.com/eclipse/microprofile-fault-tolerance/releases/tag/3.0-RC1)
 
 ## [MicroProfile Health 3.0-RC3](https://github.com/eclipse/microprofile-health/releases/tag/3.0-RC3)
+Seemingly minor impact on our implementation. Previously-deprecated annotation now removed. New support for a config value indicating the default status for `ready`.
 
 ## [MicroProfile JWT Authentication 1.2-RC1](https://github.com/eclipse/microprofile-jwt-auth/releases/tag/1.2-RC1)
 
 ## [MicroProfile Metrics 3.0-RC1](https://github.com/eclipse/microprofile-metrics/releases/tag/3.0-RC1)
 
 ## [MicroProfile OpenAPI 2.0-RC2](https://github.com/eclipse/microprofile-open-api/releases/tag/2.0-RC2)
+Relatively minor changes to the spec. Previously-deprecated methods have been removed, `Model` interfaces no longer extend `Map` so we might be able to remove some extra work we did earlier to deal with that in the yaml/json mappings. We have layered on SmallRye's OpenAPI implementation and their master branch contains some reorganization -- nothing that makes too much work for us. 
 
 ## [MicroProfile OpenTracing 2.0-RC1](https://github.com/eclipse/microprofile-opentracing/releases/tag/2.0-RC1)
 
