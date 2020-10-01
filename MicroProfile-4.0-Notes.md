@@ -20,6 +20,8 @@ Seemingly minor impact on our implementation. Previously-deprecated annotation n
 ## [MicroProfile OpenAPI 2.0-RC2](https://github.com/eclipse/microprofile-open-api/releases/tag/2.0-RC2)
 Relatively minor changes to the spec. Previously-deprecated methods have been removed, `Model` interfaces no longer extend `Map` so we might be able to remove some extra work we did earlier to deal with that in the yaml/json mappings. We have layered on SmallRye's OpenAPI implementation and their master branch contains some reorganization -- nothing that makes too much work for us but there is some work to do here.
 
+Update 01 Oct 2020 - I have done some work on our SE code base to reflect the changes in the spec, changes in the SmallRye implementation (they have restructured what modules they build and some internals). While I do not have it completely working yet, I believe I am close. It looks as if we will need to revise approximately 15 files. There will be some additional work in our MP code but I have not looked at that very closely yet. 
+
 ## [MicroProfile OpenTracing 2.0-RC1](https://github.com/eclipse/microprofile-opentracing/releases/tag/2.0-RC1)
 
 ## [MicroProfile Rest Client 2.0-RC2](https://github.com/eclipse/microprofile-rest-client/releases/tag/2.0-RC2)
