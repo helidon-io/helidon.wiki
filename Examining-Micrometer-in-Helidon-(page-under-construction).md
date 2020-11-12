@@ -9,14 +9,14 @@ There are some terminology differences with Helidon metrics (inspired by MicroPr
 
 Micrometer meter types (equiv MP metric)
 
-Timer (Timer)
-Counter (Counter)
-Gauge (Gauge)
-DistributionSummary (Histogram)
-LongTaskTimer
-FunctionCounter
-FunctionTimer
-TimeGauge
+* Timer (Timer)
+* Counter (Counter)
+* Gauge (Gauge)
+* DistributionSummary (Histogram)
+* LongTaskTimer
+* FunctionCounter
+* FunctionTimer
+* TimeGauge
 
 ## Differences
 
