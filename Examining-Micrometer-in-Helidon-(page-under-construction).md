@@ -1,8 +1,27 @@
+# Intro
+## What is Micrometer
 Micrometer [1] is
 >  a simple facade over the instrumentation clients for the most popular monitoring systems
 
 with the aim of insulating application developers from particular metrics implementations and their APIs.
 
+## Micrometer elsewhere
+
+Recent discussions on the MicroProfile mailing list suggest that in an upcoming major release (likely MP Metrics 4.0), MP will adopt Micrometer as the (preferred) API.
+
+Quarkus supports MP and Micrometer but prefers the Micrometer API, and it provides a Quarkus extension which maps the MP metrics API to Micrometer.
+
+# Micrometer and Helidon metrics
+
+## Proposed plan
+1. Short-term: provide optional Helidon metrics modules (one for SE, one for MP) which implement the Micrometer API and annotations. Developers could write their apps to depend on the SE or MP Helidon Micrometer module instead of the original Helidon metrics SE or MP one. Such developers would use Maven `exclude` for the older module and declare a dependency on the Micrometer one. Internally, at first the new Helidon Micrometer module would essentially serve as an adapter from the Micrometer API to the existing Helidon metrics implementation.
+2. Medium-term:
+    1. rewrite the Helidon Micrometer modules so they were the main implementation, and
+    1. rewrite the original Helidon metrics modules so they were adapters to the new Micrometer-based implementations.
+We would maintain backward compatibility through the short- and medium-term steps.
+3. Longer-term: At a major Helidon release that is synchronized with the major release of MP which changes to the Micrometer API, change our bundles to include the Micrometer implementations instead of the original MP-based ones.
+
+### Terminology
 There are some terminology differences with Helidon metrics (inspired by MicroProfile metrics) but the key concepts are consistent. Notably, the term _meter_ refers to what MP refers to as a _metric_: the prescription to collect data of a given type (counter, timing, etc.) from a given point in the app. In Micrometer, a _metric_ is a single data observation of a meter.
 
 ## Similarities
