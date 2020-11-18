@@ -36,7 +36,7 @@ Using the Helidon SE quickstart:
     </dependency>
     ```
 1. Create an instance of `PrometheusMeterRegistry` during server start-up and register an endpoint at `/micrometer`:
-`Main#createRouting`
+    `Main#createRouting`
     ```java
         private static Routing createRouting(Config config) {
             MetricsSupport metrics = MetricsSupport.create();
@@ -54,9 +54,9 @@ Using the Helidon SE quickstart:
                     .build();
         }
     ```
-[1] Creates and saves the Prometheus Micrometer registry instance.  
-[2] Pass the registry to the service so it can create a meter (a counter of all `get` invocations).  
-[3] Set up the `/micrometer` endpoint which reports the contents of the Micrometer registry.
+    [1] Creates and saves the Prometheus Micrometer registry instance.  
+    [2] Pass the registry to the service so it can create a meter (a counter of all `get` invocations).  
+    [3] Set up the `/micrometer` endpoint which reports the contents of the Micrometer registry.
 1. Change `GreetService.java`:
     1. Change constructor:
         ```java
@@ -79,9 +79,9 @@ Using the Helidon SE quickstart:
                     .put("/greeting", this::updateGreetingHandler);
             }
          ```
-[1] Save the meter registry.  
-[2] Create the counter in the meter registry to count `get`s.  
-[3] Add a handler for all `get`s to update the counter.
+    [1] Save the meter registry.  
+    [2] Create the counter in the meter registry to count `get`s.  
+    [3] Add a handler for all `get`s to update the counter.
 
 # Next
 
