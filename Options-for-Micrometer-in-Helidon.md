@@ -21,9 +21,17 @@ A Micrometer _meter_ refers to what MP refers to as a _metric_: the prescription
 In Micrometer, a _metric_ is a single data observation of a meter.
 
 ### Registry
-In Micrometer, a _registry_ is a collection of meters (and their metrics) to be formatted for output in the same, particular way. For example, there could be one for Prometheus and one for OpenTelemetry. Individual meters are registered with a registry. Micrometer provides a `CompositeRegistry` which is a collection of registries and meters. Adding a meter to a composite registry adds it to all the collected registries, and (it looks as if) a registry added to a composite registry inherits all the previously-registered meters.
+In Micrometer, a _registry_ is a collection of meters (and their metrics) to be output in the same, particular way. Micrometer's web page currently lists 18 different implementations (including Prometheus). Differences in output among various registry implementations can be push vs. pull as well as different formats of output. Individual meters are registered with a registry. 
 
-By contrast, in Helidon a registry contains a given _category_ of metrics and there are three built-in ones: base, vendor, and application. Plus, each metric implementation knows how to express itself in both Prometheus and JSON formats. 
+Micrometer provides a `CompositeRegistry` which is a collection of registries and meters. Adding a meter to a composite registry adds it to all the collected registries, and a registry added to a composite registry includes all the meters previously registered with the composite registry.
+
+For example, here is one way to approach this for something like Helidon:
+* the app (or a framework) could use and expose to developers a `CompositeRegistry
+* Helidon (through configuration) or an app (via a hypothetical Helidon `MicrometerSupport` class) could add specific registries for specific formats or output techniques
+* the app registers meters with the exposed `CompositeRegistry`
+* when metrics are pulled, choose which specific registry's format is requested and get the output from that registry for return to the client.
+
+By contrast, in Helidon a registry typically contains a given _category_ of metrics and there are three built-in ones: base, vendor, and application. Each metric implementation knows how to express itself in both Prometheus and JSON formats. 
 
 ## Main types of meters exposed
 
