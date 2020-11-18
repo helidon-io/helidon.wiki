@@ -105,23 +105,28 @@ Using the Helidon SE quickstart:
 
 
 
-# Proposed strategy for Micrometer and Helidon MP (and SE)
+# Proposed strategy for Micrometer and Helidon SE and MP
 
 ## Short-term
-1. Provide a simple `io.helidon.metrics.micrometer:helidon-micrometer` module containing a `MicrometerSupport` class -- and document it -- to make it easier than the example above for developers to use Micrometer from their apps. 
+1. Provide a simple `io.helidon.metrics.micrometer:helidon-micrometer` module containing a `MicrometerSupport` class to make it even easier than the example above for developers to use Micrometer from their Helidon apps. 
 
     This would not change any of the existing functionality around metrics in Helidon. It would purely be a way developers could add Micrometer support to their SE or MP app. There is one Micrometer annotation -- `@Timed` -- which we could support in a Helidon MP Micrometer module. 
 
-    Key features:
+    Key features of Helidon Micrometer support:
     1. `/micrometer` endpoint (changeable by configuration)
     1. By default, support the Prometheus Micrometer registry, configurable from Helidon config.
     1. Possibly add our own registry that provides JSON output. (Quarkus has this feature for their Micrometer support.)
     1. Allow the app to add other Micrometer registries to the Helidon-managed Micrometer support.
         1. We would need to decide how to tell at runtime which Micrometer registry (that is, what output format) to use in response to a given request to the endpoint. Today we use the media type: `text/plain` means Prometheus, `application/json` means JSON. There are many Micrometer registry implementations out there which a developer might pull into an app. We probably need to allow a query parameter which specifies which Micrometer registry to override what we infer from the media type.
         1. There is no abstract method defined by `MeterRegistry` for producing its output; each implementation has its own way. For a simple Helidon Micrometer module we do not want to be responsible for knowing how to do this for each implementation. We will need a way -- either through configuration or by the application passing us a lambda, for example -- to let the developer tell us how to retrieve output from a particular `MeterRegistry` implementation. Our module _would_ know how to do this for the `PrometheusMeterRegistry`.
+    1. Allow the app to add its own meters and update their values, both programmatically in the app code. 
 
-
+1. Add a short doc section to the web site.
 1. Write a short blog about the new Micrometer support and how to use it.
+
+Non-goals:
+* replacing the MP-style metrics in SE and MP with Micrometer's equivalents and near-equivalents
+* mapping the MP annotations to Micrometer
 
 ## Medium-term
 Investigate how the Quarkus extension maps MP metrics to Micrometer, in particular how they handle some of the misalignments that have been discussed in the MP Google group. Providing a similar adapter in Helidon could be useful to our developers and could be a good step for us toward eventual full migration to Micrometer in Helidon (if that's what MP decides to do).
