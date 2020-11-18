@@ -26,7 +26,7 @@ In Micrometer, a _registry_ is a collection of meters (and their metrics) to be 
 Micrometer provides a `CompositeRegistry` which is a collection of registries and meters. Adding a meter to a composite registry adds it to all the collected registries, and a registry added to a composite registry includes all the meters previously registered with the composite registry.
 
 For example, here is one way to approach this for something like Helidon:
-* the app (or a framework) could use and expose to developers a `CompositeRegistry
+* the app (or a framework) could use and expose to developers a `CompositeRegistry`
 * Helidon (through configuration) or an app (via a hypothetical Helidon `MicrometerSupport` class) could add specific registries for specific formats or output techniques
 * the app registers meters with the exposed `CompositeRegistry`
 * when metrics are pulled, choose which specific registry's format is requested and get the output from that registry for return to the client.
