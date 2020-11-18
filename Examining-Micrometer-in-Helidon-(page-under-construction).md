@@ -11,6 +11,20 @@ Recent discussions on the MicroProfile mailing list suggest that in an upcoming 
 
 Quarkus supports MP and Micrometer but prefers the Micrometer API, and it provides a Quarkus extension which maps the MP metrics API to Micrometer.
 
+## Terminology
+
+### Meters and metrics
+A Micrometer _meter_ refers to what MP refers to as a _metric_: the prescription to collect data of a given type (counter, timing, etc.) from a given point in the app. Micrometer identifies each meter with a name and zero or more tags (as with MP metrics).
+
+In Micrometer, a _metric_ is a single data observation of a meter.
+
+### Registry
+In Micrometer, a _registry_ is a collection of meters (and their metrics) to be formatted for output in the same, particular way. For example, there could be one for Prometheus and one for OpenTelemetry. Individual meters are registered with a registry. Micrometer provides a `CompositeRegistry` which is a collection of registries and meters. Adding a meter to a composite registry adds it to all the collected registries, and (it looks as if) a registry added to a composite registry inherits all the previously-registered meters.
+
+By contrast, in Helidon a registry contains a given _category_ of metrics and there are three built-in ones: base, vendor, and application. Plus, each metric implementation knows how to express itself in both Prometheus and JSON formats. 
+
+The current Helidon implementation rather broadly exposes the MP metrics approach, with separate registries for each category. To maintain backward compatibility, one approach might be to expose a MP-style registry adapter for each of the three MP registries. The adapter translates the MP-style methods to their counterparts on the Micrometer-style registry.
+
 # Micrometer and Helidon metrics
 
 ## Proposed plan
@@ -24,9 +38,7 @@ We would maintain backward compatibility through the short- and medium-term step
 ### Terminology
 There are some terminology differences with Helidon metrics (inspired by MicroProfile metrics). 
 
-In Micrometer, a _registry_ denotes different ways of formatting metrics for output. For example, there'd be one for Prometheus and one for OpenTelemetry. In Helidon, a registry contains a given category of metrics and there are three built-in ones: base, vendor, and application.
 
-Notably, the term _meter_ refers to what MP refers to as a _metric_: the prescription to collect data of a given type (counter, timing, etc.) from a given point in the app. In Micrometer, a _metric_ is a single data observation of a meter.
 
 ## Similarities
 
