@@ -16,7 +16,7 @@ Quarkus supports MicroProfile and Micrometer but prefers the Micrometer API, and
 ## Terminology
 
 ### Meters and metrics
-A Micrometer _meter_ refers to what MP refers to as a _metric_: the prescription to collect data of a given type (counter, timing, etc.) from a given point in the app. Micrometer identifies each meter with a name and zero or more tags (as with MP metrics).
+A Micrometer _meter_ refers to what MP refers to as a _metric_: the prescription to collect data of a given type (counter, timing, etc.). Micrometer identifies each meter with a name and zero or more tags (as with MP metrics).
 
 In Micrometer, a _metric_ is a single data observation of a meter.
 
@@ -119,9 +119,15 @@ Write a blog article showing and describing the above example, illustrating how 
     1. `/micrometer` endpoint (changeable by configuration)
     1. By default, support the Prometheus Micrometer registry, configurable from Helidon config.
     1. Possibly add our own registry that provides JSON output. (Quarkus has this feature for their Micrometer support.)
-    1. Allow the app to add other Micrometer registries to the Helidon-managed Micrometer support.
-        1. We would need to decide how to tell at runtime which Micrometer registry (that is, what output format) to use in response to a given request to the endpoint. Today we use the media type: `text/plain` means Prometheus, `application/json` means JSON. There are many Micrometer registry implementations out there which a developer might pull into an app. We probably need to allow a query parameter which specifies which Micrometer registry to override what we infer from the media type.
-        1. There is no abstract method defined by `MeterRegistry` for producing its output; each implementation has its own way. For a simple Helidon Micrometer module, we do not want to be responsible for knowing how to do this ourselves for each possible implementation. We will need a way -- either through configuration or by the application passing us a lambda, for example -- to let the developer tell us how to retrieve output from a particular `MeterRegistry` implementation. Our module _would_ know how to do this for the `PrometheusMeterRegistry`.
+    1. Allow the app to add other Micrometer registries to the Helidon-managed Micrometer support.  
+
+        There is no abstract method defined by `MeterRegistry` for producing its output; each implementation has its own way. Further, we need a way to choose which `MeterRegistry` to use in response to a given request. Today we use the media type: `text/plain` means Prometheus, `application/json` means JSON.  
+
+        A possible solution for both: an app which enrolls a `MicrometerRegistry` instance with our `MicrometerSupport` object must provide a `Function<ServerRequest, Object>` which:
+        * detects if the associated `MicrometerRegistry` instance should respond to the `ServerRequest`,
+        * if so, invoke the particular method on that subtype of `MicrometerRegistry` to obtain the output and return it;
+        * if not, return null.
+
     1. Allow the app to add its own meters and update their values, both programmatically in the app code. 
 
 1. Add a short doc section to the web site.
