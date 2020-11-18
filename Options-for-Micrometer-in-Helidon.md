@@ -31,7 +31,7 @@ For example, here is one way to approach this for something like Helidon:
 * the app registers meters with the exposed `CompositeRegistry`
 * when metrics are pulled, choose which specific registry's format is requested and get the output from that registry for return to the client.
 
-By contrast, in Helidon a registry typically contains a given _category_ of metrics and there are three built-in ones: base, vendor, and application. Each metric implementation knows how to express itself in both Prometheus and JSON formats. 
+By contrast, in Helidon metrics today a registry typically contains a given _category_ of metrics and there are three built-in ones: base, vendor, and application. Each metric implementation knows how to express itself in both Prometheus and JSON formats. 
 
 ## Main types of meters exposed
 
