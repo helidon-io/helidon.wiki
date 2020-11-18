@@ -55,8 +55,8 @@ Using the Helidon SE quickstart:
         }
     ```
     [1] Creates and saves the Prometheus Micrometer registry instance.  
-    [2] Pass the registry to the service so it can create a meter (a counter of all `get` invocations).  
-    [3] Set up the `/micrometer` endpoint which reports the contents of the Micrometer registry.
+    [2] Passes the registry to the service so it can create a meter (a counter of all `get` invocations).  
+    [3] Sets up the `/micrometer` endpoint which reports the contents of the Micrometer registry.
 1. Change `GreetService.java`:
     1. Change constructor:
         ```java
@@ -79,9 +79,9 @@ Using the Helidon SE quickstart:
                     .put("/greeting", this::updateGreetingHandler);
             }
          ```
-    [1] Save the meter registry.  
-    [2] Create the counter in the meter registry to count `get`s.  
-    [3] Add a handler for all `get`s to update the counter.
+    [1] Saves the meter registry.  
+    [2] Creates the counter in the meter registry to count `get`s.  
+    [3] Adds a handler for all `get`s which updates the `get` counter.
 
 # Next
 
