@@ -23,6 +23,68 @@ In Micrometer, a _registry_ is a collection of meters (and their metrics) to be 
 
 By contrast, in Helidon a registry contains a given _category_ of metrics and there are three built-in ones: base, vendor, and application. Plus, each metric implementation knows how to express itself in both Prometheus and JSON formats. 
 
+# Simplest example: adding Micrometer/Prometheus to an app (no changes to Helidon)
+
+Using the Helidon SE quickstart:
+
+1. Add the Micrometer dependency:
+    ```xml
+    <dependency>
+        <groupId>io.micrometer</groupId>
+        <artifactId>micrometer-registry-prometheus</artifactId>
+        <version>1.6.1</version>
+    </dependency>
+    ```
+1. Create an instance of `PrometheusMeterRegistry` during server start-up and register an endpoint at `/micrometer`:
+`Main#createRouting`
+    ```java
+        private static Routing createRouting(Config config) {
+            MetricsSupport metrics = MetricsSupport.create();
+            prometheusMeterRegistry = new PrometheusMeterRegistry(PrometheusConfig.DEFAULT); // [1]
+            GreetService greetService = new GreetService(config, prometheusMeterRegistry);   // [2]
+            HealthSupport health = HealthSupport.builder()
+                    .addLiveness(HealthChecks.healthChecks())   // Adds a convenient set of checks
+                    .build();
+
+            return Routing.builder()
+                    .register(health)                   // Health at "/health"
+                    .register(metrics)                  // Metrics at "/metrics"
+                    .get("/micrometer", (req, resp) -> resp.send(prometheusMeterRegistry.scrape())) // [3]
+                    .register("/greet", greetService)
+                    .build();
+        }
+    ```
+[1] Creates and saves the Prometheus Micrometer registry instance.  
+[2] Pass the registry to the service so it can create a meter (a counter of all `get` invocations).  
+[3] Set up the `/micrometer` endpoint which reports the contents of the Micrometer registry.
+1. Change `GreetService.java`:
+    1. Change constructor:
+        ```java
+            GreetService(Config config, MeterRegistry meterRegistry) {
+                this.meterRegistry = meterRegistry;                          // [1]
+                getCounter = meterRegistry.counter("greeting.get");          // [2]
+                greeting.set(config.get("app.greeting").asString().orElse("Ciao"));
+            }
+        ```
+    1. Change routing:
+        ```java
+            public void update(Routing.Rules rules) {
+                rules
+                    .get((ServerRequest req, ServerResponse resp) -> { // [3]
+                        getCounter.increment();
+                        req.next();
+                    })
+                    .get("/", this::getDefaultMessageHandler)
+                    .get("/{name}", this::getMessageHandler)
+                    .put("/greeting", this::updateGreetingHandler);
+            }
+         ```
+[1] Save the meter registry.  
+[2] Create the counter in the meter registry to count `get`s.  
+[3] Add a handler for all `get`s to update the counter.
+
+# Next
+
 The current Helidon implementation rather broadly exposes the MP metrics approach, with separate registries for each category. To maintain backward compatibility, one approach might be to expose a MP-style registry adapter for each of the three MP registries. The adapter translates the MP-style methods to their counterparts on the Micrometer-style registry.
 
 # Micrometer and Helidon metrics
