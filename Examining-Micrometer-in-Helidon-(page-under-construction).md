@@ -5,11 +5,13 @@ Micrometer [1] is
 
 with the aim of insulating application developers from particular metrics implementations and their APIs.
 
-## Micrometer elsewhere
+## Micrometer elsewhere (very briefly)
 
+### MicroProfile
 Recent discussions on the MicroProfile mailing list suggest that in an upcoming major release (likely MP Metrics 4.0), MP will adopt Micrometer as the (preferred) API. There has been conversation about perhaps dropping JSON output support. In the Micrometer world, different output formats take the form of different `MeterRegistry` instances which is a bit different from the MP approach and our implementation in which the knowledge of how to format a metric is embedded in each metric's implementation class.
 
-Quarkus supports MP and Micrometer but prefers the Micrometer API, and it provides a Quarkus extension which maps the MP metrics API to Micrometer.
+### Quarkus
+Quarkus supports MicroProfile and Micrometer but prefers the Micrometer API, and it provides a Quarkus extension which maps the MP metrics API to Micrometer.
 
 ## Terminology
 
@@ -23,7 +25,17 @@ In Micrometer, a _registry_ is a collection of meters (and their metrics) to be 
 
 By contrast, in Helidon a registry contains a given _category_ of metrics and there are three built-in ones: base, vendor, and application. Plus, each metric implementation knows how to express itself in both Prometheus and JSON formats. 
 
-# Simplest example: adding Micrometer/Prometheus to an app (no changes to Helidon)
+## Main types of meters exposed
+
+* counter - monotonically increasing value
+* gauge - current value of some varying quantity that typically has an upper bound
+* timer - total time and count of a short-duration activity
+* distribution summary - tracks distribution of values over a range (somewhat similar to MP histogram)
+* long-task timer - timer with added functionality for long-running actions (e.g., while the action is in progress, the value is available and alerts can be delivered at reporting intervals)
+
+Micrometer provides various specialized variants of some of these with added behavior.
+
+# Simplest example: adding Micrometer/Prometheus to an SE app (no changes to Helidon)
 
 Using the Helidon SE quickstart:
 
@@ -83,47 +95,38 @@ Using the Helidon SE quickstart:
     [2] Creates the counter in the meter registry to count `get`s.  
     [3] Adds a handler for all `get`s which updates the `get` counter.
 
-# Next
-
-The current Helidon implementation rather broadly exposes the MP metrics approach, with separate registries for each category. To maintain backward compatibility, one approach might be to expose a MP-style registry adapter for each of the three MP registries. The adapter translates the MP-style methods to their counterparts on the Micrometer-style registry.
-
-# Micrometer and Helidon metrics
-
-## Proposed plan
-1. Short-term: provide optional Helidon metrics modules (one for SE, one for MP) which implement the Micrometer API and annotations. Developers could write their apps to depend on the SE or MP Helidon Micrometer module instead of the original Helidon metrics SE or MP one. Such developers would use Maven `exclude` for the older module and declare a dependency on the Micrometer one. Internally, at first the new Helidon Micrometer module would essentially serve as an adapter from the Micrometer API to the existing Helidon metrics implementation.
-2. Medium-term:
-    1. rewrite the Helidon Micrometer modules so they were the main implementation, and
-    1. rewrite the original Helidon metrics modules so they were adapters to the new Micrometer-based implementations.
-We would maintain backward compatibility through the short- and medium-term steps.
-3. Longer-term: At a major Helidon release that is synchronized with the major release of MP which changes to the Micrometer API, change our bundles to include the Micrometer implementations instead of the original MP-based ones.
-
-### Terminology
-There are some terminology differences with Helidon metrics (inspired by MicroProfile metrics). 
 
 
+# Proposed strategy for Micrometer and Helidon MP (and SE)
 
-## Similarities
+## Short-term
+1. Provide a simple `io.helidon.metrics.micrometer:helidon-micrometer` module containing a `MicrometerSupport` class -- and document it -- to make it easier than the example above for developers to use Micrometer from their apps. 
 
-Micrometer meter types (equiv MP metric)
+    This would not change any of the existing functionality around metrics in Helidon. It would purely be a way developers could add Micrometer support to their SE or MP app. There is one Micrometer annotation -- `@Timed` -- which we could support in a Helidon MP Micrometer module. 
 
-* Timer (Timer)
-* Counter (Counter)
-* Gauge (Gauge)
-* DistributionSummary (Histogram)
-* LongTaskTimer
-* FunctionCounter
-* FunctionTimer
-* TimeGauge
-
-## Differences
-
-The Micrometer API exposes some features that MP metrics (and therefore Helidon's implementation) does not currently include:
-
-* composite registries - allows an app to publish to multiple metrics implementations at once without having to write the app code to do so explicitly
-* filters - provide app-specific logic to:
-    * accept or refuse registration of meters, 
-    * transform the meter identification, and 
-    * set up for certain types of meters what distribution calculations to perform (histograms, percentiles, etc.).
+    Key features:
+    1. `/micrometer` endpoint (changeable by configuration)
+    1. By default, support the Prometheus Micrometer registry, configurable from Helidon config.
+    1. Possibly add our own registry that provides JSON output. (Quarkus has this feature for their Micrometer support.)
+    1. Allow the app to add other Micrometer registries to the Helidon-managed Micrometer support.
+        1. We would need to decide how to tell at runtime which Micrometer registry (that is, what output format) to use in response to a given request to the endpoint. Today we use the media type: `text/plain` means Prometheus, `application/json` means JSON. There are many Micrometer registry implementations out there which a developer might pull into an app. We probably need to allow a query parameter which specifies which Micrometer registry to override what we infer from the media type.
+        1. There is no abstract method defined by `MeterRegistry` for producing its output; each implementation has its own way. For a simple Helidon Micrometer module we do not want to be responsible for knowing how to do this for each implementation. We will need a way -- either through configuration or by the application passing us a lambda, for example -- to let the developer tell us how to retrieve output from a particular `MeterRegistry` implementation. Our module _would_ know how to do this for the `PrometheusMeterRegistry`.
 
 
-[1]  https://micrometer.io/docs/concepts 
+1. Write a short blog about the new Micrometer support and how to use it.
+
+## Medium-term
+Investigate how the Quarkus extension maps MP metrics to Micrometer, in particular how they handle some of the misalignments that have been discussed in the MP Google group. Providing a similar adapter in Helidon could be useful to our developers and could be a good step for us toward eventual full migration to Micrometer in Helidon (if that's what MP decides to do).
+
+## Long-term
+The current MP metrics model permeates the Helidon SE and MP metrics implementation. Basically, except for annotations and interceptors, Helidon SE metrics _is_ Helidon MP metrics. 
+
+There has been extensive discussion in the MP Google group [2] about MP metrics.next and Micrometer. It looks as if MP will adopt Micrometer as the preferred metrics API. Some existing MP metrics do not align perfectly with their Micrometer counterpart meters (e.g., timers, histograms) and those incompatibilities will need to be sorted out by MP. 
+
+Plan: Wait for the dust to settle with MP metrics.next, see how they plan to handle incompatibilities, what backward compatibility support they plan to offer, then do the same in our MP and SE implementations.
+
+
+
+
+[1] https://micrometer.io/docs/concepts  
+[2] https://groups.google.com/g/microprofile/c/E-kWz47VDVg/m/acLqUxlEAgAJ
