@@ -126,7 +126,7 @@ Write a blog article showing and describing the above example, illustrating how 
         A possible solution for both: an app which enrolls a `MeterRegistry` instance with our `MicrometerSupport` object must provide an associated `Function<ServerRequest, Optional<Handler>>` which:
         * checks if the associated `MeterRegistry` instance should be used in responding to the `ServerRequest`; (it can look at the media type, query parameters, etc.)
         * if so, returns an `Optional<Handler>` of an actual handler that retrieves the data from the associated meter registry and uses it to set the response's status and entity;
-        * if not, return `Optional.empty()` to indicate that the associated meter registry is not suitable for this particular request.
+        * if not, returns `Optional.empty()` to indicate that the associated meter registry is not suitable for this particular request.
 
     1. Allow the app to add its own meters and update their values, both programmatically in the app code. `MicrometerSupport` itself might expose many of the `MeterRegistry` methods so the app could use it directly to register metrics in _all_ the registries enrolled.
 
