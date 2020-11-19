@@ -117,18 +117,18 @@ Write a blog article showing and describing the above example, illustrating how 
 
     Key features of Helidon Micrometer support (with some minor issues we'd need to resolve):
     1. `/micrometer` endpoint (changeable by configuration)
-    1. By default, support the Prometheus Micrometer registry, configurable from Helidon config.
+    1. Provide easy support (perhaps by default) for the Prometheus Micrometer registry, configurable from Helidon config.
     1. Possibly add our own registry that provides JSON output. (Quarkus has this feature for their Micrometer support.)
     1. Allow the app to add other Micrometer registries to the Helidon-managed Micrometer support.  
 
-        There is no abstract method defined by `MeterRegistry` for producing its output; each implementation has its own way. Further, we need a way to choose which `MeterRegistry` to use in response to a given request. Today we use the media type: `text/plain` means Prometheus, `application/json` means JSON.  
+        There is no abstract method defined by `MeterRegistry` for producing its output; each implementation has its own way. Further, we need a way to choose which `MeterRegistry` to use in response to a given request to the endpoint. Today we use the request's accepted media type: `text/plain` means Prometheus, `application/json` means JSON.  
 
-        A possible solution for both: an app which enrolls a `MicrometerRegistry` instance with our `MicrometerSupport` object must provide a `Function<ServerRequest, Object>` which:
-        * detects if the associated `MicrometerRegistry` instance should respond to the `ServerRequest`,
-        * if so, invoke the particular method on that subtype of `MicrometerRegistry` to obtain the output and return it;
-        * if not, return null.
+        A possible solution for both: an app which enrolls a `MeterRegistry` instance with our `MicrometerSupport` object must provide a `Function<ServerRequest, Optional<Handler>>` which:
+        * checks if the associated `MeterRegistry` instance should be used in responding to the `ServerRequest`; (it can look at the media type, query parameters, etc.)
+        * if so, returns an `Optional<Handler>` of an actual handler that retrieves the data from the associated meter registry and sets the response status and entity using that data;
+        * if not, return `Optional.empty()` to indicate that the associated meter registry is not suitable for this particular request.
 
-    1. Allow the app to add its own meters and update their values, both programmatically in the app code. 
+    1. Allow the app to add its own meters and update their values, both programmatically in the app code. `MicrometerSupport` itself might expose many of the `MeterRegistry` methods so the app could use it directly to register metrics in _all_ the registries enrolled.
 
 1. Add a short doc section to the web site.
 1. Write a short blog about the new Micrometer support and how to use it.
@@ -136,9 +136,12 @@ Write a blog article showing and describing the above example, illustrating how 
 Non-goals:
 * replacing the MP-style metrics in SE and MP with Micrometer's equivalents and near-equivalents
 * mapping the MP annotations to Micrometer
+* inventing our own additional annotations for the non-`Timer` meter types
 
 ## Medium-term
 Investigate how the Quarkus extension maps MP metrics to Micrometer, in particular how they handle some of the misalignments that have been discussed in the MP Google group. Providing a similar adapter in Helidon could be useful to our developers and could be a good step for us toward eventual full migration to Micrometer in Helidon (if that's what MP decides to do).
+
+This would build directly on the short-term work described above.
 
 ## Long-term
 The current MP metrics model permeates the Helidon SE and MP metrics implementation. Basically, except for annotations and interceptors, Helidon SE metrics _is_ Helidon MP metrics. 
