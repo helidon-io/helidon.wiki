@@ -119,13 +119,13 @@ Write a blog article showing and describing the above example, illustrating how 
     1. `/micrometer` endpoint (changeable by configuration)
     1. Provide easy support (perhaps by default) for the Prometheus Micrometer registry, configurable from Helidon config.
     1. Possibly add our own registry that provides JSON output. (Quarkus has this feature for their Micrometer support.)
-    1. Allow the app to add other Micrometer registries to the Helidon-managed Micrometer support.  
+    1. Allow the app to enroll Micrometer registries of its choice with `MicrometerSupport`.  
 
-        There is no abstract method defined by `MeterRegistry` for producing its output; each implementation has its own way. Further, we need a way to choose which `MeterRegistry` to use in response to a given request to the endpoint. Today we use the request's accepted media type: `text/plain` means Prometheus, `application/json` means JSON.  
+        This is a little more complicated than one might expect. There is no abstract method defined by the abstract class `MeterRegistry` (which other registries extend) for producing output; each implementation has its own way. Further, we need to be able to select which `MeterRegistry` to use in response to a given request to the endpoint. In Helidon metrics today, we use the request's accepted media type: `text/plain` means Prometheus, `application/json` means JSON.  
 
-        A possible solution for both: an app which enrolls a `MeterRegistry` instance with our `MicrometerSupport` object must provide a `Function<ServerRequest, Optional<Handler>>` which:
+        A possible solution for both: an app which enrolls a `MeterRegistry` instance with our `MicrometerSupport` object must provide an associated `Function<ServerRequest, Optional<Handler>>` which:
         * checks if the associated `MeterRegistry` instance should be used in responding to the `ServerRequest`; (it can look at the media type, query parameters, etc.)
-        * if so, returns an `Optional<Handler>` of an actual handler that retrieves the data from the associated meter registry and sets the response status and entity using that data;
+        * if so, returns an `Optional<Handler>` of an actual handler that retrieves the data from the associated meter registry and uses it to set the response's status and entity;
         * if not, return `Optional.empty()` to indicate that the associated meter registry is not suitable for this particular request.
 
     1. Allow the app to add its own meters and update their values, both programmatically in the app code. `MicrometerSupport` itself might expose many of the `MeterRegistry` methods so the app could use it directly to register metrics in _all_ the registries enrolled.
