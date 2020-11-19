@@ -117,7 +117,7 @@ Write a blog article showing and describing the above example, illustrating how 
 
     Key features of Helidon Micrometer support (with some minor issues we'd need to resolve):
     1. `/micrometer` endpoint (changeable by configuration)
-    1. Provide easy support (perhaps by default) for the Prometheus Micrometer registry, configurable from Helidon config.
+    1. Provide easy support (perhaps by default) for the Prometheus Micrometer registry; if we take care of the Prometheus registry by default it would be configurable from Helidon config.
     1. Possibly add our own registry that provides JSON output. (Quarkus has this feature for their Micrometer support.)
     1. Allow the app to enroll Micrometer registries of its choice with `MicrometerSupport`.  
 
