@@ -50,6 +50,7 @@ Notes
 *** CDI behavior of `xxx` is triggered somewhat indirectly by the app developer declaring a dependency on some other module that has a harder dependency on CDI.
 
 _Tomas_
+
 * We also have the `integrations/cdi` which are not aligned with any of the above
 * First-class citizen
 ** For modules that are not really integrations. For example "scheduling" falls into this category. 
