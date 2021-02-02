@@ -2,7 +2,7 @@ We have several integrations of Helidon with other technologies, for both Helido
 
 So far, we have used various approaches for how to structure the Helidon SE and Helidon MP modules for these integrations, as Tomas summarized:
 
-[cols="1,2,2,5,5"]
+[width="75%"]
 |===
 |Summary |Location for SE module |Location for MP module |Adv |Disadv
 
