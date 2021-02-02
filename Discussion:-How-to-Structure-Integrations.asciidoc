@@ -4,43 +4,24 @@ So far, we have used various approaches for how to structure the Helidon SE and 
 
 
 |===
-|Layout |Location for SE module |Location for MP module 
+3+|Approach |Location for SE module |Location for MP module 
 
-|First-class citizen 
+3+|First-class citizen 
 | `helidon/xxx` 
 |`helidon/microprofile/xxx` 
 
-.2+|Integration-level citizen, two modules 
+.3+|Integration-level citizen
+.2+| Two modules
+| Repeat `xxx` for SE suffix
 | `helidon/integrations/xxx/xxx` 
 | `helidon/integrations/xxx/cdi` 
 
+| Use `base` for SE suffix
 | `helidon/integrations/xxx/base`
 | `helidon/integrations/xxx/cdi`
 
-
-|Integration-level citizen, one module 
+2+| One module
 2+| `helidon/integrations/xxx` 
-|===
-
-[width="60%"]
-|===
-|Layout |Advantages |Disadvantages
-
-| First-class citizen
-| Follows our familiar approach of putting SE modules as children of the top-level and modules for Helidon MP under `microprofile`. 
-| Not really appropriate if `xxx` is not truly a MicroProfile technology. e.g., Micrometer
-
-| Two modules, repeat `xxx` for SE
-| Follows our familiar approach which separates the Helidon SE and Helidon MP code. 
-| Seems slightly odd to repeat the technology name in the SE module location.
-
-| Two modules, use `base` for SE
-| Follows our familiar approach which separates the Helidon SE and Helidon MP code. 
-| `base` does not add much information
-
-| One module
-| Reduces the number of modules in the system. 
-| Looks slightly odd to have annotations in a module that is usable from Helidon SE. CDI behavior of `xxx` is triggered somewhat indirectly by the app developer declaring a dependency on some other module that has a harder dependency on CDI.
 |===
 
 The "Integration-level citizen, one module" approach (e.g, Neo4J) declares a dependency on CDI using
@@ -49,5 +30,23 @@ The "Integration-level citizen, one module" approach (e.g, Neo4J) declares a dep
 <optional>true</optional>
 ```
 
-To follow the principle that no modules should be on the runtime classpath unless they are used, other dependencies--such as for a module that defines annotations--would be declared the same way in our integration module. Further, the developer would need to declare a dependency to make sure that such modules will be present at runtime.
+Notes
+
+* First-class citizen
+
+** Adv: Follows our familiar approach of putting SE modules as children of the top-level and modules for Helidon MP under `microprofile`.  
+** Dis: Not appropriate if `xxx` is not truly a MicroProfile technology. e.g., Micrometer
+
+* Integration, two modules
+** Adv: Follows our familiar approach which separates the Helidon SE and Helidon MP code. 
+** Dis: 
+*** Seems slightly odd to repeat the technology name in the SE module location: `integrations/xxx/xxx`.
+*** And yet, using `base` for the lowest-level name does not add much information.
+
+* Integration, one module
+** Adv: Reduces the number of modules in the system. 
+** Dis: 
+*** Might look slightly odd to have annotations in a module that is usable from a Helidon SE app. 
+*** CDI behavior of `xxx` is triggered somewhat indirectly by the app developer declaring a dependency on some other module that has a harder dependency on CDI.
+
 
