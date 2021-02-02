@@ -49,4 +49,15 @@ Notes
 *** Might look slightly odd to have annotations in a module that is usable from a Helidon SE app. 
 *** CDI behavior of `xxx` is triggered somewhat indirectly by the app developer declaring a dependency on some other module that has a harder dependency on CDI.
 
+_Tomas_
+* We also have the `integrations/cdi` which are not aligned with any of the above
+* First-class citizen
+** For modules that are not really integrations. For example "scheduling" falls into this category. 
+** I am still not certain we should use `microprofile/xxx` for the CDI integration, unless it is an actual MP specification
+* Otherwise I am for using the "One module" approach unless
+** There is a lot of code needed to integrate CDI (e.g. more code for CDI then for SE) - in such a case I am for `integrations/xxx/xxx` + `integrations/xxx/cdi`
+** You would end up with a dependency on the classpath that is only needed for CDI in SE
+
+The CDI integration is triggered by the existence of CDI on the classpath (no need for any special module). If there is no CDI, it is ignored. When you build an application, you would not expect an integration module to bring in the whole CDI ecosystem anyway. 
+The existence of CDI annotations is slightly odd, but mostly to us, as end users do not use these classes - there should be a clear entry point for SE application developer. We probably should enforce this by adding `@Deprecated` to public constructors of any CDI extension, and by not exposing constructors of other CDI classes (ideally making them package local, so users do not see them at all). 
 
