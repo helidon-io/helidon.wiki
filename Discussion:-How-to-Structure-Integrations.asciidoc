@@ -1,3 +1,5 @@
+# Overview
+
 We have several integrations of Helidon with other technologies, for both Helidon SE and Helidon MP. I have built another one--for Micrometer support--and before I recreate the PR for it Tomas suggested in a Slack DM that we have a broader discussion for how to handle these integrations.
 
 So far, we have used various approaches for how to structure the Helidon SE and Helidon MP modules for these integrations, as Tomas summarized:
@@ -24,13 +26,41 @@ So far, we have used various approaches for how to structure the Helidon SE and 
 2+| `helidon/integrations/xxx` 
 |===
 
-The "Integration-level citizen, one module" approach (e.g, Neo4J) declares a dependency on CDI using
+
+# Example `pom.xml` contents for user projects
+
+* In any of the two-module approaches
++
+As before... 
++
+** An SE app depends on the Helidon SE integration artifact.
+** An MP app depends on the Helidon MP integration artifact. 
+
+* In the one-module approach
++
+Both an SE app and an MP app would declare a dependency on the single Helidon integration artifact.
++
+The MP app also declares a dependency on some Helidon MP artifact (the MP server, e.g.) that brings in CDI. This could be via a dependency on one of the MP bundles. This dependency is one that the app would need anyway; just mentioning it for completeness.
+
+As Tomas explained in his comments below, the single Helidon integration artifact contains a CDI extension which is activated only when CDI is actually present at runtime (and which loads portable extensions using the Java service loader mechanism). 
+
+## How does it work?
+
+To make the "Integration-level citizen/one module" approach (e.g, Neo4J) work, the Helidon `integrations/xxx` `pom.xml` declares a dependency on CDI using
 ```
 <scope>provided</scope>
 <optional>true</optional>
 ```
 
-Notes
+This dependency allows the code in `integrations/xxx` which refers to CDI (e.g., the `Extension` interface) to compile but does not _itself_ cause CDI to be part of the packaging of any app that depends on `integrations/xxx`.
+
+Here is how Apache describes `provided` scope (https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope):
+
+> This is much like compile, but indicates you expect the JDK or a container to provide the dependency at runtime. For example, when building a web application for the Java Enterprise Edition, you would set the dependency on the Servlet API and related Java EE APIs to scope provided because the web container provides those classes. A dependency with this scope is added to the classpath used for compilation and test, but not the runtime classpath. It is not transitive."
+
+To align with this explanation, the Helidon MP application _is_ the container; the app--by virtue of its dependency on a Helidon artifact that brings in CDI--guarantees that CDI will be present at runtime to satisfy the `provided` dependency.
+
+# Notes
 
 * First-class citizen
 
