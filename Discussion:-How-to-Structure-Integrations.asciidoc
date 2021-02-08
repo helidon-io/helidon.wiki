@@ -63,7 +63,7 @@ requires static jakarta.interceptor.api;
 
 (emphasis on `static`) in `module-info.java`.
 
-This technique the code in `integrations/xxx` which refers to CDI (e.g., the `Extension` interface) to compile but does not _itself_ cause CDI to be part of the packaging of any app that depends on `integrations/xxx`.
+This technique allows the code in `integrations/xxx` which refers to CDI (e.g., the `Extension` interface, interceptors, injection) to compile but does not _itself_ cause CDI to be part of the packaging of any app that depends on `integrations/xxx`.
 
 Here is how Apache describes `provided` scope (https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope):
 
