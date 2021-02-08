@@ -52,7 +52,18 @@ To make the "Integration-level citizen/one module" approach (e.g, Neo4J) work, t
 <optional>true</optional>
 ```
 
-This dependency allows the code in `integrations/xxx` which refers to CDI (e.g., the `Extension` interface) to compile but does not _itself_ cause CDI to be part of the packaging of any app that depends on `integrations/xxx`.
+and the accompanying
+
+```
+requires static jakarta.activation;
+requires static jakarta.enterprise.cdi.api;
+requires static jakarta.inject.api;
+requires static jakarta.interceptor.api;
+```
+
+(emphasis on `static`) in `module-info.java`.
+
+This technique the code in `integrations/xxx` which refers to CDI (e.g., the `Extension` interface) to compile but does not _itself_ cause CDI to be part of the packaging of any app that depends on `integrations/xxx`.
 
 Here is how Apache describes `provided` scope (https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#dependency-scope):
 
