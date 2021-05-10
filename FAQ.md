@@ -14,22 +14,23 @@
    MicroProfile health and metrics. MicroProfile APIs
    tend to follow a declarative style that is heavy in use of annotations.
 
-   Helidon SE is our own API. It uses a functional style of
+   Helidon SE is our own reactive API. It uses a functional style of
    programming with little use of annotations. You're just calling 
    methods on pojos. No magic!
 
 1. **What version of MicroProfile do you support?**
 
-   Helidon 1.3 supports MicroProfile 3.0. For a full list of APIs see [Summary of Supported APIs](https://github.com/oracle/helidon/wiki/Supported-APIs)
+   Helidon 2.X supports MicroProfile 3.3. For a full list of APIs see [Summary of Supported APIs](https://github.com/oracle/helidon/wiki/Supported-APIs)
    
 1. **What versions of Java SE do you support?**
 
-   Java SE 8 and 11.
+   Helidon 2.x requires Java SE 11 or newer.
+
+   Helidon 1.x requires Java SE 8 or newer.
    
 1. **Do you ship Java Platform Module System (JPMS) modules?**
 
-   Helidon jar files are JPMS modules that contain Java SE 8 byte codes. So you
-   can use them either as JPMS modules or vanilla jars.
+   Yes
    
 1. **How do I get started with Helidon?**
 
@@ -43,11 +44,11 @@
 
    For Helidon MP we support the MicroProfile HTTP Client. 
 
-   For Helidon SE we are working on an HTTP Client API. Until that is ready we recommend you take a look at the other HTTP clients available out there including the new
-   [HTTP Client](https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/HttpClient.html)
-   in Java 11. 
+   For Helidon SE 2.0 we have the [WebClient](https://helidon.io/docs/v2/#/se/webclient/01_introduction)
 
 1. **Do you have database integration?**
+
+   Yes.
 
    For Helidon MP take a look at our
    [Hikari Connection Pool](https://github.com/oracle/helidon/tree/master/integrations/cdi/datasource-hikaricp)
@@ -57,8 +58,7 @@
   and
   [Redis](https://github.com/oracle/helidon/tree/master/integrations/cdi/jedis-cdi).
    
-   For Helidon SE, just use whatever persistence/database client libraries you
-   wish.
+  For Helidon SE 2.0 we have the [DBClient](https://helidon.io/docs/v2/#/se/dbclient/01_introduction)
 
 1. **I see your examples use Maven. Do you support Gradle?**
 
@@ -74,14 +74,7 @@
    to the same port with IPv4. For details see issue 
    [#249](https://github.com/oracle/helidon/issues/249)
    
-1. **Why did you change APIs in 0.11.0/1.0.0? My 0.10.5 application won't compile.**
 
-   We had some inconsistencies and other issues with of our APIs. To fix this
-   required breaking API compatibility. We chose to do this before our 1.0 release
-   so that we can have better API stability after 1.0. We apologies for the 
-   inconvenience.
-   
-   For a description of the changes please see [API Changes](https://github.com/oracle/helidon/wiki/API-Changes-in-1.0)
 
    
    
