@@ -5,7 +5,7 @@ Helidon AQ messaging connector is using JMS api where following logic applies,
 `JMS Queue maps to an AQ single-consumer queue, and Topic maps to a multiconsumer queue`. (see [docs](https://docs.oracle.com/cd/E11882_01/server.112/e11013/jm_create.htm#ADQUE2866) for more details)
 
 When enqueueing message to an AQ multi-consumer queue, 
-keep in mind it behaves as topic when dequeued with JMS client, that means message is sent to all active subscribers.
+keep in mind it behaves as topic when dequeued with JMS client as non-durable consumer, that means message is sent to all active subscribers.
 Messages wont be sent to any consumer which subscribe in the future. 
 ```
 A consumer that is added as a subscriber to a queue is only able to dequeue messages that are enqueued after the subscriber is added.
