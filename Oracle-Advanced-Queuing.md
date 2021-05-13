@@ -150,4 +150,4 @@ RED> for all 13-MAY-21 10.29.48.208405000 AM UTC
 BLUE> for all 13-MAY-21 10.29.48.208405000 AM UTC
 
 ```
-☝️ You can see there is no message for ANONYMOUS, because for it multi consumer queue behaves as topic, but RED and blue got the message which waited for them enqueued respectively.
+☝️ You can see there is no message for ANONYMOUS, because for it multi consumer queue behaves as topic, but RED and BLUE got the message which waited for them enqueued respectively.
