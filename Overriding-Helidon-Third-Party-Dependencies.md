@@ -15,7 +15,7 @@ In Helidon some dependencies are riskier to override than others. Here are some 
 3. Upgrade to a version that has been adopted by Helidon already (in a later release for example).
 4. Netty and Jackson are often requested upgrades due to CVEs and these are generally safe upgrades providing you stick to micro/patch releases.
 5. Simple client libraries (like Prometheus Simple Client) are also reasonably safe upgrades.
-6. APIs that Helidon implements are dangerous to upgrade. So upgrading Jakarta EE APIs, MicroProfile APIs, OpenTracing APIs, etc are discouraged.
+6. APIs that Helidon implements are dangerous to upgrade. So upgrading Jakarta EE APIs, MicroProfile APIs, OpenTracing APIs, etc is discouraged.
 7. Jersey, due to the size of its dependency graph and tight integration with Helidon can be a risky upgrade even for micro releases.
 
 ## How to override a Helidon dependency
