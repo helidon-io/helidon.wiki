@@ -2,7 +2,7 @@
 
 Helidon uses a number of third party dependencies. The versions of these dependencies are carefully managed by Helidon's [dependencies/pom.xml](https://github.com/oracle/helidon/blob/master/dependencies/pom.xml). This ensures a consistent, converged set of dependencies.
 
-In general you want to use the versions of these dependencies that are specified by Helidon. These have been tested together and are known to work with each other and with Helidon. Any time you override a dependency version you are encurring some degree of risk.
+In general you want to use the versions of these dependencies that are specified by Helidon. These have been tested together and are known to work with each other and with Helidon. Any time you override a dependency version you are incurring some degree of risk.
 
 But there are cases where you might need to break this guidance. For example if a third party has a new CVE you might need to upgrade it immediately and not wait until for a new version of Helidon.
 
