@@ -1,5 +1,4 @@
 
-# Overriding Helidon Third Party Dependencies
 
 Helidon uses a number of third party dependencies. The versions of these dependencies are carefully managed by Helidon's [dependencies/pom.xml](https://github.com/oracle/helidon/blob/master/dependencies/pom.xml). This ensures a consistent, converged set of dependencies.
 
