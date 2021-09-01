@@ -58,7 +58,7 @@
   and
   [Redis](https://github.com/oracle/helidon/tree/master/integrations/cdi/jedis-cdi).
    
-  For Helidon SE 2.0 we have the [DBClient](https://helidon.io/docs/v2/#/se/dbclient/01_introduction)
+   For Helidon SE 2.0 we have the [DBClient](https://helidon.io/docs/v2/#/se/dbclient/01_introduction)
 
 1. **I see your examples use Maven. Do you support Gradle?**
 
