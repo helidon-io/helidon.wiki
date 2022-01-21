@@ -1,80 +1,354 @@
-1. **What is Helidon?**
-   
-   Helidon is a set of Java libraries for writing microservices.
-   Helidon comes in two flavors: Helidon SE and Helidon MP.
-   It's open source and available under Apache 2.0.
+# Frequently Asked Questions
+Welcome to the Helidon FAQ!  If you're reading this, you're a reader, so you might also be interested in our [website](https://helidon.io/).
 
-1. **What's the difference between Helidon SE and MP?**
+## What is this document?
+This is a living (somewhat irreverent) document (and Wiki page!) cataloging frequently asked and frequently encountered questions around the Helidon project.  It may be updated, edited, reorganized, repaginated, or otherwise generally munged at any time for any reason without prior notice.  There may be parts of this document that are incomplete, "to be done", missing, and so on.  No guarantees are made about link longevity or content lifespan.  We like to keep this document fresh.
 
-   The difference is primarily programming style. 
+### How should I read it?
+You may read it straight through if you wish, though it has been designed to be deeply linkable.  As questions come up, we post deep links to the relevant section in this document in response.
 
-   Helidon MP is our implementation of [Eclipse MicroProfile](https://microprofile.io).
-   MicroProfile has familiar enterprise Java APIs
-   like JAX-RS, CDI and JSON-P. MicroProfile also defines new APIs like
-   MicroProfile health and metrics. MicroProfile APIs
-   tend to follow a declarative style that is heavy in use of annotations.
+Additionally, since Helidon is (among many other things) a careful mix of our own code and repackaged code, some questions that seem like they concern Helidon are actually questions about its constituent technologies.  This document tries to balance giving you a useful answer to a question, while not also, say, rewriting the documentation for [Jakarta RESTful Web Services](https://jakarta.ee/specifications/restful-ws/), or [CDI](https://jakarta.ee/specifications/cdi/), or [Netty](https://netty.io/), or one of the other technologies that help make Helidon work.  So some topics you may find here are really better addressed by other documentation sites, and we've tried to link to them as appropriate.
 
-   Helidon SE is our own reactive API. It uses a functional style of
-   programming with little use of annotations. You're just calling 
-   methods on pojos. No magic!
+### Does it contain all the things I need to know about Helidon?
+No, not at all.  For that, you want our [documentation site](https://helidon.io/).
 
-1. **What version of MicroProfile do you support?**
+### If this document says X and the [website](https://helidon.io/) says Y, which is right?
+The website.
 
-   Helidon 2.X supports MicroProfile 3.3. For a full list of APIs see [Summary of Supported APIs](https://github.com/oracle/helidon/wiki/Supported-APIs)
-   
-1. **What versions of Java SE do you support?**
+### Are there code samples?
+Yes.  See below.  However, if you're looking for code to copy and paste, you're better served by looking at our [examples](https://github.com/oracle/helidon/tree/master/examples).  (Also: copying and pasting code without understanding what it does is almost always the wrong thing to do.)
 
-   Helidon 2.x requires Java SE 11 or newer.
+## What is Helidon?
+Helidon is a set of Java libraries for writing microservices, oriented around a [Netty](https://netty.io/)-based webserver. Helidon comes in two flavors: [Helidon SE](https://helidon.io/docs/v2/#/se/introduction/01_introduction) (reactive and no magic) and [Helidon MP](https://helidon.io/docs/v2/#/mp/introduction/01_introduction) (a [MicroProfile](https://microprofile.io/) implementation). It's open source and available under the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0).
 
-   Helidon 1.x requires Java SE 8 or newer.
-   
-1. **Do you ship Java Platform Module System (JPMS) modules?**
+## What's the difference between Helidon SE and Helidon MP?
+The difference is primarily programming style.
 
-   Yes
-   
-1. **How do I get started with Helidon?**
+[Helidon MP](https://helidon.io/docs/v2/#/mp/introduction/01_introduction) is our implementation of the [Eclipse MicroProfile specification](https://microprofile.io/). MicroProfile has familiar enterprise Java APIs like [Jakarta RESTful Web Services](https://jakarta.ee/specifications/restful-ws/), [CDI](https://jakarta.ee/specifications/cdi/) and [JSON-P](https://jakarta.ee/specifications/jsonp/). MicroProfile also specifies other microservice-focused APIs like [MicroProfile Health](https://github.com/eclipse/microprofile-health/) and [MicroProfile Metrics](https://github.com/eclipse/microprofile-metrics/). MicroProfile APIs tend to follow a declarative style with lots of annotations.  If you are used to programming in a Jakarta EE- or Spring Boot-like style, then Helidon MP will feel familiar.
+[Helidon SE](https://helidon.io/docs/v2/#/se/introduction/01_introduction) is based on our own reactive APIs. It uses a functional style of programming with almost no annotations. You're just calling methods on plain old Java objects (POJOs). No magic!
 
-   Head on over to [https://helidon.io](helidon.io) and click Getting Started.
+## How do I get started?
+See the [Getting Started section in our documentation](https://helidon.io/docs/v2/#/about/03_prerequisites)!
 
-1. **Can I use injection in Helidon SE?**
+## What versions of Java, Maven and all the other stuff do I need?
+Helidon's prerequisites are [available on our documentation site](https://helidon.io/docs/v2/#/about/03_prerequisites).  (They're not written here because then they'd need to be maintained in two places.)
 
-   If you want to develop using injection then we recommend you use Helidon MP.
+# Helidon MP Topics
 
-1. **Do you have an HTTP Client?**
+## True [MicroProfile](https://microprofile.io/) Topics (not other topics in disguise)
 
-   For Helidon MP we support the MicroProfile HTTP Client. 
+### What version of MicroProfile does Helidon MP support?
+Please see the [Supported APIs](https://github.com/oracle/helidon/wiki/Supported-APIs) page in our Wiki.
 
-   For Helidon SE 2.0 we have the [WebClient](https://helidon.io/docs/v2/#/se/webclient/01_introduction)
+## Jakarta RESTful Web Services-, Servlet- and Web-Related Topics
 
-1. **Do you have database integration?**
+### What version of Servlet does Helidon MP support?
+Helidon MP is not a Servlet implementation, nor does it supply one, so the answer is none.  This is deliberate.
 
-   Yes.
+#### How do I get an `HttpServletRequest` then?
+You can't.
 
-   For Helidon MP take a look at our
-   [Hikari Connection Pool](https://github.com/oracle/helidon/tree/master/integrations/cdi/datasource-hikaricp)
-   CDI extension. This lets you configure and inject a `DataSource`. We also
-   have extensions for the
-  [Oracle OCI Object Store](https://github.com/oracle/helidon/tree/master/integrations/cdi/oci-objectstorage-cdi) 
-  and
-  [Redis](https://github.com/oracle/helidon/tree/master/integrations/cdi/jedis-cdi).
-   
-   For Helidon SE 2.0 we have the [DBClient](https://helidon.io/docs/v2/#/se/dbclient/01_introduction)
+#### But I need headers, or something else that the `HttpServletRequest` class makes available!
+The short answer is: almost certainly Jakarta RESTful Web Services has an analogous object that will do what you want instead.
 
-1. **I see your examples use Maven. Do you support Gradle?**
+Helidon MP is a [MicroProfile](https://microprofile.io/) implementation, which means by definition that it is also a [Jakarta RESTful Web Services](https://jakarta.ee/specifications/restful-ws/3.0/) implementation (formerly JAX-RS)—it packages [Jersey](https://eclipse-ee4j.github.io/jersey.github.io/documentation/latest/index.html).  By the time you're talking about requests and responses, you are "in" Jersey, and so you do things the Jersey way; Helidon MP is waiting for your response so it can route it back "through" the webserver and over the wire back to the user.  But "inside" Jakarta RESTful Web Services constructs—resource classes, filters—loosely speaking there's very little Helidon MP to see.  And no Servlet.
 
-   Of course we do! To see some example Gradle files take a look at our
-   [SE](https://github.com/oracle/helidon/tree/master/examples/quickstarts/helidon-quickstart-se)
-   and
-   [MP](https://github.com/oracle/helidon/tree/master/examples/quickstarts/helidon-quickstart-mp)
-   quickstarts.
+So then: most, if not all, of the things you can do with an `HttpServletRequest` you can do with equivalent Jakarta RESTful Web Services constructs.  For example, you can [`@Inject`](https://jakarta.ee/specifications/dependency-injection/2.0/apidocs/jakarta/inject/inject) an instance of [`HttpHeaders`](https://jakarta.ee/specifications/restful-ws/3.0/apidocs/jakarta/ws/rs/core/httpheaders) to get the HTTP headers you need.
 
-1. **Sometimes on MacOS when I start a Helidon application it starts fine, but I can't connect to it. What's wrong?**
+Similar useful classes include:
+* [`UriInfo`](https://jakarta.ee/specifications/restful-ws/3.0/apidocs/jakarta/ws/rs/core/uriinfo)
+* [`ResourceInfo`](https://jakarta.ee/specifications/restful-ws/3.0/apidocs/jakarta/ws/rs/container/resourceinfo)
 
-   This can happen if you're running local docker containers that are binding
-   to the same port with IPv4. For details see issue 
-   [#249](https://github.com/oracle/helidon/issues/249)
-   
+These are arbitrary examples and there are others; a full Jakarta RESTful Web Services tutorial is beyond the scope of this document.  You may wish to consult [the specification](https://jakarta.ee/specifications/restful-ws/3.0/jakarta-restful-ws-spec-3.0.html).
 
+#### How do I do {web-related thing} using Helidon MP?
+Most of the time, this is not a Helidon MP question.
 
-   
-   
+This category of question reduces to: "How do I do {web thing} in Jakarta RESTful Web Services/Jersey?"
+
+#### How do I use Jackson in Helidon MP?
+(Strictly speaking, this is not a Helidon MP question.)
+
+This question is really: "How do I use Jackson in Jersey?"
+
+#### How do I use Jackson in Jersey?
+As you might expect, the [Jersey documentation has the answer](https://eclipse-ee4j.github.io/jersey.github.io/documentation/latest/media.html#json.jackson).
+
+## CDI-Related Topics
+
+### How do I make a class a CDI bean?
+(Strictly speaking, this is not a Helidon MP question.  This is a [CDI](https://jakarta.ee/specifications/cdi/) question.)
+
+You'll need to do a few things.
+
+1. First, verify that you have a `src/main/resources/META-INF/beans.xml` file (or `src/test/resources/META-INF/beans.xml`, or both).  A `META-INF/beans.xml` classpath resource marks that classpath root (usually a jar file) as a [_bean archive_](https://jakarta.ee/specifications/cdi/3.0/jakarta-cdi-spec-3.0.html#bean_archive).  CDI over the years and versions has changed the micro-level details of exactly what this file means and what its presence and absence mean, but it's best to have one.  Now every Java class that ends up under this classpath root (which usually ends up being `target/classes` or `target/test-classes` in a Maven project after compilation) will be potentially discoverable in one way or another as a CDI bean.
+
+2. Second, make sure that `beans.xml` file looks like the following.  If you're new to CDI and don't understand what you're doing, then make sure it looks _exactly_ like the following:
+    ```xml
+    <?xml version="1.0" encoding="UTF-8"?>
+    <beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                               https://jakarta.ee/xml/ns/jakartaee/beans_3_0.xsd"
+           version="3.0"
+           bean-discovery-mode="annotated">
+      <!--
+           This file was copied verbatim from the Helidon MP FAQ.
+           You should probably look at it carefully to make sure it
+           meets your needs and then remove this comment.
+      -->
+    </beans>
+    ```
+    Note in particular the `bean-discovery-mode` of `annotated`.  You can read more about bean discovery modes [in the CDI specification](https://jakarta.ee/specifications/cdi/3.0/jakarta-cdi-spec-3.0.html#bean_archive).  If you are new to CDI, please leave this as `annotated`.
+3. Because you've now told CDI that it should discover only annotated beans, you need to place a [_bean-defining annotation_](https://jakarta.ee/specifications/cdi/3.0/jakarta-cdi-spec-3.0.html#bean_defining_annotations) on your class (that is under the classpath root that features `META-INF/beans.xml`, so usually `src/main/java/your/package/here/YourClass.class`).  There are several bean-defining annotations but the easiest thing to do is assign your bean a _scope_.  (If you don't know what a scope is, then this FAQ has to stop somewhere, so [go read about scopes](https://jakarta.ee/specifications/cdi/3.0/jakarta-cdi-spec-3.0.html#scopes) and CDI in general.)
+
+Congratulations; you've made a CDI bean.
+
+#### Can you give me an example?
+Assuming `src/main/resources/META-INF/beans.xml` is in place with a [`bean-discovery-mode` of `annotated`](https://jakarta.ee/specifications/cdi/3.0/jakarta-cdi-spec-3.0.html#default_bean_discovery), here is an example class that is in the [`@Dependent` scope](https://jakarta.ee/specifications/cdi/3.0/jakarta-cdi-spec-3.0.html#dependent_context) that is, by virtue of being annotated with `@Dependent`—a [bean-defining annotation](https://jakarta.ee/specifications/cdi/3.0/jakarta-cdi-spec-3.0.html#bean_defining_annotations)—a CDI bean:
+```java
+@Dependent
+public class ThisClassIsAnExampleFromTheHelidonMPFAQ {
+  public ThisClassIsAnExampleFromTheHelidonMPFAQ() {
+    super();
+  }
+}
+```
+### How do I run some code when Helidon MP starts?
+Helidon MP is fundamentally a CDI container.  So the question is really, "[How do I run some code when a CDI container starts?](#how-do-i-run-some-code-when-a-cdi-container-starts)"
+### How do I run some code when a CDI container starts?
+(Strictly speaking, this is not a Helidon MP question.)
+
+You write a particular kind of [observer method](https://jakarta.ee/specifications/cdi/3.0/jakarta-cdi-spec-3.0.html#observes) in an enabled CDI managed bean somewhere that observes the [initialization of the application scope](https://jakarta.ee/specifications/cdi/3.0/jakarta-cdi-spec-3.0.html#application_context).
+
+The method can be named anything you like, can be `public`, package-protected, `protected` or `private`, returns `void`, and must take at least one parameter that is annotated with `@Observes @Initialized(ApplicationScoped.class)`.  (Usually this parameter is simply an `Object` that you can simply ignore since the specification does not mandate what it must be.)  Any other parameter is treated as an injection point, so you can also receive dependencies this way for your method to work with.
+
+#### Can you give me an example?
+Here is an application scope initialization observer method.  Remember, it must be declared in a class that is an enabled CDI managed bean:
+```java
+private void thisIsAnExampleMethodFromTheHelidonMPFAQ(@Observes @Initialized(ApplicationScoped.class) final Object ignoredEvent) {
+  // code you put here will be invoked when the CDI container starts, more specifically
+  // when CDI's application scope is initialized
+}
+```
+
+## `DataSource`- and Connection Pool-Related Topics
+
+### What connection pools does Helidon MP support?
+Helidon MP has support for two different connection pools:
+1. [Oracle's Universal Connection Pool](https://docs.oracle.com/en/database/oracle/oracle-database/21/jjucp/index.html)
+2. [HikariCP](https://github.com/brettwooldridge/HikariCP)
+
+You choose one of them, never both.
+### What Maven dependencies do I need to use a connection pool?
+
+#### Universal Connection Pool Maven dependencies
+To use the [Universal Connection Pool](https://docs.oracle.com/en/database/oracle/oracle-database/21/jjucp/index.html), ensure the following dependency is in your project's `pom.xml`'s `<dependencies>` stanza:
+```xml
+<dependency>
+  <groupId>io.helidon.integrations.cdi</groupId>
+  <artifactId>helidon-integrations-cdi-datasource-ucp</artifactId>
+  <!-- 
+       It's actually best to manage this with Maven's <dependencyManagement> feature.
+       If you opt for the explicit version here, always check
+       https://search.maven.org/classic/#search%7Cga%7C1%7Chelidon for up-to-date
+       available versions.
+  -->
+  <!-- <version>2.4.0</version> -->
+  <scope>runtime</scope>
+</dependency>
+```
+#### HikariCP connection pool Maven dependencies
+To use the [HikariCP connection pool](https://github.com/brettwooldridge/HikariCP), ensure the following dependency is in your project's `pom.xml`'s `<dependencies>` stanza:
+```xml
+<dependency>
+  <groupId>io.helidon.integrations.cdi</groupId>
+  <artifactId>helidon-integrations-cdi-datasource-hikaricp</artifactId>
+  <!-- 
+       It's actually best to manage this with Maven's <dependencyManagement> feature.
+       If you opt for the explicit version here, always check
+       https://search.maven.org/classic/#search%7Cga%7C1%7Chelidon for up-to-date
+       available versions.
+  -->
+  <!-- <version>2.4.0</version> -->
+  <scope>runtime</scope>
+</dependency>
+```
+### Once I've put my connection pool dependencies in Maven, what else do I need?
+To use connection pool-managed `DataSource` instances in your code, you'll also need Maven dependencies corresponding to your database vendor's JDBC database driver.  You can use any JDBC driver dependencies you like.  Here are two arbitrary examples.
+#### Oracle JDBC driver dependencies
+The Oracle Database JDBC driver [is available on Maven Central and comes in a variety of flavors](https://search.maven.org/classic/#search%7Cga%7C1%7Cg%3A%22com.oracle.database.jdbc%22) for a variety of use cases, all of which are documented, with examples, in the [Developers Guide For Oracle JDBC 21c on Maven Central](https://www.oracle.com/database/technologies/maven-central-guide.html).
+
+Some of the documented use cases include the Universal Connection Pool.  You want to avoid those use cases since the Universal Connection Pool integration provided by Helidon already includes it.
+##### Can you give me an example?
+Please read [Developers Guide For Oracle JDBC 21c on Maven Central](https://www.oracle.com/database/technologies/maven-central-guide.html) and understand it.
+
+As it spells out in detail, to add just the Oracle Database 21c production JDBC driver to your project, put the following in your project's `pom.xml`'s `<dependencies>` stanza, if it is not already there or inherited:
+```xml
+<dependencies>
+  <dependency>
+    <!--
+         See
+         https://www.oracle.com/database/technologies/maven-central-guide.html
+         for more details.
+     -->
+    <groupId>com.oracle.database.jdbc</groupId>
+    <!--
+         Why ojdbc*11*? Why not ojdbc*something else*? Because:
+         (a) Helidon targets Java 17
+         (b) Java 17 "includes" JDBC 4.3, not JDBC 4.2
+         (c) ojdbc11 "includes" JDBC 4.3
+         (d) ojdbc8 only "includes" JDBC 4.2
+         Please see
+         https://www.oracle.com/database/technologies/maven-central-guide.html
+         for more details.
+    -->
+    <artifactId>ojdbc11</artifactId>
+    <!-- 
+       It's actually best to manage this with Maven's <dependencyManagement> feature.
+       If you opt for the explicit version here, always check
+       https://search.maven.org/classic/#search%7Cga%7C1%7Cg%3A%22com.oracle.database.jdbc%22
+       for up-to-date available versions, and see
+       https://www.oracle.com/database/technologies/maven-central-guide.html
+       for extremely important information.
+    -->
+    <!-- <version>21.3.0.0</version> -->
+    <scope>runtime</scope>
+  </dependency>
+</dependencies>
+```
+This is only one of several possible use cases you may have and so is not universally suitable.
+#### H2 JDBC driver dependencies
+The [H2 database](http://www.h2database.com/html/main.html) is a simple database often used for unit testing.
+##### Can you give me an example?
+To add the H2 JDBC driver to your project, put the following in your project's `pom.xml`'s `<dependencies>` stanza, if it is not already there or inherited:
+```xml
+<dependency>
+  <groupId>com.h2database</groupId>
+  <artifactId>h2</artifactId>
+  <!-- 
+       It's actually best to manage this with Maven's <dependencyManagement> feature.
+       If you opt for the explicit version here, always check
+       https://search.maven.org/classic/#search%7Cga%7C1%7Cg%3A%22com.h2database%22%20AND%20a%3A%22h2%22
+       for up-to-date available versions.
+  -->
+  <!-- <version>2.0.202</version> -->
+  <scope>runtime</scope>
+</dependency>
+```
+### How can I configure a `DataSource`?
+You configure a `DataSource` in Helidon MP like you configure everything else: using [Helidon's built-in MicroProfile Config implementation](https://helidon.io/docs/v2/#/mp/config/01_introduction).
+
+The general pattern is to tell Helidon that you have a named `javax.sql.DataSource` instance you'd like to set up.  Because Helidon MP uses [MicroProfile Config](https://github.com/eclipse/microprofile-config/blob/master/spec/src/main/asciidoc/configsources.asciidoc) as its configuration system, you can put this information in a variety of places.
+
+Setting up a [`javax.sql.DataSource`](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/javax/sql/DataSource.html) named `yourDataSourceName` isn't really different from the general process setting up other types of Java objects with names.  For this reason, the general naming pattern Helidon integrations use is <i>`fully.qualified.java.class.name.`</i> followed by <i>`theNameYouChoose.`</i> followed by <i>`whateverTheActualPropertyIs`</i>.  So for various `javax.sql.DataSource` configuration properties for a data source named `yourDataSourceName`, the properties would all start with `javax.sql.DataSource.yourDataSourceName.`.
+#### Where can I put these properties?
+As mentioned, the canonical answer is in the [MicroProfile Config specification](https://github.com/eclipse/microprofile-config/blob/master/spec/src/main/asciidoc/configsources.asciidoc).  Here are just some of the places you can place configuration information.
+##### `META-INF/microprofile-config.properties` classpath resource
+Here's how it might look in the `src/main/resources/META-INF/microprofile-config.properties` configuration source:
+```properties
+javax.sql.DataSource.yourDataSourceName.somePropertyOfYourConnectionPoolAndDataSource = itsValue
+javax.sql.DataSource.yourDataSourceName.someOtherPropertyOfYourConnectionPoolAndDataSource = anotherValue
+```
+##### System properties on the `java` command line
+Here's how it might look as system properties instead:
+```sh
+java \
+  -Djavax.sql.DataSource.yourDataSourceName.somePropertyOfYourConnectionPoolAndDataSource=itsValue \
+  -Djavax.sql.DataSource.yourDataSourceName.someOtherPropertyOfYourConnectionPoolAndDataSource=anotherValue \
+  # ...
+```
+##### Environment variables for your `java` executable set by your shell
+Here's how it might look as environment variables as typed directly into a command line shell, taking advantage of [MicroProfile Config's mapping rules](https://github.com/eclipse/microprofile-config/blob/2.0/spec/src/main/asciidoc/configsources.asciidoc#environment-variables-mapping-rules), since many shells will not understand environment variable names with periods (`.`) in them:
+```sh
+JAVAX_SQL_DATASOURCE_YOURDATASOURCENAME_SOMEPROPERTYOFYOURCONNECTIONPOOLANDDATASOURCE=itsValue \
+JAVAX_SQL_DATASOURCE_YOURDATASOURCENAME_SOMEOTHERPROPERTYOFYOURCONNECTIONPOOLANDDATASOURCE=anotherValue \
+java # ...
+```
+##### Environment variables for your `java` executable set by the `env` shell command
+Here's how it might look as environment variables as supplied via the [`env` shell command](https://en.wikipedia.org/wiki/Env), thus removing the need for [MicroProfile Config's mapping rules](https://github.com/eclipse/microprofile-config/blob/2.0/spec/src/main/asciidoc/configsources.asciidoc#environment-variables-mapping-rules) and making things more efficient as a result:
+```sh
+env 'javax.sql.DataSource.yourDataSourceName.somePropertyOfYourConnectionPoolAndDataSource=itsValue' \
+  'javax.sql.DataSource.yourDataSourceName.someOtherPropertyOfYourConnectionPoolAndDataSource=anotherValue' \
+  java # ...
+```
+##### `application.yaml` classpath resources
+Here's how it might look as [YAML](https://yaml.org/spec/1.2.2/) in a `src/main/resources/application.yaml` file (assuming the file is [registered as a MicroProfile Config configuration source](https://github.com/eclipse/microprofile-config/blob/2.0/spec/src/main/asciidoc/configsources.asciidoc#custom-configsources)):
+```yaml
+javax:
+  sql:
+    DataSource:
+      yourDataSourceName:
+        somePropertyOfYourConnectionPoolAndDataSource: itsValue
+        someOtherPropertyOfYourConnectionPoolAndDataSource: anotherValue
+```
+##### Mix and match
+Finally of course you can mix and match these approaches, taking advantage of [MicroProfile Config's non-deterministic precedence rules](https://github.com/eclipse/microprofile-config/blob/2.0/spec/src/main/asciidoc/configsources.asciidoc#configsource-ordering), so that, for example, a data source property set as a system property will override one that may appear in `src/main/resources/META-INF/microprofile-config.properties`.  There is nothing specific to data sources about how all this works.
+
+For more on MicroProfile Config configuration sources, please see the relevant [Helidon guide](https://helidon.io/docs/v2/#/mp/guides/03_config) and/or the [MicroProfile Config documentation](https://github.com/eclipse/microprofile-config/blob/master/spec/src/main/asciidoc/configsources.asciidoc).
+#### Do you support Spring Boot configuration conventions out of the box?
+No.  Specifically, Helidon does not support `application.properties` out of the box as a source of external configuration.  You can, of course, register a configuration source following the [rules of the MicroProfile Config specification](https://github.com/eclipse/microprofile-config/blob/master/spec/src/main/asciidoc/configsources.asciidoc).
+#### Can you give me a general example?
+Not really. The actual property names are those your `DataSource` implementation actually supports, and can also vary depending on which connection pool you are using.  You'll need to consult the specific examples below tailored to a combination of database driver and connection pool.
+##### Can you give me a specific example of connecting to an Oracle database with a UCP-managed `DataSource`?
+This example presumes that you have set up the Universal Connection Pool as described earlier in this document.
+
+Here is an example in Java properties file format that configures a Universal Connection Pool-managed data source named `main` to connect to an Oracle Database on `localhost` port `1521` using the "thin" driver with a service name of `XE` with a `user` of `scott` and a `password` of `tiger`:
+```properties
+# (Why "connectionFactoryClassName"? See
+# https://docs.oracle.com/en/database/oracle/oracle-database/21/jjuar/oracle/ucp/jdbc/PoolDataSourceImpl.html#setConnectionFactoryClassName_java_lang_String_)
+javax.sql.DataSource.main.connectionFactoryClassName = oracle.jdbc.pool.OracleDataSource
+javax.sql.DataSource.main.url = jdbc:oracle:thin://@localhost:1521/XE # see https://docs.oracle.com/en/database/oracle/oracle-database/21/jjdbc/data-sources-and-URLs.html#GUID-EF07727C-50AB-4DCE-8EDC-57F0927FF61A
+javax.sql.DataSource.main.user = scott
+javax.sql.DataSource.main.password = tiger
+```
+##### Can you give me a specific example of connecting to an H2 database with a HikariCP-managed `DataSource`?
+This example presumes that you have set up the HikariCP connection pool as described earlier in this document.
+
+Here is an example that configures a HikariCP-managed data source named `test` to connect to an in-memory H2 database named `unit-testing` with a `user` of `sa` and an empty `password`:
+```properties
+# Why "dataSourceClassName"? See
+# https://github.com/brettwooldridge/HikariCP#essentials
+javax.sql.DataSource.test.dataSourceClassName = org.h2.jdbcx.JdbcDataSource
+# Why "dataSource."? See
+# https://github.com/brettwooldridge/HikariCP/blob/HikariCP-5.0.0/src/main/java/com/zaxxer/hikari/util/PropertyElf.java#L47-L49
+javax.sql.DataSource.test.dataSource.url = jdbc:h2:mem:unit-testing;DB_CLOSE_DELAY=-1 # see http://www.h2database.com/html/features.html#database_url
+javax.sql.DataSource.test.dataSource.user = sa
+javax.sql.DataSource.test.dataSource.password =
+```
+##### Is there a general pattern I can use to figure out how to set other properties on the Universal Connection Pool in particular?
+Yes, but with some limitations and a number of problems.
+
+The Universal Connection Pool exposes various properties as Java Bean properties.  In general, if its pooling mechanism, the [`oracle.ucp.jdbc.PoolDataSourceImpl` class](https://docs.oracle.com/en/database/oracle/oracle-database/21/jjuar/oracle/ucp/jdbc/PoolDataSourceImpl.html) (not to be confused with _your_ `DataSource` implementation that it wraps!), has a `public` method that starts with `set` and takes a single `String` or `int` parameter (and a corresponding `get`-prefixed method that returns a value of the same type), you can cause that "setter" method to be invoked by setting an analogous property in your configuration.  
+
+For example, to cause the [`setMinPoolSize(int)`](https://docs.oracle.com/en/database/oracle/oracle-database/21/jjuar/oracle/ucp/jdbc/PoolDataSourceImpl.html#setMinPoolSize_int_) method to be called (corresponding to the Java Beans property named `minPoolSize`), you can set the `minPoolSize` property for your named data source like so:
+```properties
+javax.sql.DataSource.main.minPoolSize = 1 # for example
+```
+One thing that can be confusing when using the Universal Connection Pool in particular is that the `DataSource` implementation _it_ uses—`oracle.ucp.jdbc.PoolDataSourceImpl`—to wrap _your_ `DataSource` implementation (to provide pooling machinery for it)—say, `org.h2.jdbcx.JdbcDataSource`—exposes some Java Beans properties that are destined both for _your_ `DataSource` implementation and itself!  (The [`description`](https://docs.oracle.com/en/database/oracle/oracle-database/21/jjuar/oracle/ucp/jdbc/PoolDataSourceImpl.html#setDescription_java_lang_String_) Java Bean property of `oracle.ucp.jdbc.PoolDataSourceImpl` is one such example: setting `javax.sql.DataSource.yourDataSourceName.description = someDescription` will cause the [`setDescription`](https://docs.oracle.com/en/database/oracle/oracle-database/21/jjuar/oracle/ucp/jdbc/PoolDataSourceImpl.html#setDescription_java_lang_String_) method of `oracle.ucp.jdbc.PoolDataSourceImpl` to be called, as well as the [`setDescription`](http://www.h2database.com/javadoc/org/h2/jdbcx/JdbcDataSource.html#setDescription(java.lang.String)) method of `org.h2.jdbcx.JdbcDataSource`.)
+
+It is thus hard to figure out which properties affect the pool _per se_ and which affect your `DataSource` implementation and which might affect both.  So, for example, if you were to [set the `databaseName` Java Beans property](https://docs.oracle.com/en/database/oracle/oracle-database/21/jjuar/oracle/ucp/jdbc/PoolDataSourceImpl.html#setDatabaseName_java_lang_String_) on the pool, it might _also_ "forward" that to your `DataSource` implementation (if it supports that Java Bean property).  But other Java Bean properties like, for example, [`maxIdleTime`](https://docs.oracle.com/en/database/oracle/oracle-database/21/jjuar/oracle/ucp/jdbc/PoolDataSourceImpl.html#setMaxIdleTime_int_), are (one hopes!) properties of just the connection pooling mechanism itself, and (probably!) not of your `DataSource` implementation.  Unfortunately, knowing which is which basically comes down to intuition, trial, and error.
+##### Is there a general pattern I can use to figure out how to set other properties on the HikariCP connection pool in particular?
+Yes.  The HikariCP connection pool uses properties [that are fully documented](https://github.com/brettwooldridge/HikariCP#gear-configuration-knobs-baby).  Helidon's integration of the HikariCP connection pool prefixes these properties with its usual type-of-object string (`javax.sql.DataSource.`), followed by the name of your data source (`yourDataSourceName.`).  So, for example, to set the HikariCP [connection pool `dataSourceClassName` Java Bean property](https://github.com/brettwooldridge/HikariCP#essentials), you would set a corresponding MicroProfile Config property like so:
+```properties
+javax.sql.DataSource.yourDataSourceName.dataSourceClassName = org.h2.jdbcx.JdbcDataSource # for example
+```
+To set a Java Bean property on your `DataSource` implementation itself (for example, the [`loginTimeout` Java Bean property of `org.h2.jdbcx.JdbcDataSource`](http://www.h2database.com/javadoc/org/h2/jdbcx/JdbcDataSource.html#setLoginTimeout(int))), you prefix the property name with the usual Helidon prefix (`javax.sql.DataSource.yourDataSourceName.`), **the HikariCP-reserved word `dataSource.`**, and the property name itself ([`loginTimeout`](http://www.h2database.com/javadoc/org/h2/jdbcx/JdbcDataSource.html#setLoginTimeout(int))):
+```properties
+javax.sql.DataSource.yourDataSourceName.dataSource.loginTimeout = 100 # for example
+```
+#### What value should I use for my connection pool's property that designates my `DataSource` class name?
+|Database Vendor|`DataSource` class name|UCP property example|HikariCP property example
+|---------------|-----------------------|--------------------|-------------------------
+|Oracle         |[`oracle.jdbc.pool.OracleDataSource`](https://docs.oracle.com/en/database/oracle/oracle-database/21/jajdb/oracle/jdbc/pool/OracleDataSource.html)|`javax.sql.DataSource.yourDataSourceName.connectionFactoryClassName = oracle.jdbc.pool.OracleDataSource`|`javax.sql.DataSource.yourDataSourceName.dataSourceClassName = oracle.jdbc.pool.OracleDataSource`
+|H2             |[`org.h2.jdbcx.JdbcDataSource`](http://www.h2database.com/javadoc/org/h2/jdbcx/JdbcDataSource.html)|`javax.sql.DataSource.yourDataSourceName.connectionFactoryClassName = org.h2.jdbcx.JdbcDataSource`|`javax.sql.DataSource.yourDataSourceName.dataSourceClassName = org.h2.jdbcx.JdbcDataSource`
+|PostgreSQL     |[`org.postgresql.ds.PGSimpleDataSource`](https://jdbc.postgresql.org/documentation/publicapi/index.html?org/postgresql/ds/PGSimpleDataSource.html)|`javax.sql.DataSource.yourDataSourceName.connectionFactoryClassName = org.postgresql.ds.PGSimpleDataSource`|`javax.sql.DataSource.yourDataSourceName.dataSourceClassName = org.postgresql.ds.PGSimpleDataSource`
+
+## JPA-Related Topics
+
+### My `persistence.xml` has `<property name="javax.persistence.jdbc.driver">`—
+
+Stop right there.  This is not a Helidon question.  This is a question about application-managed JPA versus container-managed JPA.  Helidon provides container-managed JPA integration, which means among many, many other things you don't specify JDBC information in your `META-INF/persistence.xml` file.  You will want to read the [specification](https://jakarta.ee/specifications/persistence/3.0/jakarta-persistence-spec-3.0.html) for more details.  Briefly, the entire point of _container_-managed JPA is that all of this stuff is taken care of for you, so your `META-INF/persistence.xml` classpath resource should mention a JTA-enabled data source name that should be used to connect to the database.  See the other topics in this FAQ concerning data sources for some more information.
+
+# Is That It?
+No.  This is just where this document currently ends.  Enjoy your day!
