@@ -43,6 +43,8 @@ public void receiveMessage(String payload) {
 Messaging works with various connectors each of them maps ack call to different underlying client differently.
 For Kafka `.ack()` method call actually commits offset of the consumed message, when you are calling `.ack()` on the message number `9.`, your are actually saying, `Hey Kafka I got all the messages till the number 9. including`, even if you didn't acked number `8.` it's going to be acked also. Since acking in reactive messaging is asynchronous, there is no "right time" to seek backward on the partition offset and achieve redelivery. We also can't continue with next messages without committing offset further. Clean way out is to kill the stream and restart the POD. 
 
+Oracle AQ connector is acking by committing db transaction, in the end it is quite the same like the offset commit in the Kafka example.  
+
 ### How to do redelivery right
 When the redelivery is needed, **order of consumption is not required** and no catastrophic scenario is happening, you can re-enqueue your message to the queue again with your own logic. Its seems weird but you can keep your own redelivery count within the message and have your own logic based on that. 
 Using the error queues is also a battle proven practice:
