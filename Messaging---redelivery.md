@@ -76,3 +76,7 @@ Using the error queues is also a battle proven practice:
                 .fromPublisher(FlowAdapters.toPublisher(errorQueueEmitter));
     }
 ```
+
+## NACK - Not acknowledging
+`Message.nack()` is a way of telling the message producer that it's not possible to ack the message any more. That will fix the above issue, because Kafka/AQ/... connectors will be able to seek backward on offset/do a rollback as the exact moment of the `nack` will be known. Connectors will be able to solve the redelivery much more gracefully.
+[MP Reactive Messaging 2.0](https://download.eclipse.org/microprofile/microprofile-reactive-messaging-2.0/microprofile-reactive-messaging-spec-2.0.html#_negative_acknowledgement) introduced `.nack()` but Helidon 2.x implements [MP Reactive Messaging 1.0](https://download.eclipse.org/microprofile/microprofile-reactive-messaging-1.0/microprofile-reactive-messaging-spec.html) - no nack yet sorry guys. [MP Reactive Messaging 3.0](https://download.eclipse.org/microprofile/microprofile-reactive-messaging-3.0-RC2/microprofile-reactive-messaging-spec-3.0-RC2.html#_negative_acknowledgement) is planned for Helidon 3 in the near future, we are skipping [2.0](https://download.eclipse.org/microprofile/microprofile-reactive-messaging-2.0/microprofile-reactive-messaging-spec-2.0.html) because of the Jakartification.
