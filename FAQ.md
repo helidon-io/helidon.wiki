@@ -363,5 +363,30 @@ javax.sql.DataSource.yourDataSourceName.dataSource.loginTimeout = 100 # for exam
 
 Stop right there.  This is not a Helidon question.  This is a question about application-managed JPA versus container-managed JPA.  Helidon provides container-managed JPA integration, which means among many, many other things you don't specify JDBC information in your `META-INF/persistence.xml` file.  You will want to read the [specification](https://jakarta.ee/specifications/persistence/3.0/jakarta-persistence-spec-3.0.html) for more details.  Briefly, the entire point of _container_-managed JPA is that all of this stuff is taken care of for you, so your `META-INF/persistence.xml` classpath resource should mention a JTA-enabled data source name that should be used to connect to the database.  See the other topics in this FAQ concerning data sources for some more information.
 
+## OpenAPI-related Topics
+[OpenAPI](https://github.com/OAI/OpenAPI-Specification) is the follow-on standard to Swagger for defining the external interface to REST services. [MicroProfile OpenAPI](https://github.com/eclipse/microprofile-open-api) supports OpenAPI via MP annotations, additional APIs, and the `/openapi` endpoint which serves the OpenAPI document for the service.
+
+### How do I add Helidon OpenAPI support to my application?
+First, read our [OpenAPI documentation here](https://helidon.io/docs/latest/index.html#/mp/openapi/01_openapi). Second, do what the doc says: update your `pom.xml` and add some annotations to your endpoints.
+
+### The MicroProfile OpenAPI-U/I extension
+#### What is it?
+The [MP OpenAPI-U/I extension](https://github.com/microprofile-extensions/openapi-ext/tree/main/openapi-ui) adds an endpoint to your service (provided you added the Helidon MP OpenAPI support) so you can use a browser to view your service's REST API and test drive it from that same web page. 
+
+#### How do I use it?
+Add this dependency to your project:
+```
+<dependency>
+    <groupId>org.microprofile-ext.openapi-ext</groupId>
+    <artifactId>openapi-ui</artifactId>
+    <version>1.1.5</version>
+</dependency>
+```
+Use the current version of the extension.
+
+Then access the new, automatically-provided endpoint `/openapi-ui`.
+
+#### I have my own `Application` class and the endpoint does not work.
+
 # Is That It?
 No.  This is just where this document currently ends.  Enjoy your day!
