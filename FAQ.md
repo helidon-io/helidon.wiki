@@ -366,8 +366,15 @@ Stop right there.  This is not a Helidon question.  This is a question about app
 ## OpenAPI-related Topics
 [OpenAPI](https://github.com/OAI/OpenAPI-Specification) is the follow-on standard to Swagger for defining the external interface to REST services. [MicroProfile OpenAPI](https://github.com/eclipse/microprofile-open-api) supports OpenAPI via MP annotations, additional APIs, and the `/openapi` endpoint which serves the OpenAPI document for the service.
 
-### How do I add Helidon OpenAPI support to my application?
-First, read our [OpenAPI documentation here](https://helidon.io/docs/latest/index.html#/mp/openapi/01_openapi). Second, do what the doc says: update your `pom.xml` and add some annotations to your endpoints.
+### How do I add OpenAPI support to my Helidon MP application?
+1. Read our [MP OpenAPI documentation here](https://helidon.io/docs/latest/index.html#/mp/openapi/01_openapi). 
+2. Do what the doc says: update your `pom.xml` and add some annotations to your endpoints.
+
+### How do I add OpenAPI support to my Helidon SE application?
+1. Read our [SE OpenAPI documentation here](https://helidon.io/docs/latest/index.html#/se/openapi/01_openapi).
+2. Do what the doc says: update your `pom.xml` and choose a way to provide the OpenAPI information to Helidon.
+
+    Unlike with MP, which uses annotation processing to find out for itself about your service's endpoints, you have to tell Helidon SE OpenAPI about your service's REST API. The documentation explains how you can do this either by providing a static OpenAPI file or by writing some code that creates the in-memory model for your API.
 
 ### The MicroProfile OpenAPI-U/I extension
 #### What is it?
