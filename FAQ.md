@@ -386,7 +386,6 @@ Use the current version of the extension.
 
 Then access the new, automatically-provided endpoint `/openapi-ui`.
 
-#### I have my own `Application` class and the endpoint does not work.
 
 # Is That It?
 No.  This is just where this document currently ends.  Enjoy your day!
