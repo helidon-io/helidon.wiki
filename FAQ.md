@@ -392,5 +392,12 @@ You might have your own `Application` class which specifies `@ApplicationPath("/
 #### I did that. Now how do I fix `No handler found for path: /mypath/openapi-ui`?
 Your `Application` class might override either `getClasses` or `getSingletons`. If so, make sure your `getClasses` implementation returns a set that includes not only your own resource classes but also these two from the extension: `OpenApiUiService.class` and `StaticResourcesService.class`.
 
+#### What if I want the context path prefix for `/openapi-ui` to be different from the one for my regular endpoints?
+1. If you do not already have one, create an `Application` class for your service's JAX-RS resources. Implement its `getClasses` method to return a `Set` containing all your service's resource classes. _Do not_ include the two OpenAPI-U/I resources.
+2. Create another `Application` class for the OpenAPI-U/I resources. Specify the path prefix you want using `@ApplicationPath("myapi")`. (Of course, use whatever path prefix you want.) Write `getClasses` to return a `Set` containing the two OpenAPI-U/I resource classes. _Do not_ include your service's regular resource classes.
+
+Now access the U/I at `/myapi/openapi-ui`. Of course, use the prefix you actually specified in the `@ApplicationPath` annotation for the OpenAPI-U/I `Application` class.
+
+
 # Is That It?
 No.  This is just where this document currently ends.  Enjoy your day!
