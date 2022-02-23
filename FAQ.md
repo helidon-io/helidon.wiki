@@ -373,8 +373,8 @@ First, read our [OpenAPI documentation here](https://helidon.io/docs/latest/inde
 #### What is it?
 The [MP OpenAPI-U/I extension](https://github.com/microprofile-extensions/openapi-ext/tree/main/openapi-ui) adds an endpoint to your service (provided you added the Helidon MP OpenAPI support) so you can use a browser to view your service's REST API and test drive it from that same web page. 
 
-#### How do I use it?
-Add this dependency to your project:
+#### How do I use the extension?
+Add this dependency to your project
 ```
 <dependency>
     <groupId>org.microprofile-ext.openapi-ext</groupId>
@@ -382,10 +382,15 @@ Add this dependency to your project:
     <version>1.1.5</version>
 </dependency>
 ```
-Use the current version of the extension.
+being sure to use the current version of the extension.
 
-Then access the new, automatically-provided endpoint `/openapi-ui`.
+Then access the automatically-provided endpoint `/openapi-ui`.
 
+#### How do I fix `No handler found for path: /openapi-ui`?
+You might have your own `Application` class which specifies `@ApplicationPath("/mypath")`. In that case, use `/mypath/openapi-ui`.
+
+#### I did that. Now how do I fix `No handler found for path: /mypath/openapi-ui`?
+Your `Application` class might override either `getClasses` or `getSingletons`. If so, make sure your `getClasses` implementation returns a set that includes not only your own resource classes but also these two from the extension: `OpenApiUiService.class` and `StaticResourcesService.class`.
 
 # Is That It?
 No.  This is just where this document currently ends.  Enjoy your day!
