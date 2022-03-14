@@ -405,6 +405,8 @@ Your `Application` class might override either `getClasses` or `getSingletons`. 
 
 Now access the U/I at `/myapi/openapi-ui`. Of course, use the prefix you actually specified in the `@ApplicationPath` annotation for the OpenAPI-U/I `Application` class.
 
+#### The OpenAPI-U/I displays a mostly empty page, with just a logo.
+Currently, the application path for the app containing the OpenAPI U/I components must be only one segment long. For example, `/foo` works but `/foo/bar` does not. It seems the U/I extension cannot fetch some of its resources correctly with the longer app path. Still investigating, but until we know more just use one segment in the path.
 
 # Is That It?
 No.  This is just where this document currently ends.  Enjoy your day!
