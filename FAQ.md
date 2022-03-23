@@ -87,6 +87,32 @@ This question is really: "How do I use Jackson in Jersey?"
 #### How do I use Jackson in Jersey?
 As you might expect, the [Jersey documentation has the answer](https://eclipse-ee4j.github.io/jersey.github.io/documentation/latest/media.html#json.jackson).
 
+If you are using Helidon's MicroProfile "bundles" dependency, you'll need to exclude some stuff too:
+```xml
+<dependency>
+    <groupId>io.helidon.microprofile.bundles</groupId>
+    <artifactId>helidon-microprofile</artifactId>
+    <exclusions>
+        <exclusion>
+            <groupId>org.glassfish.jersey.media</groupId>
+            <artifactId>jersey-media-json-binding</artifactId>
+        </exclusion>
+        <exclusion>
+            <groupId>jakarta.json.bind</groupId>
+            <artifactId>jakarta.json.bind-api</artifactId>
+        </exclusion>
+        <exclusion>
+            <groupId>org.eclipse</groupId>
+            <artifactId>yasson</artifactId>
+        </exclusion>
+    </exclusions>
+</dependency>
+<dependency>
+    <groupId>org.glassfish.jersey.media</groupId>
+    <artifactId>jersey-media-json-jackson</artifactId>
+</dependency>
+```
+
 ## CDI-Related Topics
 
 ### How do I make a class a CDI bean?
