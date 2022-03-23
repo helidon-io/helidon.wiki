@@ -113,6 +113,10 @@ If you are using Helidon's MicroProfile "bundles" dependency, you'll need to exc
 </dependency>
 ```
 
+##### Aha! I gotcha! That was Helidon MP-specific!
+
+Yes and no.  You'll note that if you had to do all that, it's because you chose to import one of our opinionated bundles, rather than selecting your dependencies individually according to your preferences.
+
 ## CDI-Related Topics
 
 ### How do I make a class a CDI bean?
