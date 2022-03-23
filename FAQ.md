@@ -87,7 +87,7 @@ This question is really: "How do I use Jackson in Jersey?"
 #### How do I use Jackson in Jersey?
 As you might expect, the [Jersey documentation has the answer](https://eclipse-ee4j.github.io/jersey.github.io/documentation/latest/media.html#json.jackson).
 
-If you are using Helidon's MicroProfile "bundles" dependency, you'll probably need to exclude some stuff too:
+If you are using Helidon's MicroProfile "bundles" dependency, you'll [probably need to exclude some stuff too](https://github.com/oracle/helidon/issues/3198#issuecomment-940461478):
 ```xml
 <dependency>
     <groupId>io.helidon.microprofile.bundles</groupId>
