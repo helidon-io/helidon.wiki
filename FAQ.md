@@ -387,6 +387,23 @@ javax.sql.DataSource.yourDataSourceName.dataSource.loginTimeout = 100 # for exam
 |H2             |[`org.h2.jdbcx.JdbcDataSource`](http://www.h2database.com/javadoc/org/h2/jdbcx/JdbcDataSource.html)|`javax.sql.DataSource.yourDataSourceName.connectionFactoryClassName = org.h2.jdbcx.JdbcDataSource`|`javax.sql.DataSource.yourDataSourceName.dataSourceClassName = org.h2.jdbcx.JdbcDataSource`
 |PostgreSQL     |[`org.postgresql.ds.PGSimpleDataSource`](https://jdbc.postgresql.org/documentation/publicapi/index.html?org/postgresql/ds/PGSimpleDataSource.html)|`javax.sql.DataSource.yourDataSourceName.connectionFactoryClassName = org.postgresql.ds.PGSimpleDataSource`|`javax.sql.DataSource.yourDataSourceName.dataSourceClassName = org.postgresql.ds.PGSimpleDataSource`
 
+## JTA-Related Topics
+
+### My transaction is timing out. How can I increase the transaction timeout?
+
+Helidon's JTA support is provided by [Narayana](https://www.narayana.io/).  Setting Narayana's properties [can be tricky](https://stackoverflow.com/questions/59092961/is-there-any-way-to-change-the-location-of-objectstore-and-putobjectstoredirhere/59144772#59144772).
+
+To change the default transaction timeout by setting a system property, add this to your `java` command line:
+
+```sh
+# Specifies the default timeout for Narayana's transaction coordinator in seconds.
+-Dcom.arjuna.ats.arjuna.coordinator.defaultTimeout=120
+```
+
+### Thanks! I'm happy my transaction is taking so long that I have to increase the timeout.
+
+You probably shouldn't be.  Usually this means you haven't added the right indices to your database tables, or that your JPA query is manifesting the [_n_ + 1 problem](https://vladmihalcea.com/n-plus-1-query-problem/).  In any event, increasing the transaction timeout is almost always the wrong thing to do.
+
 ## JPA-Related Topics
 
 ### My `persistence.xml` has `<property name="javax.persistence.jdbc.driver">`—
