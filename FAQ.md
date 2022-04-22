@@ -77,7 +77,7 @@ These are arbitrary examples and there are others; a full Jakarta RESTful Web Se
 #### How do I do {web-related thing} using Helidon MP?
 Most of the time, this is not a Helidon MP question.
 
-This category of question reduces to: "How do I do {web thing} in Jakarta RESTful Web Services/Jersey?"
+This category of question reduces to: "[How do I do {web thing} in Jakarta RESTful Web Services/Jersey](https://eclipse-ee4j.github.io/jersey.github.io/documentation/latest/index.html)?"
 
 #### How do I use Jackson in Helidon MP?
 (Strictly speaking, this is not a Helidon MP question.)
