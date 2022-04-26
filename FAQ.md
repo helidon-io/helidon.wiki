@@ -436,7 +436,7 @@ Add this dependency to your project
     <version>1.1.5</version>
 </dependency>
 ```
-being sure to use the current version of the extension.
+being sure to use the [current version](https://search.maven.org/artifact/org.microprofile-ext.openapi-ext/openapi-ui) of the extension.
 
 Then access the automatically-provided endpoint `/openapi-ui`.
 
