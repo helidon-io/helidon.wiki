@@ -25,6 +25,7 @@ Helidon is a set of Java libraries for writing microservices, oriented around a 
 The difference is primarily programming style.
 
 [Helidon MP](https://helidon.io/docs/v2/#/mp/introduction/01_introduction) is our implementation of the [Eclipse MicroProfile specification](https://microprofile.io/). MicroProfile has familiar enterprise Java APIs like [Jakarta RESTful Web Services](https://jakarta.ee/specifications/restful-ws/), [CDI](https://jakarta.ee/specifications/cdi/) and [JSON-P](https://jakarta.ee/specifications/jsonp/). MicroProfile also specifies other microservice-focused APIs like [MicroProfile Health](https://github.com/eclipse/microprofile-health/) and [MicroProfile Metrics](https://github.com/eclipse/microprofile-metrics/). MicroProfile APIs tend to follow a declarative style with lots of annotations.  If you are used to programming in a Jakarta EE- or Spring Boot-like style, then Helidon MP will feel familiar.
+
 [Helidon SE](https://helidon.io/docs/v2/#/se/introduction/01_introduction) is based on our own reactive APIs. It uses a functional style of programming with almost no annotations. You're just calling methods on plain old Java objects (POJOs). No magic!
 
 ## How do I get started?
