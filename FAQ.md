@@ -48,7 +48,7 @@ Please see the [Supported APIs](https://github.com/oracle/helidon/wiki/Supported
 
 The [Helidon MicroProfile Multiple Port Example](https://github.com/oracle/helidon/tree/2.5.0/examples/microprofile/multiport) [uses the core bundle](https://github.com/oracle/helidon/blob/2.5.0/examples/microprofile/multiport/pom.xml#L32-L35).
 
-You can also [view the contents of the full bundle](https://github.com/oracle/helidon/blob/2.5.0/microprofile/bundles/helidon-microprofile/pom.xml) to see what you might need to add to the core bundle.
+You can also [view the contents of the full bundle](https://github.com/oracle/helidon/blob/2.5.0/microprofile/bundles/helidon-microprofile/pom.xml#L33-L90) to see what you might need to add to the core bundle.
 
 ### When I run my Helidon MP application it complains about providers missing for authentication, tracing, etc. What's going on?
 
