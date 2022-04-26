@@ -16,7 +16,7 @@ No, not at all.  For that, you want our [documentation site](https://helidon.io/
 The website.
 
 ### Are there code samples?
-Yes.  See below.  However, if you're looking for code to copy and paste, you're better served by looking at our [examples](https://github.com/oracle/helidon/tree/master/examples).  (Also: copying and pasting code without understanding what it does is almost always the wrong thing to do.)
+Yes.  See below.  However, if you're looking for code to copy and paste, you're better served by looking at our [examples](https://github.com/oracle/helidon/tree/master/examples).  (Also: copying and pasting code without understanding what it does is almost always the wrong thing to do.  You may notice that most of the examples in this FAQ contain comments designed to make copying and pasting without editing as clumsy and awkward as possible.  That's on purpose.)
 
 ## What is Helidon?
 Helidon is a set of Java libraries for writing microservices, oriented around a [Netty](https://netty.io/)-based webserver. Helidon comes in two flavors: [Helidon SE](https://helidon.io/docs/v2/#/se/introduction/01_introduction) (reactive and no magic) and [Helidon MP](https://helidon.io/docs/v2/#/mp/introduction/01_introduction) (a [MicroProfile](https://microprofile.io/) implementation). It's open source and available under the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0).
