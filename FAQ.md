@@ -46,7 +46,7 @@ Please see the [Supported APIs](https://github.com/oracle/helidon/wiki/Supported
 * The `io.helidon.microprofile.bundles:helidon-microprofile` bundle contains support for all of the foundational MicroProfile features.  It's handy for getting going quickly and experimenting.  It probably includes too much for any given single use case, but it is definitely convenient.
 * The `io.helidon.microprofile.bundles:helidon-microprofile-core` bundle contains support for minimal MicroProfile features.  You then add additional dependencies as you need them.  Using this core bundle is recommended for production services because it minimizes dependencies and footprint.
 
-The [MicroProfile Multi-Port Example](https://github.com/oracle/helidon/tree/2.5.0/examples/microprofile/multiport) uses the core bundle.
+The [MicroProfile Multiple Port Example](https://github.com/oracle/helidon/tree/2.5.0/examples/microprofile/multiport) uses the core bundle.
 
 You can also [view the contents of the full bundle](https://github.com/oracle/helidon/blob/2.5.0/microprofile/bundles/helidon-microprofile/pom.xml) to see what you might need to add to the core bundle.
 
