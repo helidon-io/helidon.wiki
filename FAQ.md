@@ -444,7 +444,7 @@ Then access the automatically-provided endpoint `/openapi-ui`.
 You might have your own `Application` class which specifies `@ApplicationPath("/mypath")`. In that case, use `/mypath/openapi-ui`.
 
 #### I did that. Now how do I fix `No handler found for path: /mypath/openapi-ui`?
-Your `Application` class might override either `getClasses` or `getSingletons`. If so, make sure your `getClasses` implementation returns a set that includes not only your own resource classes but also these two from the extension: `OpenApiUiService.class` and `StaticResourcesService.class`.
+Your `Application` class might override either `getClasses` or `getSingletons`. If so, make sure your `getClasses` implementation returns a set that includes not only your own resource classes but also these two from the extension: `OpenApiUiService.class` and `StaticResourcesService.class`.  (Note also that at this point [you are in Jersey land, not Helidon land](#how-do-i-do-web-related-thing-using-helidon-mp), as with [almost all web-related things in Helidon MP](#how-do-i-do-web-related-thing-using-helidon-mp)).
 
 #### What if I want the context path prefix for `/openapi-ui` to be different from the one for my regular endpoints?
 1. If you do not already have one, create an `Application` class for your service's JAX-RS resources. Implement its `getClasses` method to return a `Set` containing all your service's resource classes. _Do not_ include the two OpenAPI-U/I resources.
