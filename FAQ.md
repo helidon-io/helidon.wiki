@@ -43,16 +43,16 @@ Please see the [Supported APIs](https://github.com/oracle/helidon/wiki/Supported
 
 ### What's the difference between `helidon-microprofile` and `helidon-microprofile-core` dependency bundles?
 
-* `io.helidon.microprofile.bundles:helidon-microprofile` bundles contains support for all of the foundational MicroProfile features. It's handy for getting going quickly and experimenting.
-* `io.helidon.microprofile.bundles:helidon-microprofile-core` bundle contains support for minimal MicroProfile features. You then add additional dependencies as you need them. Using the core bundle is recommended for production services because it minimizes dependencies and footprint.
+* `io.helidon.microprofile.bundles:helidon-microprofile` bundles contains support for all of the foundational MicroProfile features. It's handy for getting going quickly and experimenting.  It probably includes too much for any given single use case, but it is definitely convenient.
+* `io.helidon.microprofile.bundles:helidon-microprofile-core` bundle contains support for minimal MicroProfile features. You then add additional dependencies as you need them.  Using this core bundle is recommended for production services because it minimizes dependencies and footprint.
 
 Here is an example that uses the core bundle: [MicroProfile Multi-Port Example](https://github.com/oracle/helidon/tree/2.4.1/examples/microprofile/multiport). You can also [view the contents of the full bundle](https://github.com/oracle/helidon/blob/2.4.1/microprofile/bundles/helidon-microprofile/pom.xml) to see what you might need to add to the core bundle.
 
 ### When I run my Helidon MP application it complains about providers missing for authentication, tracing, etc. What's going on?
 
-You are likely using the full `helidon-microprofile` dependency bundle (see previous question). That bundle includes Helidon MicroProfile support for most of the MicroProfile features, but not necessarily providers. For example, with tracing you need to add a [tracing provider](https://helidon.io/docs/v2/#/mp/tracing/01_tracing). 
+You are likely using the full `helidon-microprofile` dependency bundle (see [the previous question](#whats-the-difference-between-helidon-microprofile-and-helidon-microprofile-core-dependency-bundles)). That bundle includes Helidon MicroProfile support for most of the MicroProfile features, but not necessarily providers. For example, with tracing you need to add a [tracing provider](https://helidon.io/docs/v2/#/mp/tracing/01_tracing). 
 
-On the other hand, if you do not want those features in your application then you should start with the core dependency bundle and add only what you need. See previous question.
+On the other hand, if you do not want those features in your application, then you should start with the core dependency bundle and add only what you need. See [the previous question](#whats-the-difference-between-helidon-microprofile-and-helidon-microprofile-core-dependency-bundles).
 
 ## Jakarta RESTful Web Services-, Servlet- and Web-Related Topics
 
