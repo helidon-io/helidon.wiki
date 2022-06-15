@@ -29,4 +29,4 @@ After Helidon 3.0 release:
 
 - Mitia's PR with updated AsciiDoc files: https://github.com/oracle/helidon/pull/4336
 - Documentation tracking board: https://github.com/oracle/helidon/projects/22
-- Tomas' tool for generating configuration tables: 
+- Tomas' tool for generating configuration tables: https://github.com/oracle/helidon/wiki/Generated-config-documentation
