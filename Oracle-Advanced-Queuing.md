@@ -16,7 +16,7 @@ A consumer that is added as a subscriber to a queue is only able to dequeue mess
 
 `Each message remains in the queue until it is consumed by all its intended consumers.` (see [docs](https://docs.oracle.com/cd/E11882_01/server.112/e11013/aq_intro.htm#ADQUE2435) for more details)
 
-That means, messages are treated as topics when equeued to multi-consumer queue without recipient list, but with recipient list it behaves like a multiple small queues for each recipient.
+That means, messages are treated as topics when enqueued to multi-consumer queue without recipient list, but with recipient list it behaves like a multiple small queues for each recipient.
 
 ### Example
 
