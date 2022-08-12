@@ -426,37 +426,35 @@ Stop right there.  This is not a Helidon question.  This is a question about app
 
     Unlike with MP, which uses annotation processing to find out for itself about your service's endpoints, you have to tell Helidon SE OpenAPI about your service's REST API. The documentation explains how you can do this either by providing a static OpenAPI file or by writing some code that creates the in-memory model for your API.
 
-### The MicroProfile OpenAPI-U/I extension
+### The OpenAPI U/I 
 #### What is it?
-The [MP OpenAPI-U/I extension](https://github.com/microprofile-extensions/openapi-ext/tree/main/openapi-ui) adds an endpoint to your service (provided you added the Helidon MP OpenAPI support) so you can use a browser to view your service's REST API and test drive it from that same web page. 
+Others have written components you can add to your application so it displays a U/I based on the OpenAPI for your service. You can drive the public API of your service using the U/I to make sure your service works as you expect.
 
-#### How do I use the extension?
-Add this dependency to your project
-```
-<dependency>
-    <groupId>org.microprofile-ext.openapi-ext</groupId>
-    <artifactId>openapi-ui</artifactId>
-    <version>1.1.5</version>
-</dependency>
-```
-being sure to use the [current version](https://search.maven.org/artifact/org.microprofile-ext.openapi-ext/openapi-ui) of the extension.
+#### How to I add it?
 
-Then access the automatically-provided endpoint `/openapi-ui`.
+The [SmallRye OpenAPI U/I component](https://github.com/smallrye/smallrye-open-api/tree/main/ui/open-api-ui) does this using static content (HTML, CSS, JavaScript). 
 
-#### How do I fix `No handler found for path: /openapi-ui`?
-You might have your own `Application` class which specifies `@ApplicationPath("/mypath")`. In that case, use `/mypath/openapi-ui`.
+Note: This SmallRye component is the follow-on to the older, now-inactive MicroProfile OpenAPI U/I extension we have described in the past.
 
-#### I did that. Now how do I fix `No handler found for path: /mypath/openapi-ui`?
-Your `Application` class might override either `getClasses` or `getSingletons`. If so, make sure your `getClasses` implementation returns a set that includes not only your own resource classes but also these two from the extension: `OpenApiUiService.class` and `StaticResourcesService.class`.  (Note also that at this point [you are in Jersey land, not Helidon land](#how-do-i-do-web-related-thing-using-helidon-mp), as with [almost all web-related things in Helidon MP](#how-do-i-do-web-related-thing-using-helidon-mp)).
+1. Add this dependency to your project:
+   ```xml
+   <dependency>
+       <groupId>io.smallrye</groupId>
+       <artifactId>smallrye-open-api-ui</artifactId>
+       <version>${version.lib.smallrye-openapi}</version>
+       <scope>runtime</scope>
+   </dependency>
+   ```
+   (The Helidon parent application project defines the `version.lib.smallrye-openapi` property. If your project specifies some other parent set the version yourself. The SmallRye U/I component has been quite stable across SmallRye OpenAPI releases so the exact version you choose probably does not matter much.)
+2. Add this configuration:
+   ```properties
+   server.static.classpath.location=META-INF/resources
+   ```
 
-#### What if I want the context path prefix for `/openapi-ui` to be different from the one for my regular endpoints?
-1. If you do not already have one, create an `Application` class for your service's JAX-RS resources. Implement its `getClasses` method to return a `Set` containing all your service's resource classes. _Do not_ include the two OpenAPI-U/I resources.
-2. Create another `Application` class for the OpenAPI-U/I resources. Specify the path prefix you want using `@ApplicationPath("myapi")`. (Of course, use whatever path prefix you want.) Write `getClasses` to return a `Set` containing the two OpenAPI-U/I resource classes. _Do not_ include your service's regular resource classes.
+Build and start your project.
 
-Now access the U/I at `/myapi/openapi-ui`. Of course, use the prefix you actually specified in the `@ApplicationPath` annotation for the OpenAPI-U/I `Application` class.
-
-#### The OpenAPI-U/I displays a mostly empty page, with just a logo.
-Currently, the application path for the app containing the OpenAPI U/I components must be only one segment long. For example, `/foo` works but `/foo/bar` does not. It seems the U/I extension cannot fetch some of its resources correctly with the longer app path. Still investigating, but until we know more just use one segment in the path.
+#### How do I use it?
+Access the automatically-provided endpoint `/openapi-ui` using a browser. The U/I displays the operations and their parameters from the OpenAPI document for your service. Click on the operation you want to test drive, click the "Try It" button, enter any required parameters, and click Execute. The U/I displays the response your service sent.
 
 # Is That It?
 No.  This is just where this document currently ends.  Enjoy your day!
