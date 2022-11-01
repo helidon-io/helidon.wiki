@@ -436,13 +436,18 @@ The [SmallRye OpenAPI U/I component](https://github.com/smallrye/smallrye-open-a
 
 Note: This SmallRye component is the follow-on to the older, now-inactive MicroProfile OpenAPI U/I extension we have described in the past.
 
-1. Add this dependency to your project:
+1. Add these dependencies to your project:
    ```xml
    <dependency>
-       <groupId>io.smallrye</groupId>
-       <artifactId>smallrye-open-api-ui</artifactId>
-       <version>${version.lib.smallrye-openapi}</version>
+       <groupId>io.helidon.webserver</groupId>
+       <artifactId>helidon-webserver-static-content</artifactId>
        <scope>runtime</scope>
+   </dependency>
+   <dependency>
+       <groupId>io.smallrye</groupId>
+        <artifactId>smallrye-open-api-ui</artifactId>
+        <version>${version.lib.smallrye-openapi}</version>
+        <scope>runtime</scope>
    </dependency>
    ```
    (The Helidon parent application project defines the `version.lib.smallrye-openapi` property. If your project specifies some other parent set the version yourself. The SmallRye U/I component has been quite stable across SmallRye OpenAPI releases so the exact version you choose probably does not matter much.)
