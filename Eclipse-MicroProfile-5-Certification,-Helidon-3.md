@@ -34,9 +34,9 @@
 
 [microprofile-health-tck 4.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/health/microprofile-health-tck/4.0/microprofile-health-tck-4.0.jar): Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
 
-[microprofile-jwt-auth-tck 2.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/jwt/microprofile-jwt-auth-tck/2.0/microprofile-jwt-auth-tck-2.0.jar): Tests run: 189, Failures: 0, Errors: 0, Skipped: 0
+[microprofile-jwt-auth-tck 2.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/jwt/microprofile-jwt-auth-tck/2.0/microprofile-jwt-auth-tck-2.0.jar): Tests run: 190, Failures: 0, Errors: 0, Skipped: 0
 
-[microprofile-metrics-api-tck 4.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/metrics/microprofile-metrics-api-tck/4.0/microprofile-metrics-api-tck-4.0.jar): Tests run: 233, Failures: 0, Errors: 0, Skipped: 0
+[microprofile-metrics-api-tck 4.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/metrics/microprofile-metrics-api-tck/4.0/microprofile-metrics-api-tck-4.0.jar): Tests run: 298, Failures: 0, Errors: 0, Skipped: 0
 
 [microprofile-openapi-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/openapi/microprofile-openapi-tck/3.0/microprofile-openapi-tck-3.0.jar): Tests run: 244, Failures: 0, Errors: 0, Skipped: 0
 
