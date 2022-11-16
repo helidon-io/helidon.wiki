@@ -461,5 +461,13 @@ Build and start your project.
 #### How do I use it?
 Access the automatically-provided endpoint `/openapi-ui` using a browser. The U/I displays the operations and their parameters from the OpenAPI document for your service. Click on the operation you want to test drive, click the "Try It" button, enter any required parameters, and click Execute. The U/I displays the response your service sent.
 
+# Non-Helidon Topics That Nevertheless Come Up A Lot
+
+## Maven Topics
+
+### I Get A `NoClassDefFoundError` And—
+
+This is a dependency problem in your project.  Depending on the class that was not found at runtime, you need to figure out which of your dependencies is at fault.  [StackOverflow can help you here](https://stackoverflow.com/search?q=NoClassDefFoundError+%5Bjava%5D).  Sometimes you can accidentally include an older version of a dependency that Helidon itself uses.  If you've gummed up the Maven works in this way, you'll want to run [`mvn dependency:tree`](https://maven.apache.org/plugins/maven-dependency-plugin/tree-mojo.html) on your project to find how your dependency is being pulled in (or why it's missing).  The [Maven documentation has several examples](https://maven.apache.org/plugins/maven-dependency-plugin/examples/filtering-the-dependency-tree.html).
+
 # Is That It?
 No.  This is just where this document currently ends.  Enjoy your day!
