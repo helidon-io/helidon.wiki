@@ -42,7 +42,7 @@
 
 [microprofile-opentracing-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/opentracing/microprofile-opentracing-tck/3.0/microprofile-opentracing-tck-3.0.jar): Tests run: 66, Failures: 0, Errors: 0, Skipped: 0
 
-[microprofile-rest-client-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/rest/client/microprofile-rest-client-tck/3.0/microprofile-rest-client-tck-3.0.jar): Tests run: 216, Failures: 0, Errors: 0, Skipped: 19
+[microprofile-rest-client-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/rest/client/microprofile-rest-client-tck/3.0/microprofile-rest-client-tck-3.0.jar): Tests run: 217, Failures: 0, Errors: 0, Skipped: 19
 
 ## MicroProfile Stand-alone features
 
