@@ -1,5 +1,5 @@
 # Helidon 3.0 Compatabiility Certification Summary 
-*(Preliminary)*
+Submitted Nov. 16, 2022
 
 - [x] Organization Name ("Organization") and, if applicable, URL:<br/>
   [Oracle Corporation](https://oracle.com)
