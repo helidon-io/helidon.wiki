@@ -1,3 +1,7 @@
+> :warning: `NOTE` This wiki is somewhat obsolete. It was a working document when we first started thinking about CORS support. Please see the doc and the code of authoritative information.
+
+----
+
 
 ## What is CORS?
 
