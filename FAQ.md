@@ -461,6 +461,23 @@ Build and start your project.
 #### How do I use it?
 Access the automatically-provided endpoint `/openapi-ui` using a browser. The U/I displays the operations and their parameters from the OpenAPI document for your service. Click on the operation you want to test drive, click the "Try It" button, enter any required parameters, and click Execute. The U/I displays the response your service sent.
 
+# CORS topics
+
+## Using CORS in Helidon MP _properly_
+_Please_ read the documentation https://helidon.io/docs/latest/index.html#/mp/cors/cors carefully. It describes how to use both the `@CrossOrigin` annotation and configuration to set up the CORS behavior you want.
+
+Key point: Use the `@CrossOrigin` annotation _only_ on `@OPTIONS` methods. 
+
+## General advice (SE and MP)
+1. Whether you use annotations (in MP) or configuration (MP and SE), you set up CORS behavior _by resource_, or put another way, _by path_. _Not_ by Java method. In MP you use the `@CrossOrigin` annotation on the `@OPTIONS` methods, but that annotation's settings applies to all methods which share the same `@Path`, whether explicit or by default.
+2. If you are not seeing the CORS behavior you expect, turn on logging and restart the server:
+   
+   `io.helidon.webserver.cors.level=FINER`
+   
+   This will produce lots of output but Helidon will explain in detail the decisions it makes about CORS processing for each request.
+   
+
+
 # Non-Helidon Topics That Nevertheless Come Up A Lot
 
 ## Maven Topics
