@@ -475,7 +475,7 @@ _Please_ read the documentation--[CORS for MP](https://helidon.io/docs/latest/in
    
    2. Restart the server.
    
-   3. If you can, send a _single_ request to the server. 
+   3. If you can, send a _single_ problematic request to the server. 
    
    4. Search for "CORS denying request" in the log output and read that _entire_ message carefully.
 
