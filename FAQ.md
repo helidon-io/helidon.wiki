@@ -463,19 +463,26 @@ Access the automatically-provided endpoint `/openapi-ui` using a browser. The U/
 
 # CORS topics
 
-## Using CORS in Helidon MP _properly_
-_Please_ read the documentation https://helidon.io/docs/latest/index.html#/mp/cors/cors carefully. It describes how to use both the `@CrossOrigin` annotation and configuration to set up the CORS behavior you want.
+## Using CORS _properly_
+_Please_ read the documentation--[CORS for MP](https://helidon.io/docs/latest/index.html#/mp/cors/cors) or [CORS for SE](https://helidon.io/docs/latest/index.html#/se/cors)--very carefully. It describes how to plan the CORS behavior you want and how to use both the `@CrossOrigin` annotation (MP only) and configuration (MP and SE) to set up that CORS behavior.
 
-Key point: Use the `@CrossOrigin` annotation _only_ on `@OPTIONS` methods. 
-
-## General advice (SE and MP)
+## General debugging advice (SE and MP)
 1. Whether you use annotations (in MP) or configuration (MP and SE), you set up CORS behavior _by resource_, or put another way, _by path_. _Not_ by Java method. In MP you use the `@CrossOrigin` annotation on the `@OPTIONS` methods, but that annotation's settings applies to all methods which share the same `@Path`, whether explicit or by default.
-2. If you are not seeing the CORS behavior you expect, turn on logging and restart the server:
+2. If you are not seeing the CORS behavior you expect:
+   1. Turn on CORS logging:
    
-   `io.helidon.webserver.cors.level=FINER`
+      `io.helidon.webserver.cors.level=FINE`
    
-   This will produce lots of output but Helidon will explain in detail the decisions it makes about CORS processing for each request.
+   2. Restart the server.
    
+   3. If you can, send a _single_ request to the server. 
+   
+   4. Search for "CORS denying request" in the log output and read that _entire_ message carefully.
+
+   FINE-level logging produces lots of output (which is why you want to send only one request if you can to debug the problem) but Helidon will explain the decisions it makes about CORS processing for each request. 
+
+   In particular, Helidon announces the CORS type of each request: normal, CORS or CORS pre-flight. For each CORS or CORS pre-flight request, Helidon searches for matching CORS settings from your annotations (MP only) or configuration. If no CORS settings apply to the request Helidon reports "CORS denying request" and dumps the request's CORS-related metadata (path, HTTP method, and headers) and then explains why it denied access.
+3. For even more detail, set the logging level to `FINER`. Internally, Helidon builds a table of CORS setting instances, basically one row for each CORS annotation or CORS config entry you use. `FINER`-level logging tells you, for each incoming request, which of those CORS settings Helidon matched to the request. Knowing this can sometimes help you understand why CORS treats a request the way it does.
 
 
 # Non-Helidon Topics That Nevertheless Come Up A Lot
