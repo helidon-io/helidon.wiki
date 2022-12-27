@@ -413,32 +413,32 @@ You probably shouldn't be.  Usually this means you haven't added the right indic
 
 Stop right there.  This is not a Helidon question.  This is a question about application-managed JPA versus container-managed JPA.  Helidon provides container-managed JPA integration, which means among many, many other things you don't specify JDBC information in your `META-INF/persistence.xml` file.  You will want to read the [specification](https://jakarta.ee/specifications/persistence/3.0/jakarta-persistence-spec-3.0.html) for more details.  Briefly, the entire point of _container_-managed JPA is that all of this stuff is taken care of for you, so your `META-INF/persistence.xml` classpath resource should mention a JTA-enabled data source name that should be used to connect to the database.  See the other topics in this FAQ concerning data sources for some more information.
 
-## OpenAPI-related Topics
+# OpenAPI-related Topics
 [OpenAPI](https://github.com/OAI/OpenAPI-Specification) is the follow-on standard to Swagger for defining the external interface to REST services. [MicroProfile OpenAPI](https://github.com/eclipse/microprofile-open-api) supports OpenAPI via MP annotations, additional APIs, and the `/openapi` endpoint which serves the OpenAPI document for the service.
 
-### How do I add OpenAPI support to my Helidon MP application?
+## How do I add OpenAPI support to my Helidon MP application?
 1. Read our [MP OpenAPI documentation here](https://helidon.io/docs/latest/index.html#/mp/openapi/01_openapi). 
 2. Do what the doc says: update your `pom.xml` and add some annotations to your endpoints.
 
-### How do I add OpenAPI support to my Helidon SE application?
+## How do I add OpenAPI support to my Helidon SE application?
 1. Read our [SE OpenAPI documentation here](https://helidon.io/docs/latest/index.html#/se/openapi/01_openapi).
 2. Do what the doc says: update your `pom.xml` and choose a way to provide the OpenAPI information to Helidon.
 
     Unlike with MP, which uses annotation processing to find out for itself about your service's endpoints, you have to tell Helidon SE OpenAPI about your service's REST API. The documentation explains how you can do this either by providing a static OpenAPI file or by writing some code that creates the in-memory model for your API.
 
-### OpenAPI-based code generation
-#### What is it?
+## OpenAPI-based code generation
+### What is it?
 The OpenAPITools project offers a code generator for many languages and platforms. The Helidon team has contributed significant upgrades to the Helidon support in the tool.
 
 See our documentation for full details:
 * for SE: https://helidon.io/docs/latest/index.html#/se/openapi/openapi-generator
 * for MP: https://helidon.io/docs/latest/index.html#/mp/openapi/openapi-generator
 
-### The OpenAPI UI 
-#### What is it?
+## The OpenAPI UI 
+### What is it?
 SmallRye provides a component you can add to your application so it displays a UI based on the OpenAPI document for your service. You can drive the public API of your service using the UI to make sure your service works as you expect.
 
-#### How to I add it?
+### How to I add it?
 
 See our updated documentation:
 * for SE: https://helidon.io/docs/latest/index.html#/se/openapi/openapi-ui
