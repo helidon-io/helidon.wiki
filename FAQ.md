@@ -428,6 +428,8 @@ Stop right there.  This is not a Helidon question.  This is a question about app
 ### What is it?
 The OpenAPITools project offers a code generator for many languages and platforms. The Helidon team has contributed significant upgrades to the Helidon support in the tool.
 
+### How to I use it?
+
 See our documentation for full details:
 * for SE: https://helidon.io/docs/latest/index.html#/se/openapi/openapi-generator
 * for MP: https://helidon.io/docs/latest/index.html#/mp/openapi/openapi-generator
