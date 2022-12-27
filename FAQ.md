@@ -426,40 +426,23 @@ Stop right there.  This is not a Helidon question.  This is a question about app
 
     Unlike with MP, which uses annotation processing to find out for itself about your service's endpoints, you have to tell Helidon SE OpenAPI about your service's REST API. The documentation explains how you can do this either by providing a static OpenAPI file or by writing some code that creates the in-memory model for your API.
 
-### The OpenAPI U/I 
+### OpenAPI-based code generation
 #### What is it?
-Others have written components you can add to your application so it displays a U/I based on the OpenAPI for your service. You can drive the public API of your service using the U/I to make sure your service works as you expect.
+The OpenAPITools project offers a code generator for many languages and platforms. The Helidon team has contributed significant upgrades to the Helidon support in the tool.
+
+See our documentation for full details:
+* for SE: https://helidon.io/docs/latest/index.html#/se/openapi/openapi-generator
+* for MP: https://helidon.io/docs/latest/index.html#/mp/openapi/openapi-generator
+
+### The OpenAPI UI 
+#### What is it?
+SmallRye provides a component you can add to your application so it displays a UI based on the OpenAPI document for your service. You can drive the public API of your service using the UI to make sure your service works as you expect.
 
 #### How to I add it?
 
-The [SmallRye OpenAPI U/I component](https://github.com/smallrye/smallrye-open-api/tree/main/ui/open-api-ui) does this using static content (HTML, CSS, JavaScript). 
-
-Note: This SmallRye component is the follow-on to the older, now-inactive MicroProfile OpenAPI U/I extension we have described in the past.
-
-1. Add these dependencies to your project:
-   ```xml
-   <dependency>
-       <groupId>io.helidon.webserver</groupId>
-       <artifactId>helidon-webserver-static-content</artifactId>
-       <scope>runtime</scope>
-   </dependency>
-   <dependency>
-       <groupId>io.smallrye</groupId>
-        <artifactId>smallrye-open-api-ui</artifactId>
-        <version>${version.lib.smallrye-openapi}</version>
-        <scope>runtime</scope>
-   </dependency>
-   ```
-   (The Helidon parent application project defines the `version.lib.smallrye-openapi` property. If your project specifies some other parent set the version yourself. The SmallRye U/I component has been quite stable across SmallRye OpenAPI releases so the exact version you choose probably does not matter much.)
-2. Add this configuration:
-   ```properties
-   server.static.classpath.location=META-INF/resources
-   ```
-
-Build and start your project.
-
-#### How do I use it?
-Access the automatically-provided endpoint `/openapi-ui` using a browser. The U/I displays the operations and their parameters from the OpenAPI document for your service. Click on the operation you want to test drive, click the "Try It" button, enter any required parameters, and click Execute. The U/I displays the response your service sent.
+See our updated documentation:
+* for SE: https://helidon.io/docs/latest/index.html#/se/openapi/openapi-ui
+* for MP: https://helidon.io/docs/latest/index.html#/mp/openapi/openapi-ui
 
 # CORS topics
 
