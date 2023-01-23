@@ -6,7 +6,7 @@ Submitted Nov. 16, 2022
 - [x] Product Name, Version and download URL (if applicable):<br/>
   [Helidon 3.0](https://helidon.io/docs/v3/#/about/introduction)
 - [x] Specification Name, Version and download URL:<br/>
-   [Eclipse MicroProfile 5.0](https://download.eclipse.org/microprofile/microprofile-5.0/microprofile-spec-5.0.html)
+   [MicroProfile 5.0](https://download.eclipse.org/microprofile/microprofile-5.0/microprofile-spec-5.0.html)
 - [x] (Optional) TCK Version, digital SHA-256 fingerprint and download URL:<br/>
   See results below for specifics
 - [x] Public URL of TCK Results Summary:<br/>
