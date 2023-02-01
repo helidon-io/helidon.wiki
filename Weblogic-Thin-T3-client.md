@@ -1,3 +1,7 @@
+# Helidon 2
+Javax based Helidon 2.x works well with `wlthint3client.jar`, you can use it directly or with Helidon messaging JMS connector:
+https://medium.com/helidon/helidon-messaging-with-weblogic-jms-7e6ecccdd82d
+
 # Helidon 3
 Since **Helidon 3.x** and higher is jakartified(dropping `javax.*` packages and fully-embracing `jakarta.*` packages), 
 no libraries using older javax based HK2 injection engine work on the same classpath.
@@ -23,7 +27,7 @@ With **Helidon 3.x** and newer specialized [Weblogic messaging connector](https:
     <artifactId>helidon-messaging-wls-jms</artifactId>
 </dependency>
 ```
-Weblogic connector isolate the `wlthint3client.jar` in specialized classloader, keeping it from crashing Helidon's HK2.
+Weblogic connector isolates the `wlthint3client.jar` in specialized classloader, keeping it from crashing Helidon's HK2.
 
 ```yaml
 mp:
