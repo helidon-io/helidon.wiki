@@ -71,7 +71,7 @@ is Weblogic's custom syntax for locating Queues and Topics over JMS API methods 
 ![image](https://user-images.githubusercontent.com/1773630/216586868-7df093c7-fd71-43fb-9449-f0f61b8681e0.png)
 
 
-### Non-Distributed Destinations:
+## Non-Distributed Destinations
 When accessing non-distributed queue/topic you need to specify:
 - JMS server name
 - JMS module name
@@ -84,5 +84,19 @@ When you know that queue or topic you want to access is on the same server as JM
 server affinity is possible with `./` instead of full server name.
 `./jms-module-name!destination-name`  
 
-### Uniform Distributed Destinations (UDDs):
+## Uniform Distributed Destinations (UDDs)
+Distributed queues/topics are logical destinations acting as load balancers between physical 
+queues/topics usually residing on separated JMS servers/cluster nodes(**UDD members**).
+When you need to access UDD you can use following syntax on any cluster server, admin or managed one:  
+
 `jms-module-name!udd-name`
+
+⚠️ UDD destination must not contain `./` or `/`
+
+To directly access an UDD member queue/topic, you need to use syntax for non-distributed destination:
+`jms-server-name/jms-module-name!member-name`
+
+![image](https://user-images.githubusercontent.com/1773630/216600219-ef211f8a-2193-41d9-b9ce-e5c449b0c764.png)
+
+Example:
+`TestJmsServer-1/TestJMSModule!TestJmsServer-1@udd_queue`
