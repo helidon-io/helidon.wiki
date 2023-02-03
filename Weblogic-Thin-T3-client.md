@@ -58,7 +58,7 @@ configured and loaded by Helidon messaging connector.
 ⚠️ Don't forget to start your Helidon app with `--add-opens=java.base/java.io=ALL-UNNAMED` to allow
 wlthint3client use reflection.
 
-# Weblogic destination CDI Syntax
+# [Weblogic destination CDI Syntax](https://docs.oracle.com/cd/E24329_01/web.1211/e24387/lookup.htm#JMSPG914)
 When connecting to Weblogic cluster with Helidon JMS or Weblogic messaging connector,
 `destination` property needs to be configured with Weblogic CDI syntax, NOT with JNDI. 
 This is because Weblogic JMS implementation, unlike other JMS clients, 
