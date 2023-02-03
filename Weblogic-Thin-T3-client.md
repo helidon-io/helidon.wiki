@@ -57,3 +57,32 @@ configured and loaded by Helidon messaging connector.
 
 ⚠️ Don't forget to start your Helidon app with `--add-opens=java.base/java.io=ALL-UNNAMED` to allow
 wlthint3client use reflection.
+
+# Weblogic destination CDI Syntax
+When connecting to Weblogic cluster with Helidon JMS or Weblogic messaging connector,
+`destination` property needs to be configured with Weblogic CDI syntax, NOT with JNDI. 
+This is because Weblogic JMS implementation, unlike other JMS clients, 
+expects CDI destination locators instead of JNDI on the JMS session methods 
+(`Session.createTopic(String name)`, `Session.createQueue(String name)`). 
+
+WebLogic CDI(**C**reate **D**estination **I**dentifier, don't confuse with dependency injection),
+is Weblogic's custom syntax for locating Queues and Topics over JMS API methods `Session.createTopic(String name)` and `Session.createQueue(String name)` with actual MBean names(Name in WLS console). 
+
+![image](https://user-images.githubusercontent.com/1773630/216586868-7df093c7-fd71-43fb-9449-f0f61b8681e0.png)
+
+
+### Non-Distributed Destinations:
+When accessing non-distributed queue/topic you need to specify:
+- JMS server name
+- JMS module name
+- Queue/Topic name
+
+With following syntax:
+`jms-server-name/jms-module-name!destination-name`
+
+When you know that queue or topic you want to access is on the same server as JMS Connection Factory you are using,
+server affinity is possible with `./` instead of full server name.
+`./jms-module-name!destination-name`  
+
+### Uniform Distributed Destinations (UDDs):
+`jms-module-name!udd-name`
