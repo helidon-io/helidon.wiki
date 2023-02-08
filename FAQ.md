@@ -413,6 +413,52 @@ You probably shouldn't be.  Usually this means you haven't added the right indic
 
 Stop right there.  This is not a Helidon question.  This is a question about application-managed JPA versus container-managed JPA.  Helidon provides container-managed JPA integration, which means among many, many other things you don't specify JDBC information in your `META-INF/persistence.xml` file.  You will want to read the [specification](https://jakarta.ee/specifications/persistence/3.0/jakarta-persistence-spec-3.0.html) for more details.  Briefly, the entire point of _container_-managed JPA is that all of this stuff is taken care of for you, so your `META-INF/persistence.xml` classpath resource should mention a JTA-enabled data source name that should be used to connect to the database.  See the other topics in this FAQ concerning data sources for some more information.
 
+# Webclient-related Topics
+WebClient is the HTTP client of Helidon SE. It is also used internally by other Helidon modules such as the [OIDC](https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider) and the [IDCS Roles](https://helidon.io/docs/v3/#/mp/security/providers#_idcs_role_mapper) Security Providers. For more details about WebClient, please refer to the [Helidon WebClient Documentation](https://helidon.io/docs/v3/#/se/webclient). 
+
+## Failure when using Proxy
+When you set a proxy in WebClient, it will use absolute URI in the request because of changes made in Helidon [Issue #2302](https://github.com/helidon-io/helidon/issues/2302) and [Issue #3438](https://github.com/helidon-io/helidon/issues/3438). The use of absolute URI was implemented because of section `5.1.2 Request-URI` in https://www.w3.org/Protocols/rfc2616/rfc2616-sec5.html which states:
+
+```
+The absoluteURI form is REQUIRED when the request is being made to a proxy.
+```
+
+The problem is that some hosts have issue processing a request with absolute URI as they expect relative URI instead. As an example, this was encountered in Helidon [Issue #4644](https://github.com/helidon-io/helidon/issues/4644) where the WebClient is connecting to KeyCloak as an OIDC server via a Proxy, and KeyCloak will return an `Http Status 404` because it cannot handle the absoluteURI.
+
+To resolve this issue, there is a WebClient method called [relative-uris(boolean)](https://helidon.io/docs/v3/#/se/webclient#_configuring_the_webclient) that can force the request URI to use the relative form rather than absolute:
+
+```java
+        Proxy proxy = Proxy.builder()
+                .host("localhost")
+                .port(8080)
+                .build();
+        WebClientConfiguration webConfig = WebClient.builder()
+                .relativeUris(true)
+                .proxy(proxy)
+                .configuration();
+```
+
+As noted above, Helidon modules like (https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider) and the [IDCS Roles](https://helidon.io/docs/v3/#/mp/security/providers#_idcs_role_mapper) Security Providers uses WebClient internally to communicate with the target server. In Helidon MP, there is a special configuration property called `relative-uris` for [OidcConfig](https://helidon.io/docs/v3/#/config/io_helidon_security_providers_oidc_common_OidcConfig) that is used for this purpose. Hence if Proxy is needed for either or both modules, relative-uris can be set like below:
+```
+security:
+  providers:
+    - oidc:
+        ...
+        ...
+        force-https-redirects: true
+        proxy-host: "www.proxyhost.com"
+        proxy-port: 80
+        relative-uris: true
+    - idcs-role-mapper:
+        multitenant: false
+        oidc-config:
+          ...
+          force-https-redirects: true
+          proxy-host: "www.proxyhost.com"
+          proxy-port: 80
+          relative-uris: true
+```
+
 # OpenAPI-related Topics
 [OpenAPI](https://github.com/OAI/OpenAPI-Specification) is the follow-on standard to Swagger for defining the external interface to REST services. [MicroProfile OpenAPI](https://github.com/eclipse/microprofile-open-api) supports OpenAPI via MP annotations, additional APIs, and the `/openapi` endpoint which serves the OpenAPI document for the service.
 
