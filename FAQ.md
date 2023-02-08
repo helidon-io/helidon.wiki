@@ -457,6 +457,7 @@ security:
           proxy-port: 80
           relative-uris: true
 ```
+For more details on the `Configuration Options` for `OIDC` and `IDCS Roles` Security Providers, they can be found in the Helidon documentation [under this section](https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider) and [here](https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider), respectively.
 
 # OpenAPI-related Topics
 [OpenAPI](https://github.com/OAI/OpenAPI-Specification) is the follow-on standard to Swagger for defining the external interface to REST services. [MicroProfile OpenAPI](https://github.com/eclipse/microprofile-open-api) supports OpenAPI via MP annotations, additional APIs, and the `/openapi` endpoint which serves the OpenAPI document for the service.
