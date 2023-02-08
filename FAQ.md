@@ -423,7 +423,7 @@ When you set a proxy in WebClient, it will use absolute URI in the request becau
 The absoluteURI form is REQUIRED when the request is being made to a proxy.
 ```
 
-The problem is that some hosts have issue processing a request with absolute URI as they expect relative URI instead. As an example, this was encountered when running the testcase in Helidon [Issue #4644](https://github.com/helidon-io/helidon/issues/4644) where the WebClient is connecting to KeyCloak as an OIDC server via a Proxy, and KeyCloak will fail with an `Http Status 404` response because it cannot handle the absoluteURI.
+The problem is that some hosts have issue processing a request with absolute URI as they expect relative URI instead. As an example, this was encountered when running the testcase in Helidon [Issue #4644](https://github.com/helidon-io/helidon/issues/4644) where the WebClient is connecting to KeyCloak as an OIDC server via a Proxy. Every time the request is made, KeyCloak will fail with an `Http Status 404` response because it cannot handle the absoluteURI.
 
 To resolve this issue, there is a WebClient method called [relative-uris(boolean)](https://helidon.io/docs/v3/#/se/webclient#_configuring_the_webclient) that can force the request URI to use the relative form rather than absolute and is demonstrated by below source code example:
 
