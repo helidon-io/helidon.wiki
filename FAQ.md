@@ -474,7 +474,7 @@ For more details on the `Configuration Options` for `OIDC` and `IDCS Roles` Secu
 ### What is it?
 The OpenAPITools project offers a code generator for many languages and platforms. The Helidon team has contributed significant upgrades to the Helidon support in the tool.
 
-### How to I use it?
+### How do I use it?
 
 See our documentation for full details:
 * for SE: https://helidon.io/docs/latest/index.html#/se/openapi/openapi-generator
