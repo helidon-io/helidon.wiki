@@ -444,7 +444,6 @@ security:
   providers:
     - oidc:
         ...
-        ...
         force-https-redirects: true
         proxy-host: "www.proxyhost.com"
         proxy-port: 80
