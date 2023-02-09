@@ -438,7 +438,7 @@ To resolve this issue, there is a WebClient method called [relative-uris(boolean
                 .configuration();
 ```
 
-As noted above, Helidon modules like (https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider) and the [IDCS Roles](https://helidon.io/docs/v3/#/mp/security/providers#_idcs_role_mapper) Security Providers uses WebClient internally to communicate with the target server. In Helidon MP, there is a special configuration property called `relative-uris` for [OidcConfig](https://helidon.io/docs/v3/#/config/io_helidon_security_providers_oidc_common_OidcConfig) that is used for this purpose. Hence if Proxy is needed for either or both modules, relative-uris can be set in the Helidon ConfigSource (such as `microprofile-config.properties`) like below:
+As noted above, Helidon modules like (https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider) and the [IDCS Roles](https://helidon.io/docs/v3/#/mp/security/providers#_idcs_role_mapper) security providers use WebClient internally to communicate with the target server. In Helidon MP, there is a special configuration property called `relative-uris` for [OidcConfig](https://helidon.io/docs/v3/#/config/io_helidon_security_providers_oidc_common_OidcConfig) that is used for this purpose. Hence if Proxy is needed for either or both modules, relative-uris can be set in the Helidon ConfigSource (such as `microprofile-config.properties`) like below:
 ```
 security:
   providers:
@@ -457,7 +457,7 @@ security:
           proxy-port: 80
           relative-uris: true
 ```
-For more details on the `Configuration Options` for `OIDC` and `IDCS Roles` Security Providers, they can be found in the Helidon documentation [under this section](https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider) and [here](https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider), respectively.
+For more details on the `Configuration Options` for `OIDC` and `IDCS Roles` security providers, they can be found in the Helidon documentation [under this section](https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider) and [here](https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider), respectively.
 
 # OpenAPI-related Topics
 [OpenAPI](https://github.com/OAI/OpenAPI-Specification) is the follow-on standard to Swagger for defining the external interface to REST services. [MicroProfile OpenAPI](https://github.com/eclipse/microprofile-open-api) supports OpenAPI via MP annotations, additional APIs, and the `/openapi` endpoint which serves the OpenAPI document for the service.
