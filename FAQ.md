@@ -129,6 +129,8 @@ You'll need to do a few things.
 
 1. First, verify that you have a `src/main/resources/META-INF/beans.xml` file (or `src/test/resources/META-INF/beans.xml`, or both).  A `META-INF/beans.xml` classpath resource marks that classpath root (usually a jar file) as a [_bean archive_](https://jakarta.ee/specifications/cdi/3.0/jakarta-cdi-spec-3.0.html#bean_archive).  CDI over the years and versions has changed the micro-level details of exactly what this file means and what its presence and absence mean, but it's best to have one.  Now every Java class that ends up under this classpath root (which usually ends up being `target/classes` or `target/test-classes` in a Maven project after compilation) will be potentially discoverable in one way or another as a CDI bean.
 
+    1. You'll need to make sure any dependencies you inject also live in a bean archive on your classpath.
+
 2. Second, make sure that `beans.xml` file looks like the following.  If you're new to CDI and don't understand what you're doing, then make sure it looks _exactly_ like the following:
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
