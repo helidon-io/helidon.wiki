@@ -180,6 +180,19 @@ private void thisIsAnExampleMethodFromTheHelidonMPFAQ(@Observes @Initialized(App
 }
 ```
 
+### How do I tell CDI to log things?
+(Strictly speaking, this is not a Helidon MP question.  This is a [CDI](https://jakarta.ee/specifications/cdi/) question.)
+
+Also strictly speaking, you tell an _implementation of CDI_ to log things (CDI is a specification). Helidon MP uses [Weld](https://weld.cdi-spec.org/) as its CDI implementation.
+
+### OK, how do I tell Weld to log things?
+
+Using [Java logging](https://docs.oracle.com/en/java/javase/17/core/java-logging-overview.html#GUID-B83B652C-17EA-48D9-93D2-563AE1FF8EDA), set the `org.jboss.weld` level to `FINE`:
+
+```
+org.jboss.weld.level = FINE
+```
+
 ## `DataSource`- and Connection Pool-Related Topics
 
 ### What connection pools does Helidon MP support?
