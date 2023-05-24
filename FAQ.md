@@ -537,7 +537,7 @@ _Please_ read the documentation--[CORS for MP](https://helidon.io/docs/latest/in
 
 This is a dependency problem in your project.  Depending on the class that was not found at runtime, you need to figure out which of your dependencies is at fault.  [StackOverflow can help you here](https://stackoverflow.com/search?q=NoClassDefFoundError+%5Bjava%5D).  Sometimes you can accidentally include an older version of a dependency that Helidon itself uses.  If you've gummed up the Maven works in this way, you'll want to run [`mvn dependency:tree`](https://maven.apache.org/plugins/maven-dependency-plugin/tree-mojo.html) on your project to find how your dependency is being pulled in (or why it's missing).  The [Maven documentation has several examples](https://maven.apache.org/plugins/maven-dependency-plugin/examples/filtering-the-dependency-tree.html).
 
-### We Were Using Helidon 2.x And Upgraded To Helidon 3.x And Now It's Not Working In Some Bizarre Way Involving Missing Classes Or SOmething
+### We Were Using Helidon 2.x And Upgraded To Helidon 3.x And Now It's Not Working In Some Bizarre Way Involving Missing Classes Or Something
 
 Helidon is just fine. Your project's dependency tree, however, is not.
 
