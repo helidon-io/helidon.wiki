@@ -537,5 +537,11 @@ _Please_ read the documentation--[CORS for MP](https://helidon.io/docs/latest/in
 
 This is a dependency problem in your project.  Depending on the class that was not found at runtime, you need to figure out which of your dependencies is at fault.  [StackOverflow can help you here](https://stackoverflow.com/search?q=NoClassDefFoundError+%5Bjava%5D).  Sometimes you can accidentally include an older version of a dependency that Helidon itself uses.  If you've gummed up the Maven works in this way, you'll want to run [`mvn dependency:tree`](https://maven.apache.org/plugins/maven-dependency-plugin/tree-mojo.html) on your project to find how your dependency is being pulled in (or why it's missing).  The [Maven documentation has several examples](https://maven.apache.org/plugins/maven-dependency-plugin/examples/filtering-the-dependency-tree.html).
 
+### We Were Using Helidon 2.x And Upgraded To Helidon 3.x And Now It's Not Working In Some Bizarre Way Involving Missing Classes Or SOmething
+
+Helidon is just fine. Your project's dependency tree, however, is not.
+
+Almost certainly this is because of the great `javax`-to-`jakarta` switchover, which [occurred as part of Jakarta EE's evolution from Jakarta EE 8 to Jakarta EE 9](https://www.eclipse.org/community/eclipse_newsletter/2020/november/1.php).  Helidon 2.x implements parts of Jakarta EE 8, so uses Jakarta EE 8 dependencies; Helidon 3.x implements those parts of Jakarta EE 9 instead, so uses Jakarta EE 9 dependencies.  Therefore, your whole stack must also switch from Jakarta EE 8 classes to Jakarta EE 9 classes.  You can use [`mvn dependency:tree`](https://maven.apache.org/plugins/maven-dependency-plugin/tree-mojo.html) on your project to find how a particular dependency is being pulled in (or why it's missing).  The [Maven documentation has several examples](https://maven.apache.org/plugins/maven-dependency-plugin/examples/filtering-the-dependency-tree.html).
+
 # Is That It?
 No.  This is just where this document currently ends.  Enjoy your day!
