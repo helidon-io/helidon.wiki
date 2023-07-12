@@ -521,7 +521,7 @@ _Please_ read the documentation--[CORS for MP](https://helidon.io/docs/latest/in
    
    3. If you can, send a _single_ problematic request to the server. 
    
-   4. Search for "CORS denying request" in the log output and read that _entire_ message carefully.
+   4. Search the log file for relevant messages. For example, if requests you think should work are being refused, search for "CORS denying request" in the log output and read that _entire_ message carefully. 
 
    FINE-level logging produces lots of output (which is why you want to send only one request if you can to debug the problem) but Helidon will explain the decisions it makes about CORS processing for each request. 
 
