@@ -495,6 +495,11 @@ See our documentation for full details:
 * for SE: https://helidon.io/docs/latest/index.html#/se/openapi/openapi-generator
 * for MP: https://helidon.io/docs/latest/index.html#/mp/openapi/openapi-generator
 
+## Generating the OpenAPI document for an app at _build_ time
+As described above, Helidon can create an OpenAPI document that describes your application as your service starts up.
+
+If you want to generate the document when you _build_ your application, you can try [this plug-in from SmallRye:](https://github.com/smallrye/smallrye-open-api/tree/main/tools/maven-plugin) The Helidon team neither supports nor endorses this plug-in but it might work for you.
+
 ## The OpenAPI UI 
 ### What is it?
 SmallRye provides a component you can add to your application so it displays a UI based on the OpenAPI document for your service. You can drive the public API of your service using the UI to make sure your service works as you expect.
