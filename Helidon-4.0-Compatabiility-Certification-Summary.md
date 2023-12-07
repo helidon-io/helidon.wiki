@@ -9,6 +9,7 @@ Submitted Dec. 07, 2023
   [Helidon 4.0](https://helidon.io/docs/4.0.1/index.html#/about/introduction)
 - [x] Specification Name, Version and download URL:<br/>
    [MicroProfile 6.0](https://download.eclipse.org/microprofile/microprofile-6.0/microprofile-spec-6.0.html)
+   [Jakarta EE 10 Core Profile](https://jakarta.ee/specifications/coreprofile/10/jakarta-coreprofile-spec-10.0)
 - [x] (Optional) TCK Version, digital SHA-256 fingerprint and download URL:<br/>
   See results below for specifics
 - [x] Public URL of TCK Results Summary:<br/>
