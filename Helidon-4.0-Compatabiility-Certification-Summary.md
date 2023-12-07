@@ -46,6 +46,8 @@ Submitted Dec. 07, 2023
 
 [microprofile-rest-client-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/rest/client/microprofile-rest-client-tck/3.0/microprofile-rest-client-tck-3.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
 
+[microprofile-telemetry-tck 1.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/telemetry/tracing/microprofile-telemetry-tracing-tck/1.0/microprofile-telemetry-tracing-tck-1.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
 ## MicroProfile Stand-alone features
 
 [microprofile-graphql-tck 2.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/graphql/microprofile-graphql-tck/2.0/microprofile-graphql-tck-2.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
