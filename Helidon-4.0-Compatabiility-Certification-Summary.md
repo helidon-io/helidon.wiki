@@ -1,6 +1,6 @@
 # Work in progress ...
 
-# Helidon 4.0 Compatabiility Certification Summary
+# Helidon 4.0 Compatibility Certification Summary
 Submitted Dec. 07, 2023
 
 - [x] Organization Name ("Organization") and, if applicable, URL:<br/>
