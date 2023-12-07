@@ -61,9 +61,9 @@ Submitted Dec. 07, 2023
 
 ## Jakarta EE 10 Core Profile
 
-[jakarta-cdi-tck 4.0.12](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-api/4.0.12/cdi-tck-api-4.0.12.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
-
 [jakarta-annotations-tck 2.1.1](https://download.eclipse.org/jakartaee/annotations/2.1/jakarta-annotations-tck-2.1.1.zip): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+[jakarta-cdi-tck 4.0.12](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-api/4.0.12/cdi-tck-api-4.0.12.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
 
 [jakarta-core-profile-tck 10.0.2](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-core-profile-tck-10.0.2.zip): Tests run: X, Failures: X, Errors: X, Skipped: X
 
