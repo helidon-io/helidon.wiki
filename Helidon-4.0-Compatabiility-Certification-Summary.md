@@ -1,0 +1,60 @@
+# Work in progress ...
+
+# Helidon 3.0 Compatabiility Certification Summary
+Submitted Dec. 07, 2023
+
+- [x] Organization Name ("Organization") and, if applicable, URL:<br/>
+  [Oracle Corporation](https://oracle.com)
+- [x] Product Name, Version and download URL (if applicable):<br/>
+  [Helidon 4.0](https://helidon.io/docs/4.0.1/index.html#/about/introduction)
+- [x] Specification Name, Version and download URL:<br/>
+   [MicroProfile 6.0](https://download.eclipse.org/microprofile/microprofile-6.0/microprofile-spec-6.0.html)
+- [x] (Optional) TCK Version, digital SHA-256 fingerprint and download URL:<br/>
+  See results below for specifics
+- [x] Public URL of TCK Results Summary:<br/>
+  <link to this file web page>
+- [x] Any Additional Specification Certification Requirements:<br/>
+    n/a
+- [x] Java runtime used to run the implementation:<br/>
+    Oracle Java SDK 21+35-LTS-2513
+- [x] Summary of the information for the certification environment, operating system, cloud, ...:<br/>
+	[INFO] os.detected.name: linux<br/>
+	[INFO] os.detected.arch: x86_64<br/>
+	[INFO] os.detected.version: 4.14<br/>
+	[INFO] os.detected.release: debian
+- [x] By checking this box I acknowledge that the Organization I represent accepts the terms of the [EFTL](https://www.eclipse.org/legal/tck.php).
+- [x] By checking this box I attest that all TCK requirements have been met, including any compatibility rules.
+
+---
+## MicroProfile 6.0
+
+[Microprofile 6.0 Release](https://github.com/eclipse/microprofile/releases/tag/6.0)
+
+[microprofile-config-tck 3.0.3](https://repo1.maven.org/maven2/org/eclipse/microprofile/config/microprofile-config-tck/3.0.3/microprofile-config-tck-3.0.3.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+[microprofile-fault-tolerance-tck 4.0.2](https://repo1.maven.org/maven2/org/eclipse/microprofile/fault-tolerance/microprofile-fault-tolerance-tck/4.0.2/microprofile-fault-tolerance-tck-4.0.2.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+[microprofile-health-tck 4.0.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/health/microprofile-health-tck/4.0.1/microprofile-health-tck-4.0.1.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+[microprofile-jwt-auth-tck 2.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/jwt/microprofile-jwt-auth-tck/2.1/microprofile-jwt-auth-tck-2.1.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+[microprofile-metrics-api-tck 5.0.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/metrics/microprofile-metrics-api-tck/5.0.1/microprofile-metrics-api-tck-5.0.1.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+[microprofile-openapi-tck 3.1.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/openapi/microprofile-openapi-tck/3.1.1/microprofile-openapi-tck-3.1.1.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+[microprofile-opentracing-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/opentracing/microprofile-opentracing-tck/3.0/microprofile-opentracing-tck-3.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+[microprofile-rest-client-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/rest/client/microprofile-rest-client-tck/3.0/microprofile-rest-client-tck-3.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+## MicroProfile Stand-alone features
+
+[microprofile-graphql-tck 2.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/graphql/microprofile-graphql-tck/2.0/microprofile-graphql-tck-2.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+[microprofile-reactive-messaging-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/reactive/messaging/microprofile-reactive-messaging-tck/3.0/microprofile-reactive-messaging-tck-3.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+[microprofile-reactive-streams-operators-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/reactive-streams-operators/microprofile-reactive-streams-operators-tck/3.0-RC1/microprofile-reactive-streams-operators-tck-3.0.jar):  Tests run: X, Failures: X, Errors: X, Skipped: X
+
+[microprofile-lra-tck 2.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/lra/microprofile-lra-tck/2.0-RC1/microprofile-lra-tck-2.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+
+## Jakarta EE 10 Core Profile
+
