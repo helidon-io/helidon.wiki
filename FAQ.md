@@ -120,6 +120,10 @@ If you are using Helidon's MicroProfile "bundles" dependency, you'll [probably n
 
 Yes and no.  You'll note that if you had to do all that, it's because you chose to import one of our opinionated bundles, rather than selecting your dependencies individually according to your preferences.
 
+#### I've added a JAX-RS `ExceptionMapper` and now my `health` and `metrics` endpoints don't work! Why?
+
+If you add a JAX-RS exception mapper that re-maps all exceptions then you can disrupt the integration of Jersey (the JAX-RS implementation) and Helidon. For details see [7959](https://github.com/helidon-io/helidon/issues/7959) 
+
 ## CDI-Related Topics
 
 ### How do I make a class a CDI bean?
