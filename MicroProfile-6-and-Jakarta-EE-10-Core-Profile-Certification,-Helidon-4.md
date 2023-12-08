@@ -31,7 +31,7 @@ Submitted Dec. 07, 2023
 
 [Microprofile 6.0 Release](https://github.com/eclipse/microprofile/releases/tag/6.0)
 
-[microprofile-config-tck 3.0.3](https://repo1.maven.org/maven2/org/eclipse/microprofile/config/microprofile-config-tck/3.0.3/microprofile-config-tck-3.0.3.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-config-tck 3.0.3](https://repo1.maven.org/maven2/org/eclipse/microprofile/config/microprofile-config-tck/3.0.3/microprofile-config-tck-3.0.3.jar): Tests run: 367, Failures: 0, Errors: 0, Skipped: 0
 
 [microprofile-fault-tolerance-tck 4.0.2](https://repo1.maven.org/maven2/org/eclipse/microprofile/fault-tolerance/microprofile-fault-tolerance-tck/4.0.2/microprofile-fault-tolerance-tck-4.0.2.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
 
@@ -47,7 +47,7 @@ Submitted Dec. 07, 2023
 
 [microprofile-rest-client-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/rest/client/microprofile-rest-client-tck/3.0/microprofile-rest-client-tck-3.0.jar): Tests run: 216, Failures: 0, Errors: 0, Skipped: 19
 
-[microprofile-telemetry-tck 1.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/telemetry/tracing/microprofile-telemetry-tracing-tck/1.0/microprofile-telemetry-tracing-tck-1.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-telemetry-tck 1.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/telemetry/tracing/microprofile-telemetry-tracing-tck/1.0/microprofile-telemetry-tracing-tck-1.0.jar): Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
 
 ## MicroProfile Stand-alone features
 
@@ -55,9 +55,9 @@ Submitted Dec. 07, 2023
 
 [microprofile-reactive-messaging-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/reactive/messaging/microprofile-reactive-messaging-tck/3.0/microprofile-reactive-messaging-tck-3.0.jar): Tests run: 77, Failures: 0, Errors: 0, Skipped: 0
 
-[microprofile-reactive-streams-operators-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/reactive-streams-operators/microprofile-reactive-streams-operators-tck/3.0-RC1/microprofile-reactive-streams-operators-tck-3.0.jar):  Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-reactive-streams-operators-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/reactive-streams-operators/microprofile-reactive-streams-operators-tck/3.0-RC1/microprofile-reactive-streams-operators-tck-3.0.jar): Tests run: 1949, Failures: 0, Errors: 0, Skipped: 678
 
-[microprofile-lra-tck 2.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/lra/microprofile-lra-tck/2.0-RC1/microprofile-lra-tck-2.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-lra-tck 2.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/lra/microprofile-lra-tck/2.0-RC1/microprofile-lra-tck-2.0.jar): Tests run: 133, Failures: 0, Errors: 0, Skipped: 0
 
 ## Jakarta EE 10 Core Profile
 
@@ -65,7 +65,7 @@ Submitted Dec. 07, 2023
 
 [jakarta-cdi-tck 4.0.12](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-api/4.0.12/cdi-tck-api-4.0.12.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
 
-[jakarta-core-profile-tck 10.0.2](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-core-profile-tck-10.0.2.zip): Tests run: X, Failures: X, Errors: X, Skipped: X
+[jakarta-core-profile-tck 10.0.2](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-core-profile-tck-10.0.2.zip): Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
 [jakarta.inject-tck 2.0.2](https://download.eclipse.org/jakartaee/dependency-injection/2.0/jakarta.inject-tck-2.0.2-bin.zip): Tests run: X, Failures: X, Errors: X, Skipped: X
 
