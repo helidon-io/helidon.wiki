@@ -37,21 +37,21 @@ Submitted Dec. 07, 2023
 
 [microprofile-health-tck 4.0.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/health/microprofile-health-tck/4.0.1/microprofile-health-tck-4.0.1.jar): Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
 
-[microprofile-jwt-auth-tck 2.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/jwt/microprofile-jwt-auth-tck/2.1/microprofile-jwt-auth-tck-2.1.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-jwt-auth-tck 2.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/jwt/microprofile-jwt-auth-tck/2.1/microprofile-jwt-auth-tck-2.1.jar): Tests run: 199, Failures: 0, Errors: 0, Skipped: 0
 
 [microprofile-metrics-api-tck 5.0.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/metrics/microprofile-metrics-api-tck/5.0.1/microprofile-metrics-api-tck-5.0.1.jar): Tests run: 148, Failures: 0, Errors: 0, Skipped: 0
 
 [microprofile-openapi-tck 3.1.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/openapi/microprofile-openapi-tck/3.1.1/microprofile-openapi-tck-3.1.1.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
 
-[microprofile-opentracing-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/opentracing/microprofile-opentracing-tck/3.0/microprofile-opentracing-tck-3.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-opentracing-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/opentracing/microprofile-opentracing-tck/3.0/microprofile-opentracing-tck-3.0.jar): Tests run: 66, Failures: 0, Errors: 0, Skipped: 0
 
-[microprofile-rest-client-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/rest/client/microprofile-rest-client-tck/3.0/microprofile-rest-client-tck-3.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-rest-client-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/rest/client/microprofile-rest-client-tck/3.0/microprofile-rest-client-tck-3.0.jar): Tests run: 216, Failures: 0, Errors: 0, Skipped: 19
 
 [microprofile-telemetry-tck 1.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/telemetry/tracing/microprofile-telemetry-tracing-tck/1.0/microprofile-telemetry-tracing-tck-1.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
 
 ## MicroProfile Stand-alone features
 
-[microprofile-graphql-tck 2.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/graphql/microprofile-graphql-tck/2.0/microprofile-graphql-tck-2.0.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-graphql-tck 2.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/graphql/microprofile-graphql-tck/2.0/microprofile-graphql-tck-2.0.jar): Tests run: 236, Failures: 0, Errors: 0, Skipped: 0
 
 [microprofile-reactive-messaging-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/reactive/messaging/microprofile-reactive-messaging-tck/3.0/microprofile-reactive-messaging-tck-3.0.jar): Tests run: 77, Failures: 0, Errors: 0, Skipped: 0
 
