@@ -33,7 +33,7 @@ Submitted Dec. 07, 2023
 
 [microprofile-config-tck 3.0.3](https://repo1.maven.org/maven2/org/eclipse/microprofile/config/microprofile-config-tck/3.0.3/microprofile-config-tck-3.0.3.jar): Tests run: 367, Failures: 0, Errors: 0, Skipped: 0
 
-[microprofile-fault-tolerance-tck 4.0.2](https://repo1.maven.org/maven2/org/eclipse/microprofile/fault-tolerance/microprofile-fault-tolerance-tck/4.0.2/microprofile-fault-tolerance-tck-4.0.2.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-fault-tolerance-tck 4.0.2](https://repo1.maven.org/maven2/org/eclipse/microprofile/fault-tolerance/microprofile-fault-tolerance-tck/4.0.2/microprofile-fault-tolerance-tck-4.0.2.jar): Tests run: 442, Failures: 0, Errors: 0, Skipped: 0
 
 [microprofile-health-tck 4.0.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/health/microprofile-health-tck/4.0.1/microprofile-health-tck-4.0.1.jar): Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
 
