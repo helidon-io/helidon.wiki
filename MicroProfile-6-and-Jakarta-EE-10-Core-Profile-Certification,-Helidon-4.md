@@ -41,7 +41,7 @@ Submitted Dec. 07, 2023
 
 [microprofile-metrics-api-tck 5.0.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/metrics/microprofile-metrics-api-tck/5.0.1/microprofile-metrics-api-tck-5.0.1.jar): Tests run: 148, Failures: 0, Errors: 0, Skipped: 0
 
-[microprofile-openapi-tck 3.1.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/openapi/microprofile-openapi-tck/3.1.1/microprofile-openapi-tck-3.1.1.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-openapi-tck 3.1.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/openapi/microprofile-openapi-tck/3.1.1/microprofile-openapi-tck-3.1.1.jar): Tests run: 291, Failures: 0, Errors: 0, Skipped: 0
 
 [microprofile-opentracing-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/opentracing/microprofile-opentracing-tck/3.0/microprofile-opentracing-tck-3.0.jar): Tests run: 66, Failures: 0, Errors: 0, Skipped: 0
 
