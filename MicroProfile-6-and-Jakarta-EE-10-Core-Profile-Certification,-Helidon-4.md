@@ -35,11 +35,11 @@ Submitted Dec. 07, 2023
 
 [microprofile-fault-tolerance-tck 4.0.2](https://repo1.maven.org/maven2/org/eclipse/microprofile/fault-tolerance/microprofile-fault-tolerance-tck/4.0.2/microprofile-fault-tolerance-tck-4.0.2.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
 
-[microprofile-health-tck 4.0.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/health/microprofile-health-tck/4.0.1/microprofile-health-tck-4.0.1.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-health-tck 4.0.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/health/microprofile-health-tck/4.0.1/microprofile-health-tck-4.0.1.jar): Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
 
 [microprofile-jwt-auth-tck 2.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/jwt/microprofile-jwt-auth-tck/2.1/microprofile-jwt-auth-tck-2.1.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
 
-[microprofile-metrics-api-tck 5.0.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/metrics/microprofile-metrics-api-tck/5.0.1/microprofile-metrics-api-tck-5.0.1.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
+[microprofile-metrics-api-tck 5.0.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/metrics/microprofile-metrics-api-tck/5.0.1/microprofile-metrics-api-tck-5.0.1.jar): Tests run: 148, Failures: 0, Errors: 0, Skipped: 0
 
 [microprofile-openapi-tck 3.1.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/openapi/microprofile-openapi-tck/3.1.1/microprofile-openapi-tck-3.1.1.jar): Tests run: X, Failures: X, Errors: X, Skipped: X
 
