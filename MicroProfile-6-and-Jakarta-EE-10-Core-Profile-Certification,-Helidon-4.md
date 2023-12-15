@@ -1,5 +1,3 @@
-# Work in progress ...
-
 # Helidon 4.0 Compatibility Certification Summary
 Submitted Dec. 07, 2023
 
@@ -65,6 +63,9 @@ Submitted Dec. 07, 2023
 
 [jakarta-cdi-tck 4.0.12](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-api/4.0.12/cdi-tck-api-4.0.12.jar): Tests run: 712, Failures: 0, Errors: 0, Skipped: 0
 
+Excluded: org/jboss/cdi/tck/tests/definition/bean/types/ManagedBeanTypesTest.java
+TCK-Challenge: https://github.com/jakartaee/cdi-tck/issues/485
+
 [jakarta-cdi-lang-model-tck 4.0.12](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-lang-model/4.0.12/cdi-tck-lang-model-4.0.12.jar): Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
 [jakarta-core-profile-tck 10.0.2](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-core-profile-tck-10.0.2.zip): Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
@@ -79,4 +80,8 @@ Submitted Dec. 07, 2023
 
 [jakarta-restful-ws-tck 3.1.4](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-restful-ws-tck-3.1.4.zip): Tests run: 2575, Failures: 0, Errors: 0, Skipped: 128
 
+Excluded: ee/jakarta/tck/ws/rs/jaxrs21/ee/sse/sseeventsource/JAXRSClientIT.java
+Requires: https://github.com/eclipse-ee4j/jersey/pull/5490
 
+Excluded: ee/jakarta/tck/ws/rs/ee/rs/container/responsecontext/JAXRSClientIT.java
+TCK-Challenge: https://github.com/jakartaee/rest/issues/1199
