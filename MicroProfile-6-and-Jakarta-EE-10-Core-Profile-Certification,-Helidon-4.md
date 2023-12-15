@@ -63,16 +63,20 @@ Submitted Dec. 07, 2023
 
 [jakarta-annotations-tck 2.1.1](https://download.eclipse.org/jakartaee/annotations/2.1/jakarta-annotations-tck-2.1.1.zip): Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
-[jakarta-cdi-tck 4.0.12](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-api/4.0.12/cdi-tck-api-4.0.12.jar): Tests run: 593, Failures: 0, Errors: 0, Skipped: 0
+[jakarta-cdi-tck 4.0.12](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-api/4.0.12/cdi-tck-api-4.0.12.jar): Tests run: 712, Failures: 0, Errors: 0, Skipped: 0
 
-[jakarta-core-profile-tck 10.0.2](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-core-profile-tck-10.0.2.zip): Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[jakarta-cdi-lang-model-tck 4.0.12](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-lang-model/4.0.12/cdi-tck-lang-model-4.0.12.jar): Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
-[jakarta.inject-tck 2.0.2](https://download.eclipse.org/jakartaee/dependency-injection/2.0/jakarta.inject-tck-2.0.2-bin.zip): Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[jakarta-core-profile-tck 10.0.2](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-core-profile-tck-10.0.2.zip): Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
 
-[jakarta-jsonb-tck 3.0.0](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/promoted/eftl/jakarta-jsonb-tck-3.0.0.zip): Tests run: 285, Failures: 0, Errors: 0, Skipped: 5
+[jakarta.inject-tck 2.0.2](https://download.eclipse.org/jakartaee/dependency-injection/2.0/jakarta.inject-tck-2.0.2-bin.zip): Tests run: 50, Failures: 0, Errors: 0
 
-[jakarta-jsonp-tck 2.1.0](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/promoted/eftl/jakarta-jsonp-tck-2.1.0.zip): Tests run: 177, Failures: 0, Errors: 0, Skipped: 0
+[jakarta-jsonb-tck 3.0.0](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/promoted/eftl/jakarta-jsonb-tck-3.0.0.zip): Tests run: 295, Failures: 0, Errors: 0, Skipped: 5
 
-[jakarta-restful-ws-tck 3.1.4](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-restful-ws-tck-3.1.4.zip): Tests run: 2064, Failures: 0, Errors: 0, Skipped: 97
+[jakarta-jsonp-tck 2.1.0](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/promoted/eftl/jakarta-jsonp-tck-2.1.0.zip): Tests run: 179, Failures: 0, Errors: 0, Skipped: 0
+
+[jakarta-jsonp-pluggability-tck 2.1.0](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/promoted/eftl/jakarta-jsonp-tck-2.1.0.zip): Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+
+[jakarta-restful-ws-tck 3.1.4](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-restful-ws-tck-3.1.4.zip): Tests run: 2575, Failures: 0, Errors: 0, Skipped: 128
 
 
