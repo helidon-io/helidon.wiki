@@ -537,6 +537,41 @@ _Please_ read the documentation--[CORS for MP](https://helidon.io/docs/latest/in
    In particular, Helidon announces the CORS type of each request: normal, CORS or CORS pre-flight. For each CORS or CORS pre-flight request, Helidon searches for matching CORS settings from your annotations (MP only) or configuration. If no CORS settings apply to the request Helidon reports "CORS denying request" and dumps the request's CORS-related metadata (path, HTTP method, and headers) and then explains why it denied access.
 3. For even more detail, set the logging level to `FINER`. Internally, Helidon builds a table of CORS setting instances, basically one row for each CORS annotation or CORS config entry you use. `FINER`-level logging tells you, for each incoming request, which of those CORS settings Helidon matched to the request. Knowing this can sometimes help you understand why CORS treats a request the way it does.
 
+# Metrics Topics
+
+## Where are the metric types `ConcurrentGauge`, `Meter`, and `SimpleTimer` in Helidon 4?
+
+These types are no longer supported.
+
+### Background
+
+Helidon MP 4 implements release 5.0 of the [MicroProfile Metrics spec](https://download.eclipse.org/microprofile/microprofile-metrics-5.0.0/microprofile-metrics-spec-5.0.0.html) (Ideally, you have read it and the other relevant newer MicroProfile specs as you have planned your migration from Helidon MP 3 to 4.) The [Changes in 5.0](https://download.eclipse.org/microprofile/microprofile-metrics-5.0.0/microprofile-metrics-spec-5.0.0.html#release_notes_5_0) section of the MP metrics spec describes the many changes from previous releases of the spec, including the removal of these metric types, and the [migration hints](https://download.eclipse.org/microprofile/microprofile-metrics-5.0.0/microprofile-metrics-spec-5.0.0.html#_migration_hints) section gives some advice in dealing with metric types that are no longer supported.
+
+Helidon SE 4 introduces a neutral Helidon metrics API. (Past releases used the MicroProfile Metrics API.) The neutral API exposes counters, distribution summaries (histograms), gauges, and timers. No concurrent gauges, no meters, no simple timers.
+
+### Why the changes?
+
+The trend in the metrics space for quite some time has been away from doing complicated computations at the point of collection (e.g. in a server) toward relying instead on back-ends such as Grafana or Prometheus to derive time series, statistics, etc. The now-retired `Meter` metric type is a prime example.
+Not only does this more minimalist approach simplify the work a server has to do (thereby allowing it to run faster), but it also allows the back-ends to aggregate data from multiple servers into useful collections.
+For example, it’s not mathematically sound to add together or average the one-minute-rate values exposed by the old `Meter` metric from different server instances even if they measure the same quantity (such as request arrival rates). But if your server instances expose a count of the total number of incoming requests since start-up, then the back-ends can combine count values from different server instances, compute arrival rates for an individual server or derive an aggregate arrival rate across several server instances, etc. All while freeing the servers themselves from doing costly calculations to keep such statistics themselves.
+
+The newer MicroProfile Metrics API and the neutral Helidon API both reflect this trend. 
+
+### How do I migrate?
+
+Here is a quick summary of what you might do to migrate from the discontinued meter types. (See also the migration hints section of the MP metrics spec mentioned above.)
+
+* `ConcurrentGauge`
+   
+   Use a `Gauge`.
+* `Meter`
+   
+   Use a `Counter` and rely on back ends such as Grafana or Prometheus to compute rates.
+* `SimpleTimer`
+   
+   Use a `Timer`
+
+
 
 # Non-Helidon Topics That Nevertheless Come Up A Lot
 
