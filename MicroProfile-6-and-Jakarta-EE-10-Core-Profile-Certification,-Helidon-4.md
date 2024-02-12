@@ -81,6 +81,4 @@ TCK-Challenge: https://github.com/jakartaee/cdi-tck/issues/485
 
 [jakarta-restful-ws-tck 3.1.4](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-restful-ws-tck-3.1.4.zip): Tests run: 2647, Failures: 0, Errors: 0, Skipped: 132
 
-Excluded: ee/jakarta/tck/ws/rs/ee/rs/container/responsecontext/JAXRSClientIT.java
-
 TCK-Challenge: https://github.com/jakartaee/rest/issues/1199
