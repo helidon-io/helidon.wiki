@@ -525,6 +525,7 @@ _Please_ read the documentation--[CORS for MP](https://helidon.io/docs/latest/in
    1. Turn on CORS logging:
    
       `io.helidon.webserver.cors.level=FINE`
+
       `io.helidon.cors.level=FINE`
    
    2. Restart the server.
