@@ -81,7 +81,7 @@ TCK-Challenge: https://github.com/jakartaee/cdi-tck/issues/485 (Accepted and clo
 
 Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
-[jakarta-core-profile-tck 10.0.2](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-core-profile-tck-10.0.2.zip): 
+[jakarta-core-profile-tck 10.0.3](https://www.eclipse.org/downloads/download.php?file=/ee4j/jakartaee-tck/jakartaee10/staged/eftl/jakarta-core-profile-tck-10.0.3.zip): 
 
 SHA-256: `9014ff0d5fbe178eee3d0b6229b1291a51ddc5d2d09496196da6b9cf1b35ce29`
 
