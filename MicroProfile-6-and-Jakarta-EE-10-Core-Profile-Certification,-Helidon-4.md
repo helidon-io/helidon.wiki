@@ -53,7 +53,7 @@ Submitted Dec. 07, 2023
 
 [microprofile-reactive-messaging-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/reactive/messaging/microprofile-reactive-messaging-tck/3.0/microprofile-reactive-messaging-tck-3.0.jar): Tests run: 77, Failures: 0, Errors: 0, Skipped: 0
 
-[microprofile-reactive-streams-operators-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/reactive-streams-operators/microprofile-reactive-streams-operators-tck/3.0-RC1/microprofile-reactive-streams-operators-tck-3.0.jar): Tests run: 1949, Failures: 0, Errors: 0, Skipped: 678
+[microprofile-reactive-streams-operators-tck 3.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/reactive-streams-operators/microprofile-reactive-streams-operators-tck/3.0/microprofile-reactive-streams-operators-tck-3.0.jar): Tests run: 1949, Failures: 0, Errors: 0, Skipped: 678
 
 [microprofile-lra-tck 2.0](https://repo1.maven.org/maven2/org/eclipse/microprofile/lra/microprofile-lra-tck/2.0/microprofile-lra-tck-2.0.jar): Tests run: 133, Failures: 0, Errors: 0, Skipped: 0
 
