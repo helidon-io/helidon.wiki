@@ -573,9 +573,9 @@ Here is a quick summary of what you might do to migrate from the discontinued me
    
    Use a `Timer`
 
-## Why can't I register the same metric name twice with different tag names as I used to?
+## Why can't I register the same metric name twice with different tag names in Helidon 4 as I used to?
 
-You can...in Helidon SE. But Helidon MP implements the MicroProfile Metrics spec which mandates that all metrics that have the same name must also have the same set of tag names. Those multiple metrics would have different tag _values_ but they must share a consistent tag _name_ set.
+You can...in Helidon 4 SE. But Helidon 4 MP implements the MicroProfile Metrics 5.0 spec which mandates that all metrics that have the same name must also have the same set of tag names. Those multiple metrics would have different tag _values_ but they must share a consistent tag _name_ set.
 
 # Non-Helidon Topics That Nevertheless Come Up A Lot
 
