@@ -528,6 +528,7 @@ _Please_ read the documentation--[CORS for MP](https://helidon.io/docs/latest/in
 
       `io.helidon.cors.level=FINE`
    
+      Use `FINER` for a bit more output.
    2. Restart the server.
    
    3. If you can, send a _single_ problematic request to the server. 
