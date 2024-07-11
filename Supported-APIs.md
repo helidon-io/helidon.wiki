@@ -29,5 +29,6 @@
 |MicroProfile REST Client       |3.0            |3.0            |3.0            |2.0            |1.3.3          |
 |MicroProfile Reactive Operators|3.0            |3.0            |3.0            |--             |--             |
 |MicroProfile Reactive Messaging|3.0            |3.0            |3.0            |--             |--             |
+|List of specifications         |TBD             |[specifications](https://helidon.io/docs/4.0.10/mp/introduction)|[specifications](https://helidon.io/docs/v3/mp/introduction)            |--             |--             |
 
 
