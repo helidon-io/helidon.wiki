@@ -40,7 +40,7 @@ Submitted MMM DD, 2024
 
 [microprofile-jwt-auth-tck 2.1](https://repo.maven.apache.org/maven2/org/eclipse/microprofile/jwt/microprofile-jwt-auth-tck/2.1/microprofile-jwt-auth-tck-2.1.jar): Tests run: 199, Failures: 0, Errors: 0, Skipped: 0
 
-[microprofile-metrics-api-tck 5.1.1](https://repo.maven.apache.org/maven2/org/eclipse/microprofile/metrics/microprofile-metrics-tck/5.1.1/microprofile-metrics-tck-5.1.1.jar): Tests run: 188, Failures: 0, Errors: 0, Skipped: 0
+[microprofile-metrics-api-tck 5.1.1](https://repo.maven.apache.org/maven2/org/eclipse/microprofile/metrics/microprofile-metrics-api-tck/5.1.1/microprofile-metrics-api-tck-5.1.1.jar): Tests run: 188, Failures: 0, Errors: 0, Skipped: 0
 
 [microprofile-openapi-tck 3.1.1](https://repo1.maven.org/maven2/org/eclipse/microprofile/openapi/microprofile-openapi-tck/3.1.1/microprofile-openapi-tck-3.1.1.jar): Tests run: 291, Failures: 0, Errors: 0, Skipped: 0
 
