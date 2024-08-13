@@ -54,7 +54,7 @@ Submitted MMM DD, 2024
 
 [microprofile-graphql-tck 2.0](https://repo.maven.apache.org/maven2/org/eclipse/microprofile/graphql/microprofile-graphql-tck/2.0/microprofile-graphql-tck-2.0.jar): Tests run: 236, Failures: 0, Errors: 0, Skipped: 0
 
-[microprofile-reactive-messaging-tck 3.0](https://rrepo.maven.apache.org/maven2/org/eclipse/microprofile/reactive/messaging/microprofile-reactive-messaging-tck/3.0/microprofile-reactive-messaging-tck-3.0.jar): Tests run: 77, Failures: 0, Errors: 0, Skipped: 0
+[microprofile-reactive-messaging-tck 3.0](https://repo.maven.apache.org/maven2/org/eclipse/microprofile/reactive/messaging/microprofile-reactive-messaging-tck/3.0/microprofile-reactive-messaging-tck-3.0.jar): Tests run: 77, Failures: 0, Errors: 0, Skipped: 0
 
 [microprofile-reactive-streams-operators-tck 3.0](https://repo.maven.apache.org/maven2/org/eclipse/microprofile/reactive-streams-operators/microprofile-reactive-streams-operators-tck/3.0/microprofile-reactive-streams-operators-tck-3.0.jar): Tests run: 1949, Failures: 0, Errors: 0, Skipped: 678
 
