@@ -68,19 +68,15 @@ SHA-256: `8c2131d51c75cde4be74382f662519f9fd439f4ce4dd60832ed55b796e5f72f3`
 
 Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
-CDI Tests are extracted from [CDI TCK 4.0.12 Distribution](https://download.eclipse.org/jakartaee/cdi/4.0/cdi-tck-4.0.12-dist.zip)
+CDI Tests are extracted from [CDI TCK 4.0.12 Distribution](https://download.eclipse.org/jakartaee/cdi/4.0/cdi-tck-4.0.13-dist.zip)
 
-SHA-256: `9a78168b529e1a072127e525259bbce9bdc4da2f49deb416363ee2b0a145d14f`
+SHA-256: `566c547e1a9c66792eefcc6feafea87ab0c0f2e3f71385bf96865359a685df00`
 
-[jakarta-cdi-tck 4.0.12](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-api/4.0.12/cdi-tck-api-4.0.12.jar): 
+[jakarta-cdi-tck 4.0.13](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-api/4.0.13/cdi-tck-api-4.0.13.jar): 
 
 Tests run: 712, Failures: 0, Errors: 0, Skipped: 0
 
-Excluded: org/jboss/cdi/tck/tests/definition/bean/types/ManagedBeanTypesTest.java
-
-TCK-Challenge: https://github.com/jakartaee/cdi-tck/issues/485 (Accepted and closed)
-
-[jakarta-cdi-lang-model-tck 4.0.12](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-lang-model/4.0.12/cdi-tck-lang-model-4.0.12.jar): 
+[jakarta-cdi-lang-model-tck 4.0.13](https://repo1.maven.org/maven2/jakarta/enterprise/cdi-tck-lang-model/4.0.13/cdi-tck-lang-model-4.0.13.jar): 
 
 Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
