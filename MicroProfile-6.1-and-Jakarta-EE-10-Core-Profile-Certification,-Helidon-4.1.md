@@ -68,7 +68,7 @@ SHA-256: `8c2131d51c75cde4be74382f662519f9fd439f4ce4dd60832ed55b796e5f72f3`
 
 Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
-CDI Tests are extracted from [CDI TCK 4.0.12 Distribution](https://download.eclipse.org/jakartaee/cdi/4.0/cdi-tck-4.0.13-dist.zip)
+CDI Tests are extracted from [CDI TCK 4.0.13 Distribution](https://download.eclipse.org/jakartaee/cdi/4.0/cdi-tck-4.0.13-dist.zip)
 
 SHA-256: `566c547e1a9c66792eefcc6feafea87ab0c0f2e3f71385bf96865359a685df00`
 
