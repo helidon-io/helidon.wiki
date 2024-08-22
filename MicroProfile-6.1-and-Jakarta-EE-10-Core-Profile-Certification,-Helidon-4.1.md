@@ -1,8 +1,10 @@
 # Helidon 4.1 Compatibility Certification Summary
 
-## NOTE: This information is preliminary and subject to change
+[MicroProfile 6.1 Compatibility Certification Request, Helidon 4.1](https://github.com/eclipse/microprofile/issues/467)
 
-Submitted MMM DD, 2024
+[Jakarta EE 10, Core Profile Compatibility Certification Request, Helidon 4.1](https://github.com/jakartaee/platform/issues/936)
+
+Submitted 2024-08-2024
 
 - [x] Organization Name ("Organization") and, if applicable, URL:<br/>
   [Oracle Corporation](https://oracle.com)
@@ -10,6 +12,7 @@ Submitted MMM DD, 2024
   [Helidon 4.1](https://helidon.io/docs/v4/about/introduction)
 - [x] Specification Name, Version and download URL:<br/>
    [MicroProfile 6.1](https://download.eclipse.org/microprofile/microprofile-6.1/microprofile-spec-6.1.html)
+
    [Jakarta EE 10 Core Profile](https://jakarta.ee/specifications/coreprofile/10/jakarta-coreprofile-spec-10.0)
 - [x] (Optional) TCK Version, digital SHA-256 fingerprint and download URL:<br/>
   See results below for specifics
@@ -24,8 +27,8 @@ Submitted MMM DD, 2024
 	[INFO] os.detected.arch: x86_64<br/>
 	[INFO] os.detected.version: Linux 5.15,  Ubuntu 20.04
 
-- [] By checking this box I acknowledge that the Organization I represent accepts the terms of the [EFTL](https://www.eclipse.org/legal/tck.php).
-- [] By checking this box I attest that all TCK requirements have been met, including any compatibility rules.
+- [x] By checking this box I acknowledge that the Organization I represent accepts the terms of the [EFTL](https://www.eclipse.org/legal/tck.php).
+- [x] By checking this box I attest that all TCK requirements have been met, including any compatibility rules.
 
 ---
 ## MicroProfile 6.1
