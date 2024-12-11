@@ -578,6 +578,14 @@ Here is a quick summary of what you might do to migrate from the discontinued me
 
 You can...in Helidon 4 SE. But Helidon 4 MP implements the MicroProfile Metrics 5.0 spec which mandates that all metrics that have the same name must also have the same set of tag names. Those multiple metrics would have different tag _values_ but they must share a consistent tag _name_ set.
 
+## How can I register meters at start-up, for example to expose more values related to JVM behavior?
+
+You can have Helidon 4.x register meters automatically during start-up by doing two things:
+1. Implement the `io.helidon.metrics.spi.MetersProvider` interface. You write a single method which returns a collection of `Meter.Builder`. These are the builders for the meters you want registered during start-up. See the [metrics documentation](https://helidon.io/docs/latest/se/guides/metrics#_counter_meter), the [Javadoc](https://helidon.io/docs/latest/apidocs/io.helidon.metrics.api/io/helidon/metrics/api/Counter.Builder.html), and any of the [metrics examples](https://github.com/helidon-io/helidon-examples/tree/helidon-4.x/examples/metrics) for details on creating meter builders. 
+2. Add the `META-INF/services/io.helidon.metrics.spi.MetersProvider` file to your project. The file should contain a line for each implementation of `MetersProvider` you wrote so Helidon finds them automatically.
+
+As an example, Helidon implements this interface itself to provide a group of built-in JVM-related meters. The [`SystemMetersProvider`](https://github.com/helidon-io/helidon/blob/main/metrics/system-meters/src/main/java/io/helidon/metrics/systemmeters/SystemMetersProvider.java) class registers several meters that expose JVM measurements. If you wanted to expose additional JVM-related values you could write a similar class that creates and returns `Meter.Builder` objects for the JVM management bean values you want to include.
+
 # Non-Helidon Topics That Nevertheless Come Up A Lot
 
 ## Maven Topics
