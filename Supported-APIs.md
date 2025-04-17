@@ -8,7 +8,7 @@
 ### Helidon MP Jakarta EE and MicroProfile APIs
 
 
-|  API                          | Helidon 4.1.x | Helidon 4.0.x | Helidon 3.x   | Helidon 2.6.x | Helidon 1.4.x |
+|  API                          | Helidon 4.1.x, 4.2.x | Helidon 4.0.x | Helidon 3.x   | Helidon 2.6.x | Helidon 1.4.x |
 | ------------------------------|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
 |Jakarta EE Umbrella            |10             |10             |9              |8              |Java EE 8      |
 |CDI                            |4.0            |4.0            |3.0.0          |2.0.2          |2.1            |
@@ -28,6 +28,6 @@
 |MicroProfile REST Client       |3.0            |3.0            |3.0            |2.0            |1.3.3          |
 |MicroProfile Reactive Operators|3.0            |3.0            |3.0            |--             |--             |
 |MicroProfile Reactive Messaging|3.0            |3.0            |3.0            |--             |--             |
-|List of specifications         |TBD             |[specifications](https://helidon.io/docs/4.0.10/mp/introduction)|[specifications](https://helidon.io/docs/v3/mp/introduction)            |--             |--             |
+|List of specifications         |[specifications](https://helidon.io/docs/v4/mp/introduction)             |[specifications](https://helidon.io/docs/4.0.10/mp/introduction)|[specifications](https://helidon.io/docs/v3/mp/introduction)            |--             |--             |
 
 
