@@ -3,7 +3,7 @@
 
 | Helidon 4  | Helidon 3 | Helidon 2 | Helidon 1 |
 |:----------:|:---------:|:---------:|:---------:|
-| JDK 21-24  | JDK 17-21 | JDK 11-21 | JDK 8-11  |
+| JDK 21-25  | JDK 17-21 | JDK 11-21 | JDK 8-11  |
 
 ### Helidon MP Jakarta EE and MicroProfile APIs
 
