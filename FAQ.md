@@ -19,14 +19,14 @@ The website.
 Yes.  See below.  However, if you're looking for code to copy and paste, you're better served by looking at our [examples](https://github.com/oracle/helidon/tree/master/examples).  (Also: copying and pasting code without understanding what it does is almost always the wrong thing to do.  You may notice that most of the examples in this FAQ contain comments designed to make copying and pasting without editing as clumsy and awkward as possible.  That's on purpose.)
 
 ## What is Helidon?
-Helidon is a set of Java libraries for writing microservices, oriented around a [Netty](https://netty.io/)-based webserver. Helidon comes in two flavors: [Helidon SE](https://helidon.io/docs/latest/#/se/introduction/01_introduction) (reactive and no magic) and [Helidon MP](https://helidon.io/docs/latest/#/mp/introduction/01_introduction) (a [MicroProfile](https://microprofile.io/) implementation). It's open source and available under the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0).
+Helidon is a set of Java libraries for writing microservices, oriented around a [Netty](https://netty.io/)-based webserver. Helidon comes in two flavors: [Helidon SE](https://helidon.io/docs/latest/#/se/introduction/01_introduction) (imperative and no magic) and [Helidon MP](https://helidon.io/docs/latest/#/mp/introduction/01_introduction) (a [MicroProfile](https://microprofile.io/) implementation). It's open source and available under the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0).
 
 ## What's the difference between Helidon SE and Helidon MP?
 The difference is primarily programming style.
 
 [Helidon MP](https://helidon.io/docs/latest/#/mp/introduction/01_introduction) is our implementation of the [Eclipse MicroProfile specification](https://microprofile.io/). MicroProfile has familiar enterprise Java APIs like [Jakarta RESTful Web Services](https://jakarta.ee/specifications/restful-ws/), [CDI](https://jakarta.ee/specifications/cdi/) and [JSON-P](https://jakarta.ee/specifications/jsonp/). MicroProfile also specifies other microservice-focused APIs like [MicroProfile Health](https://github.com/eclipse/microprofile-health/) and [MicroProfile Metrics](https://github.com/eclipse/microprofile-metrics/). MicroProfile APIs tend to follow a declarative style with lots of annotations.  If you are used to programming in a Jakarta EE- or Spring Boot-like style, then Helidon MP will feel familiar.
 
-[Helidon SE](https://helidon.io/docs/v2/#/se/introduction/01_introduction) is based on our own reactive APIs. It uses a functional style of programming with almost no annotations. You're just calling methods on plain old Java objects (POJOs). No magic!
+[Helidon SE](https://helidon.io/docs/v2/#/se/introduction/01_introduction) is based on our own imperative APIs. It uses a functional style of programming with almost no annotations. You're just calling methods on plain old Java objects (POJOs). No magic!
 
 ## How do I get started?
 See the [Getting Started section in our documentation](https://helidon.io/docs/v2/#/about/03_prerequisites)!
