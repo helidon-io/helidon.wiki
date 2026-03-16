@@ -19,20 +19,20 @@ The website.
 Yes.  See below.  However, if you're looking for code to copy and paste, you're better served by looking at our [examples](https://github.com/oracle/helidon/tree/master/examples).  (Also: copying and pasting code without understanding what it does is almost always the wrong thing to do.  You may notice that most of the examples in this FAQ contain comments designed to make copying and pasting without editing as clumsy and awkward as possible.  That's on purpose.)
 
 ## What is Helidon?
-Helidon is a set of Java libraries for writing microservices, oriented around a [Netty](https://netty.io/)-based webserver. Helidon comes in two flavors: [Helidon SE](https://helidon.io/docs/latest/#/se/introduction/01_introduction) (imperative and no magic) and [Helidon MP](https://helidon.io/docs/latest/#/mp/introduction/01_introduction) (a [MicroProfile](https://microprofile.io/) implementation). It's open source and available under the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0).
+Helidon is a set of Java libraries for writing microservices, oriented around a [Netty](https://netty.io/)-based webserver. Helidon comes in two flavors: [Helidon SE](https://helidon.io/docs/v2/se/introduction/01_introduction) (imperative and no magic) and [Helidon MP](https://helidon.io/docs/v2/mp/introduction/01_introduction) (a [MicroProfile](https://microprofile.io/) implementation). It's open source and available under the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0).
 
 ## What's the difference between Helidon SE and Helidon MP?
 The difference is primarily programming style.
 
-[Helidon MP](https://helidon.io/docs/latest/#/mp/introduction/01_introduction) is our implementation of the [Eclipse MicroProfile specification](https://microprofile.io/). MicroProfile has familiar enterprise Java APIs like [Jakarta RESTful Web Services](https://jakarta.ee/specifications/restful-ws/), [CDI](https://jakarta.ee/specifications/cdi/) and [JSON-P](https://jakarta.ee/specifications/jsonp/). MicroProfile also specifies other microservice-focused APIs like [MicroProfile Health](https://github.com/eclipse/microprofile-health/) and [MicroProfile Metrics](https://github.com/eclipse/microprofile-metrics/). MicroProfile APIs tend to follow a declarative style with lots of annotations.  If you are used to programming in a Jakarta EE- or Spring Boot-like style, then Helidon MP will feel familiar.
+[Helidon MP](https://helidon.io/docs/v2/mp/introduction/01_introduction) is our implementation of the [Eclipse MicroProfile specification](https://microprofile.io/). MicroProfile has familiar enterprise Java APIs like [Jakarta RESTful Web Services](https://jakarta.ee/specifications/restful-ws/), [CDI](https://jakarta.ee/specifications/cdi/) and [JSON-P](https://jakarta.ee/specifications/jsonp/). MicroProfile also specifies other microservice-focused APIs like [MicroProfile Health](https://github.com/eclipse/microprofile-health/) and [MicroProfile Metrics](https://github.com/eclipse/microprofile-metrics/). MicroProfile APIs tend to follow a declarative style with lots of annotations.  If you are used to programming in a Jakarta EE- or Spring Boot-like style, then Helidon MP will feel familiar.
 
-[Helidon SE](https://helidon.io/docs/v2/#/se/introduction/01_introduction) is based on our own imperative APIs. It uses a functional style of programming with almost no annotations. You're just calling methods on plain old Java objects (POJOs). No magic!
+[Helidon SE](https://helidon.io/docs/v2/se/introduction/01_introduction) is based on our own imperative APIs. It uses a functional style of programming with almost no annotations. You're just calling methods on plain old Java objects (POJOs). No magic!
 
 ## How do I get started?
-See the [Getting Started section in our documentation](https://helidon.io/docs/v2/#/about/03_prerequisites)!
+See the [Getting Started section in our documentation](https://helidon.io/docs/v2/about/03_prerequisites)!
 
 ## What versions of Java, Maven and all the other stuff do I need?
-Helidon's prerequisites are [available on our documentation site](https://helidon.io/docs/v2/#/about/03_prerequisites).  (They're not written here because then they'd need to be maintained in two places.)
+Helidon's prerequisites are [available on our documentation site](https://helidon.io/docs/v2/about/03_prerequisites).  (They're not written here because then they'd need to be maintained in two places.)
 
 # Helidon MP Topics
 
@@ -52,7 +52,7 @@ You can also [view the contents of the full bundle](https://github.com/oracle/he
 
 ### When I run my Helidon MP application it complains about providers missing for authentication, tracing, etc. What's going on?
 
-You are likely using the full `helidon-microprofile` dependency bundle (see [the previous question](#whats-the-difference-between-helidon-microprofile-and-helidon-microprofile-core-dependency-bundles)). That bundle includes Helidon MicroProfile support for most of the MicroProfile features, but not necessarily providers. For example, with tracing you need to add a [tracing provider](https://helidon.io/docs/v2/#/mp/tracing/01_tracing). 
+You are likely using the full `helidon-microprofile` dependency bundle (see [the previous question](#whats-the-difference-between-helidon-microprofile-and-helidon-microprofile-core-dependency-bundles)). That bundle includes Helidon MicroProfile support for most of the MicroProfile features, but not necessarily providers. For example, with tracing you need to add a [tracing provider](https://helidon.io/docs/v2/mp/tracing/01_tracing). 
 
 On the other hand, if you do not want those features in your application, then you should start with the core dependency bundle and add only what you need. See [the previous question](#whats-the-difference-between-helidon-microprofile-and-helidon-microprofile-core-dependency-bundles).
 
@@ -302,7 +302,7 @@ To add the H2 JDBC driver to your project, put the following in your project's `
 </dependency>
 ```
 ### How can I configure a `DataSource`?
-You configure a `DataSource` in Helidon MP like you configure everything else: using [Helidon's built-in MicroProfile Config implementation](https://helidon.io/docs/v2/#/mp/config/01_introduction).
+You configure a `DataSource` in Helidon MP like you configure everything else: using [Helidon's built-in MicroProfile Config implementation](https://helidon.io/docs/v2/mp/config/01_introduction).
 
 The general pattern is to tell Helidon that you have a named `javax.sql.DataSource` instance you'd like to set up.  Because Helidon MP uses [MicroProfile Config](https://github.com/eclipse/microprofile-config/blob/master/spec/src/main/asciidoc/configsources.asciidoc) as its configuration system, you can put this information in a variety of places.
 
@@ -350,7 +350,7 @@ javax:
 ##### Mix and match
 Finally of course you can mix and match these approaches, taking advantage of [MicroProfile Config's non-deterministic precedence rules](https://github.com/eclipse/microprofile-config/blob/2.0/spec/src/main/asciidoc/configsources.asciidoc#configsource-ordering), so that, for example, a data source property set as a system property will override one that may appear in `src/main/resources/META-INF/microprofile-config.properties`.  There is nothing specific to data sources about how all this works.
 
-For more on MicroProfile Config configuration sources, please see the relevant [Helidon guide](https://helidon.io/docs/v2/#/mp/guides/03_config) and/or the [MicroProfile Config documentation](https://github.com/eclipse/microprofile-config/blob/master/spec/src/main/asciidoc/configsources.asciidoc).
+For more on MicroProfile Config configuration sources, please see the relevant [Helidon guide](https://helidon.io/docs/v2/mp/guides/03_config) and/or the [MicroProfile Config documentation](https://github.com/eclipse/microprofile-config/blob/master/spec/src/main/asciidoc/configsources.asciidoc).
 #### Do you support Spring Boot configuration conventions out of the box?
 No.  Specifically, Helidon does not support `application.properties` out of the box as a source of external configuration.  You can, of course, register a configuration source following the [rules of the MicroProfile Config specification](https://github.com/eclipse/microprofile-config/blob/master/spec/src/main/asciidoc/configsources.asciidoc).
 #### Can you give me a general example?
@@ -433,7 +433,7 @@ You probably shouldn't be.  Usually this means you haven't added the right indic
 Stop right there.  This is not a Helidon question.  This is a question about application-managed JPA versus container-managed JPA.  Helidon provides container-managed JPA integration, which means among many, many other things you don't specify JDBC information in your `META-INF/persistence.xml` file.  You will want to read the [specification](https://jakarta.ee/specifications/persistence/3.0/jakarta-persistence-spec-3.0.html) for more details.  Briefly, the entire point of _container_-managed JPA is that all of this stuff is taken care of for you, so your `META-INF/persistence.xml` classpath resource should mention a JTA-enabled data source name that should be used to connect to the database.  See the other topics in this FAQ concerning data sources for some more information.
 
 # Webclient-related Topics
-WebClient is the HTTP client of Helidon SE. It is also used internally by other Helidon modules such as the [OIDC](https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider) and the [IDCS Roles](https://helidon.io/docs/v3/#/mp/security/providers#_idcs_role_mapper) Security Providers. For more details about WebClient, please refer to the [Helidon WebClient Documentation](https://helidon.io/docs/v3/#/se/webclient). 
+WebClient is the HTTP client of Helidon SE. It is also used internally by other Helidon modules such as the [OIDC](https://helidon.io/docs/v3/mp/security/providers#OIDC-Provider) and the [IDCS Roles](https://helidon.io/docs/v3/mp/security/providers#_idcs_role_mapper) Security Providers. For more details about WebClient, please refer to the [Helidon WebClient Documentation](https://helidon.io/docs/v3/se/webclient). 
 
 ## Failure when using Proxy
 When you set a proxy in WebClient, it will use absolute URI in the request because of changes made in Helidon [Issue #2302](https://github.com/helidon-io/helidon/issues/2302) and [Issue #3438](https://github.com/helidon-io/helidon/issues/3438). The use of absolute URI was implemented because of section `5.1.2 Request-URI` in https://www.w3.org/Protocols/rfc2616/rfc2616-sec5.html which states:
@@ -444,7 +444,7 @@ The absoluteURI form is REQUIRED when the request is being made to a proxy.
 
 The problem is that some hosts have issue processing a request with absolute URI as they expect relative URI instead. As an example, this was encountered when running the testcase in Helidon [Issue #4644](https://github.com/helidon-io/helidon/issues/4644) where the WebClient is connecting to KeyCloak as an OIDC server via a Proxy. Every time the request is made, KeyCloak will fail with an `Http Status 404` response because it cannot handle the absoluteURI.
 
-To resolve this issue, there is a WebClient method called [relative-uris(boolean)](https://helidon.io/docs/v3/#/se/webclient#_configuring_the_webclient) that can force the request URI to use the relative form rather than absolute and is demonstrated by below source code example:
+To resolve this issue, there is a WebClient method called [relative-uris(boolean)](https://helidon.io/docs/v3/se/webclient#_configuring_the_webclient) that can force the request URI to use the relative form rather than absolute and is demonstrated by below source code example:
 
 ```java
         Proxy proxy = Proxy.builder()
@@ -457,7 +457,7 @@ To resolve this issue, there is a WebClient method called [relative-uris(boolean
                 .configuration();
 ```
 
-As noted above, Helidon modules like (https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider) and the [IDCS Roles](https://helidon.io/docs/v3/#/mp/security/providers#_idcs_role_mapper) security providers use WebClient internally to communicate with the target server. In Helidon MP, there is a special configuration property called `relative-uris` for [OidcConfig](https://helidon.io/docs/v3/#/config/io_helidon_security_providers_oidc_common_OidcConfig) that is used for this purpose. Hence if Proxy is needed for either or both modules, relative-uris can be set in the Helidon ConfigSource (such as `microprofile-config.properties`) like below:
+As noted above, Helidon modules like (https://helidon.io/docs/v3/mp/security/providers#OIDC-Provider) and the [IDCS Roles](https://helidon.io/docs/v3/mp/security/providers#_idcs_role_mapper) security providers use WebClient internally to communicate with the target server. In Helidon MP, there is a special configuration property called `relative-uris` for [OidcConfig](https://helidon.io/docs/v3/config/io_helidon_security_providers_oidc_common_OidcConfig) that is used for this purpose. Hence if Proxy is needed for either or both modules, relative-uris can be set in the Helidon ConfigSource (such as `microprofile-config.properties`) like below:
 ```
 security:
   providers:
@@ -476,13 +476,13 @@ security:
           proxy-port: 80
           relative-uris: true
 ```
-For more details on the `Configuration Options` for `OIDC` and `IDCS Roles` security providers, they can be found in the Helidon documentation [under this section](https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider) and [here](https://helidon.io/docs/v3/#/mp/security/providers#OIDC-Provider), respectively.
+For more details on the `Configuration Options` for `OIDC` and `IDCS Roles` security providers, they can be found in the Helidon documentation [under this section](https://helidon.io/docs/v3/mp/security/providers#OIDC-Provider) and [here](https://helidon.io/docs/v3/mp/security/providers#OIDC-Provider), respectively.
 
 # OpenAPI-related Topics
 [OpenAPI](https://github.com/OAI/OpenAPI-Specification) is the follow-on standard to Swagger for defining the external interface to REST services. [MicroProfile OpenAPI](https://github.com/eclipse/microprofile-open-api) supports OpenAPI via MP annotations, additional APIs, and the `/openapi` endpoint which serves the OpenAPI document for the service.
 
 ## How do I add OpenAPI support to my Helidon application?
-1. Read our [MP OpenAPI documentation here](https://helidon.io/docs/latest/index.html#/mp/openapi/01_openapi) and [SE doc here](https://helidon.io/docs/latest/index.html#/se/openapi/01_openapi).
+1. Read our [MP OpenAPI documentation here](https://helidon.io/docs/v2/mp/openapi/01_openapi) and [SE doc here](https://helidon.io/docs/v2/se/openapi/01_openapi).
 2. Do what the doc says: update your `pom.xml` and:
    1. Add some annotations to your MP app, or
    2. Choose a way to provide the OpenAPI information to Helidon for your SE app.
@@ -496,8 +496,8 @@ The OpenAPITools project offers a code generator for many languages and platform
 ### How do I use it?
 
 See our documentation for full details:
-* for SE: https://helidon.io/docs/latest/index.html#/se/openapi/openapi-generator
-* for MP: https://helidon.io/docs/latest/index.html#/mp/openapi/openapi-generator
+* for SE: https://helidon.io/docs/latest/se/openapi/openapi-generator
+* for MP: https://helidon.io/docs/latest/mp/openapi/openapi-generator
 
 ## Generating the OpenAPI document for an app at _build_ time
 As described above, Helidon can create an OpenAPI document that describes your application as your service starts up.
@@ -511,13 +511,13 @@ SmallRye provides a component you can add to your application so it displays a U
 ### How to I add it?
 
 See our updated documentation:
-* for SE: https://helidon.io/docs/latest/index.html#/se/openapi/openapi-ui
-* for MP: https://helidon.io/docs/latest/index.html#/mp/openapi/openapi-ui
+* for SE: https://helidon.io/docs/latest/se/openapi/openapi-ui
+* for MP: https://helidon.io/docs/latest/mp/openapi/openapi-ui
 
 # CORS topics
 
 ## Using CORS _properly_
-_Please_ read the documentation--[CORS for MP](https://helidon.io/docs/latest/index.html#/mp/cors/cors) or [CORS for SE](https://helidon.io/docs/latest/index.html#/se/cors)--very carefully. It describes how to plan the CORS behavior you want and how to use both the `@CrossOrigin` annotation (MP only) and configuration (MP and SE) to set up that CORS behavior.
+_Please_ read the documentation--[CORS for MP](https://helidon.io/docs/latest/mp/cors/cors) or [CORS for SE](https://helidon.io/docs/latest/se/cors)--very carefully. It describes how to plan the CORS behavior you want and how to use both the `@CrossOrigin` annotation (MP only) and configuration (MP and SE) to set up that CORS behavior.
 
 ## General debugging advice (SE and MP)
 1. Whether you use annotations (in MP) or configuration (MP and SE), you set up CORS behavior _by resource_, or put another way, _by path_. _Not_ by Java method. In MP you use the `@CrossOrigin` annotation on the `@OPTIONS` methods, but that annotation's settings applies to all methods which share the same `@Path`, whether explicit or by default.
