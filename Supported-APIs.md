@@ -8,7 +8,7 @@
 ### Helidon MP Jakarta EE and MicroProfile APIs
 
 
-|  API                          | Helidon 4.1.x, 4.2.x | Helidon 4.0.x | Helidon 3.x   | Helidon 2.6.x | Helidon 1.4.x |
+|  API                          | Helidon 4.1.x...4.5.x | Helidon 4.0.x | Helidon 3.x   | Helidon 2.6.x | Helidon 1.4.x |
 | ------------------------------|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
 |Jakarta EE Umbrella            |10             |10             |9              |8              |Java EE 8      |
 |CDI                            |4.0            |4.0            |3.0.0          |2.0.2          |2.1            |
